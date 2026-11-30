@@ -15,6 +15,7 @@ Dataset: figshare, https://doi.org/10.6084/m9.figshare.14825193 (version 2, May 
 **Changes we made to this material:**
 - **Display images** (`app/img/`, `app/thumbs/`): each original 16-bit PNG was read the way the model's image loader reads it (8-bit), saved as a grayscale JPEG and resized: long edge 1,400 px at quality 85, plus 240 px thumbnails. Only the exams shown in the app are included.
 - **Reference boxes and tags** (`app/data/cohort.js`): copied unchanged from the dataset's YOLO label files and `dataset.csv`. Exams with any image tagged `diagnosis_uncertain` are excluded from the analysis, not altered.
+- **DICOMweb test** (`docs/DICOMWEB_ROUNDTRIP.md`): the two images of exam 5150-1 were wrapped as DICOM Secondary Capture (the same 8-bit arrays, pseudonymous tags) with a CC BY 4.0 credit in Image Comments, and uploaded once to SIIM's hackathon test server with SIIM's written approval.
 - Nothing else. The fixture images (`app/img/FX_*.jpg`) are synthetic gray placeholders, not dataset images.
 
 The original images are not redistributed here. Download them from figshare.

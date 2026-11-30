@@ -23,9 +23,10 @@ pandas==2.3.3
 patsy==1.0.3
 pillow==11.3.0
 pluggy==1.6.0
-polars==1.36.1
 polars-runtime-32==1.36.1
+polars==1.36.1
 psutil==7.2.2
+pydicom==2.4.4
 Pygments==2.21.0
 pyparsing==3.3.3
 pytest==8.4.2
@@ -41,7 +42,7 @@ torch==2.2.2
 torchvision==0.17.2
 typing_extensions==4.16.0
 tzdata==2026.6
-ultralytics==8.4.216
 ultralytics-thop==2.2.5
+ultralytics==8.4.216
 urllib3==2.6.3
 zipp==3.23.1

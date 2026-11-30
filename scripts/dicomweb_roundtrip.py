@@ -171,6 +171,17 @@ def compare_boxes(model, arr_bgr, stem):
     return ok, len(ours), len(want), rows
 
 
+def stow_ok(reply, sop):
+    """Stored = our SOP Instance UID is in the Referenced SOP Sequence (0008,1199) and the
+    Failed SOP Sequence (0008,1198) has no items. Orthanc always sends 0008,1198, empty when nothing failed."""
+    if not isinstance(reply, dict):
+        return False
+    failed = (reply.get("00081198") or {}).get("Value") or []
+    refs = (reply.get("00081199") or {}).get("Value") or []
+    stored = any(sop in ((r.get("00081155") or {}).get("Value") or []) for r in refs)
+    return stored and not failed
+
+
 def multipart_parts(body, content_type):
     """Split a multipart/related body into its parts' payloads (binary-safe)."""
     boundary = None
@@ -240,26 +251,44 @@ def main():
     os.makedirs(OUT_DIR, exist_ok=True)
     os.makedirs(RETRIEVED_DIR, exist_ok=True)
     log, results, stopped = [], [], None
+    sent, sent_before = 0, 0
     for i, it in enumerate(items, 1):
+        saved_reply = os.path.join(OUT_DIR, "stow_%d.json" % i)
+        saved_status = os.path.join(OUT_DIR, "stow_%d_status.txt" % i)
+        if os.path.exists(saved_reply) and os.path.exists(saved_status):
+            with open(saved_reply, encoding="utf-8") as fh:
+                prev = json.load(fh)
+            with open(saved_status) as fh:
+                prev_status = fh.read().strip()
+            if stow_ok(prev, it["sop"]):
+                log.append(("STOW-RS POST /studies (image %d), earlier run" % i, prev_status, "stow_%d.json" % i,
+                            "stored; not sent again"))
+                sent_before += 1
+                it["skip_stow"] = True
         boundary = "groundtruth-gatef-%d" % i
         body = (b"--" + boundary.encode() + b"\r\nContent-Type: application/dicom\r\n\r\n" + it["dcm"]
                 + b"\r\n--" + boundary.encode() + b"--\r\n")
-        r = requests.post(base + "/studies", data=body, timeout=TIMEOUT, headers={
+        r = None if it.get("skip_stow") else requests.post(base + "/studies", data=body, timeout=TIMEOUT, headers={
             "apikey": key, "Accept": "application/dicom+json",
             "Content-Type": 'multipart/related; type="application/dicom"; boundary=%s' % boundary})
-        try:
-            reply = r.json()
-        except ValueError:
-            reply = {"_text": r.text[:2000]}
-        with open(os.path.join(OUT_DIR, "stow_%d.json" % i), "w", encoding="utf-8") as fh:
-            json.dump(reply, fh, indent=2)
-        failed = isinstance(reply, dict) and "00081198" in reply
-        log.append(("STOW-RS POST /studies (image %d)" % i, r.status_code, "stow_%d.json" % i,
-                    "failed SOP listed" if failed else ""))
-        if r.status_code not in (200, 202) or failed:
-            stopped = "Stopped at the upload of image %d: HTTP %d." % (i, r.status_code)
-            break
+        if r is not None:
+            try:
+                reply = r.json()
+            except ValueError:
+                reply = {"_text": r.text[:2000]}
+            with open(saved_reply, "w", encoding="utf-8") as fh:
+                json.dump(reply, fh, indent=2)
+            with open(saved_status, "w") as fh:
+                fh.write("%d\n" % r.status_code)
+            sent += 1
+            good = r.status_code in (200, 202) and stow_ok(reply, it["sop"])
+            log.append(("STOW-RS POST /studies (image %d)" % i, r.status_code, "stow_%d.json" % i,
+                        "stored" if good else "NOT stored"))
+            if not good:
+                stopped = "Stopped at the upload of image %d: HTTP %d, instance not listed as stored." % (i, r.status_code)
+                break
         url = "%s/studies/%s/series/%s/instances/%s" % (base, study_uid, series_uid, it["sop"])
+        sent += 1
         r = requests.get(url, timeout=TIMEOUT, headers={
             "apikey": key, "Accept": 'multipart/related; type="application/dicom"'})
         log.append(("WADO-RS GET .../instances/<SOP %d>" % i, r.status_code, "", r.headers.get("Content-Type", "")[:60]))
@@ -293,7 +322,8 @@ def main():
          "- Series Instance UID: `%s`" % series_uid,
          "- Stored as: Secondary Capture, RGB, 8 bit, Explicit VR Little Endian; the 8-bit array exactly as the "
          "Ultralytics loader reads the PNG. Pseudonymous tags (\"GRAZPEDWRI-DX test\", exam key); Image Comments cite CC BY 4.0.",
-         "- Requests: %d, each sent once, no retries" % len(log), "",
+         "- Requests: %d in all (%d in this run, %d in an earlier run that stopped; its record is `docs/dicomweb_roundtrip/run1_stopped.md`), "
+         "one upload and one retrieval per image, no retries" % (sent + sent_before, sent, sent_before), "",
          "| # | Request | HTTP status | Saved reply | Note |", "| --- | --- | --- | --- | --- |"]
     for i, (req, st, saved, note) in enumerate(log, 1):
         L.append("| %d | %s | %s | %s | %s |" % (i, req, st, ("`docs/dicomweb_roundtrip/%s`" % saved) if saved else "", note))

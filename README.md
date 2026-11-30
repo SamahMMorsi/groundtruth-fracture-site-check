@@ -61,6 +61,7 @@ Analysis plan v1.0 was frozen and committed on Nov 30, 2026 (commit `efb3f57`), 
 - **Fixture:** `index.html?cohort=fixture` opens a synthetic 10-exam test file in the same app and reproduces the hand-checked counts in `docs/FIXTURE_SPEC.md` (4 of 6 detected, 1 silent and 1 flagged-elsewhere miss).
 - **Input format:** `docs/COHORT_SCHEMA.md` documents the four input tables a department would supply: studies, images, reference boxes and model boxes. It also explains how DICOM SR (TID 1500) bounding boxes map onto the model-box table.
 - **FHIR R4 output:** `app/data/site_check_measurereport.json` is a FHIR R4 MeasureReport of the aggregate result. It holds counts only, with no images or IDs, and `tests/test_fhir.py` checks it against the metrics. On Nov 30, 2026 it was posted to SIIM's hackathon FHIR R4 test server and read back with `scripts/post_fhir.py` (three requests: validate, create, read). Validation found no errors, and all 15 returned counts, scores and CIs equal ours. The record is in `docs/FHIR_ROUNDTRIP.md`.
+- **DICOMweb round trip:** on Nov 30, 2026 the two images of the featured exam (5150-1) were uploaded to SIIM's hackathon test PACS (STOW-RS), retrieved (WADO-RS) and run through the unchanged model with `scripts/dicomweb_roundtrip.py`. The pixels came back byte-identical, and every box and confidence equals the evaluation's. The record is in `docs/DICOMWEB_ROUNDTRIP.md`.
 - **Next:** reading a vendor's DICOM SR output over DICOMweb.
 
 ## Built responsibly
@@ -116,6 +117,7 @@ You need Python 3.9, Node 18 or later, and about 25 GB of free disk.
 9. `.venv/bin/python scripts/compute_metrics.py`: metrics, bootstrap and expected counts.
 10. `.venv/bin/python scripts/build_app_data.py`, then `.venv/bin/python scripts/build_app_data.py --cohort fixture`: app data and display images.
 11. `.venv/bin/python scripts/export_fhir.py`: the FHIR R4 MeasureReport.
+    Optional: `.venv/bin/python scripts/dicomweb_roundtrip.py` checks the DICOM round trip offline; with `--go` it uploads and retrieves the exam over DICOMweb, which needs `SIIM_DICOMWEB_BASE` and `SIIM_API_KEY`.
     Optional: `.venv/bin/python scripts/post_fhir.py --go` posts it to a FHIR R4 server and reads it back. It needs `SIIM_FHIR_BASE` and `SIIM_API_KEY` in the environment, and without `--go` it is a dry run.
 12. `.venv/bin/pytest && node --test tests/metrics.test.js`
 13. Open `app/index.html`.
