@@ -99,3 +99,5 @@ All five have a below-threshold box, so the opening uses the "Below its threshol
 
 ## 8 · Phone (AT9, after Phase 9 when GitHub Pages is live)
 On your phone, open the Pages link. A miss count opens a case; the R, M and S buttons work; Back returns to the count; nothing needs a keyboard or hover.
+
+**Result (Mon Nov 30, evening): ✓ passed.** Samah opened https://samahmmorsi.github.io/groundtruth-fracture-site-check/ on her phone: it works. Note from the check: on a silent miss the M button seems to do nothing, because by definition no model box reached 0.25 (12 of 13 misses); M is on by default and toggles off and on. False alarms (36 of 36) and detected examples (12 of 12) show what M does.
