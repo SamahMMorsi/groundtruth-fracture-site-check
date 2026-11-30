@@ -1,0 +1,203 @@
+{
+  "resourceType": "MeasureReport",
+  "id": "39234",
+  "meta": {
+    "versionId": "1",
+    "lastUpdated": "2026-11-30T22:29:41.735+00:00",
+    "profile": [
+      "http://hl7.org/fhir/StructureDefinition/MeasureReport"
+    ]
+  },
+  "text": {
+    "status": "generated",
+    "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">Groundtruth | Fracture AI Site Check: detected 694 of 707 exams with a fracture (GRAZPEDWRI-DX test split); first presentation vs follow-up: Observed gap. Research data, aggregate counts only; not a validation of any product.</div>"
+  },
+  "status": "complete",
+  "type": "summary",
+  "measure": "https://github.com/SamahMMorsi/groundtruth-fracture-site-check/Measure/exam-level-sensitivity",
+  "period": {
+    "start": "2008-01-01",
+    "end": "2018-12-31"
+  },
+  "group": [
+    {
+      "extension": [
+        {
+          "url": "https://github.com/SamahMMorsi/groundtruth-fracture-site-check/StructureDefinition/wilson-95ci",
+          "valueRange": {
+            "low": {
+              "value": 0.968796
+            },
+            "high": {
+              "value": 0.989223
+            }
+          }
+        }
+      ],
+      "code": {
+        "text": "Exam-level sensitivity, YOLOv8s (Ju & Cai 2023), conf ≥ 0.25, IoU ≥ 0.1"
+      },
+      "population": [
+        {
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "initial-population"
+              }
+            ]
+          },
+          "count": 707
+        },
+        {
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator"
+              }
+            ]
+          },
+          "count": 707
+        },
+        {
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "numerator"
+              }
+            ]
+          },
+          "count": 694
+        }
+      ],
+      "measureScore": {
+        "value": 0.981612
+      },
+      "stratifier": [
+        {
+          "code": [
+            {
+              "text": "Exam type"
+            }
+          ],
+          "stratum": [
+            {
+              "extension": [
+                {
+                  "url": "https://github.com/SamahMMorsi/groundtruth-fracture-site-check/StructureDefinition/wilson-95ci",
+                  "valueRange": {
+                    "low": {
+                      "value": 0.929868
+                    },
+                    "high": {
+                      "value": 0.97873
+                    }
+                  }
+                }
+              ],
+              "value": {
+                "text": "First presentation"
+              },
+              "population": [
+                {
+                  "code": {
+                    "coding": [
+                      {
+                        "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                        "code": "initial-population"
+                      }
+                    ]
+                  },
+                  "count": 257
+                },
+                {
+                  "code": {
+                    "coding": [
+                      {
+                        "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                        "code": "denominator"
+                      }
+                    ]
+                  },
+                  "count": 257
+                },
+                {
+                  "code": {
+                    "coding": [
+                      {
+                        "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                        "code": "numerator"
+                      }
+                    ]
+                  },
+                  "count": 247
+                }
+              ],
+              "measureScore": {
+                "value": 0.961089
+              }
+            },
+            {
+              "extension": [
+                {
+                  "url": "https://github.com/SamahMMorsi/groundtruth-fracture-site-check/StructureDefinition/wilson-95ci",
+                  "valueRange": {
+                    "low": {
+                      "value": 0.980585
+                    },
+                    "high": {
+                      "value": 0.99773
+                    }
+                  }
+                }
+              ],
+              "value": {
+                "text": "Follow-up"
+              },
+              "population": [
+                {
+                  "code": {
+                    "coding": [
+                      {
+                        "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                        "code": "initial-population"
+                      }
+                    ]
+                  },
+                  "count": 450
+                },
+                {
+                  "code": {
+                    "coding": [
+                      {
+                        "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                        "code": "denominator"
+                      }
+                    ]
+                  },
+                  "count": 450
+                },
+                {
+                  "code": {
+                    "coding": [
+                      {
+                        "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                        "code": "numerator"
+                      }
+                    ]
+                  },
+                  "count": 447
+                }
+              ],
+              "measureScore": {
+                "value": 0.993333
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

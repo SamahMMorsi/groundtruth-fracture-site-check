@@ -1,0 +1,141 @@
+{
+  "resourceType": "OperationOutcome",
+  "issue": [
+    {
+      "extension": [
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-line",
+          "valueInteger": 1
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-col",
+          "valueInteger": 935
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-message-id",
+          "valueString": "Extension_EXT_Unknown"
+        }
+      ],
+      "severity": "information",
+      "code": "processing",
+      "details": {
+        "coding": [
+          {
+            "system": "http://hl7.org/fhir/java-core-messageId",
+            "code": "Extension_EXT_Unknown"
+          }
+        ]
+      },
+      "diagnostics": "Unknown extension https://github.com/SamahMMorsi/groundtruth-fracture-site-check/StructureDefinition/wilson-95ci",
+      "location": [
+        "MeasureReport.group[0].extension[0]",
+        "Line[1] Col[935]"
+      ],
+      "expression": [
+        "MeasureReport.group[0].extension[0]"
+      ]
+    },
+    {
+      "extension": [
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-line",
+          "valueInteger": 1
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-col",
+          "valueInteger": 1689
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-message-id",
+          "valueString": "Extension_EXT_Unknown"
+        }
+      ],
+      "severity": "information",
+      "code": "processing",
+      "details": {
+        "coding": [
+          {
+            "system": "http://hl7.org/fhir/java-core-messageId",
+            "code": "Extension_EXT_Unknown"
+          }
+        ]
+      },
+      "diagnostics": "Unknown extension https://github.com/SamahMMorsi/groundtruth-fracture-site-check/StructureDefinition/wilson-95ci",
+      "location": [
+        "MeasureReport.group[0].stratifier[0].stratum[0].extension[0]",
+        "Line[1] Col[1689]"
+      ],
+      "expression": [
+        "MeasureReport.group[0].stratifier[0].stratum[0].extension[0]"
+      ]
+    },
+    {
+      "extension": [
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-line",
+          "valueInteger": 1
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-col",
+          "valueInteger": 2374
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-message-id",
+          "valueString": "Extension_EXT_Unknown"
+        }
+      ],
+      "severity": "information",
+      "code": "processing",
+      "details": {
+        "coding": [
+          {
+            "system": "http://hl7.org/fhir/java-core-messageId",
+            "code": "Extension_EXT_Unknown"
+          }
+        ]
+      },
+      "diagnostics": "Unknown extension https://github.com/SamahMMorsi/groundtruth-fracture-site-check/StructureDefinition/wilson-95ci",
+      "location": [
+        "MeasureReport.group[0].stratifier[0].stratum[1].extension[0]",
+        "Line[1] Col[2374]"
+      ],
+      "expression": [
+        "MeasureReport.group[0].stratifier[0].stratum[1].extension[0]"
+      ]
+    },
+    {
+      "extension": [
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-line",
+          "valueInteger": 1
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-col",
+          "valueInteger": 581
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-message-id",
+          "valueString": "Measure_MR_M_NotFound"
+        }
+      ],
+      "severity": "warning",
+      "code": "processing",
+      "details": {
+        "coding": [
+          {
+            "system": "http://hl7.org/fhir/java-core-messageId",
+            "code": "Measure_MR_M_NotFound"
+          }
+        ]
+      },
+      "diagnostics": "The Measure 'https://github.com/SamahMMorsi/groundtruth-fracture-site-check/Measure/exam-level-sensitivity' could not be resolved, so no validation can be performed against the Measure",
+      "location": [
+        "MeasureReport",
+        "Line[1] Col[581]"
+      ],
+      "expression": [
+        "MeasureReport"
+      ]
+    }
+  ]
+}
