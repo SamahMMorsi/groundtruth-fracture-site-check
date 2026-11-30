@@ -41,3 +41,7 @@ One line per finished step, plus decisions and reasons. Times are Central Time.
 - Image reader: Ultralytics 8.4.216 `utils/patches.imread` with the default cv2.IMREAD_COLOR keeps the high byte of the 16-bit PNGs (8-bit, 3-channel BGR). Standard loader used unchanged, as the plan says.
 - scripts/check_validation.py: data YAML for data/work/images/valid with checkpoint class order (asserted; fracture = 3); model.val(imgsz=640, device="cpu", plots=False). Runtime 627 s. Output data/work/validation.json, log data/work/logs/check_validation.log.
 - GATE B: all-class mAP50 0.628 (mAP50-95 0.389); fracture AP50 0.939. Published SGD row 0.611 (Table 4) / 0.612 (Table 5): difference +0.017 / +0.016. Within 0.50–0.70, so no §7 fallback. Waiting for Samah's go and her pick of the comparison row.
+- GATE B go from Samah. Published comparison value cited everywhere: **0.611** (Ju & Cai, YOLOv8s 640, SGD, original training set, Table 4). Ours 0.628 (+0.017).
+
+## Phase 4 · Test predictions (Mon Nov 30)
+- scripts/run_predictions.py: frozen-plan guard; 20-image equivalence check (valid filestems sorted, sampled with default_rng(20261130), list in data/work/equivalence.json); test run conf 0.01, all classes saved, resume by filestem via data/work/predictions_done.txt.
