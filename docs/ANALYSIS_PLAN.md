@@ -1,6 +1,6 @@
 # Analysis plan — Groundtruth | Fracture AI Site Check
 
-**Status: DRAFT v1.0 (Nov 23, 2026; additions Nov 25, 2026).** At kickoff this line becomes "FROZEN v1.0, <date>" and the file is committed on its own, before any test predictions exist. The git history then shows that the analysis was fixed before the results were seen.
+**Status: FROZEN v1.0, Nov 30, 2026** (drafted Nov 23, 2026; additions Nov 25, 2026). Committed on its own, before any test predictions exist. The git history shows that the analysis was fixed before the results were seen.
 
 **Reviewed and approved by Samah Morsi, MD, Nov 23, 2026,** with no changes: the `diagnosis_uncertain` exclusion, the hit rule (a box above threshold that doesn't overlap the fracture is a miss) and the any-image exam-type rule. **The Nov 25 additions** (§3 published comparison, §3a provenance check, §6 box-level count, §9 full miss order) **were approved by Samah Morsi, MD, on Nov 25, 2026.**
 
