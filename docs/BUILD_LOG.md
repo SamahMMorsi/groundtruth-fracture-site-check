@@ -26,3 +26,11 @@ One line per finished step, plus decisions and reasons. Times are Central Time.
 - Tools: node v26.13.1; gh signed in as SamahMMorsi (HTTPS); git 2.50.1.
 - Data conventions (CLAUDE.md §2): read CSVs with encoding="utf-8-sig"; tag columns are 1/blank in dataset.csv and 1.0/blank in split CSVs → parse as numbers, blank = 0; study = patient_id + study_number; first presentation = any image with initial_exam = 1.
 - 09:38 Created public repo https://github.com/SamahMMorsi/groundtruth-fracture-site-check (Samah's go) and pushed main (first commit 5174a2b). Pre-push ls-files checks printed nothing. Phase 1 complete.
+
+## Phase 2 · Cohort (Mon Nov 30)
+- Wrote gtsc/io.py (BOM-safe reads, numeric tags with blank = 0, study key "<patient_id>-<study_number>", YOLO label parser) and scripts/prepare_cohort.py. Class order from folder_structure.zip yolov5/meta.yaml: fracture = index 3 ✓.
+- Training sample (plan §3a), implementation fixed here before any predictions: sorted unique train patient_ids permuted with numpy.random.default_rng(20261130), whole patients taken in that order until ≥ 2,029 images → 603 patients, 2,030 images (list in data/work/trainsample_patients.csv).
+- 09:40 Extraction (37 s, log data/work/logs/prepare_cohort.log): test 2,029 / valid 4,094 / trainsample 2,030 PNGs, each with its label file; 0 missing; 6.1 GB in data/work/images.
+- PNGs are 16-bit grayscale (PIL mode I;16, cv2 IMREAD_UNCHANGED uint16, max 65535) on all 5 sampled. Relevant to GATE B and Phase 6: the display copies must use the exact Ultralytics loader read (check ultralytics/data/loaders.py), not a separate 16→8-bit conversion.
+- Cross-checks: 6 mixed-tag studies (2 excluded); "all images" rule would give 552 / 483 (not used); cast in 0 first-presentation studies.
+- GATE A: tests/test_cohort.py 11/11 pass (2,029 images, 1,063 studies, 610 children; 28 excluded, 7 positive; 1,035 analyzed from 590 children; 707 / 328; first 556 (257 / 299), follow-up 479 (450 / 29); 182 follow-up-positive children; tag↔box 1,310 images, 1,738 boxes, 0 mismatches; 1,729 boxes on 1,301 images in 707 positives from 345 children; 0 shared patients; all files present). Waiting for Samah's go.
