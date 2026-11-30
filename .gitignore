@@ -1,0 +1,21 @@
+# Never commit (CLAUDE.md §0)
+data/raw/
+data/splits/
+data/work/
+models/
+runs/
+.venv/
+_local/
+*.pt
+*.zip
+*.png
+*.mov
+*.mp4
+*.wav
+*.pdf
+.env
+.claude/settings.local.json
+.DS_Store
+__pycache__/
+*.pyc
+.pytest_cache/

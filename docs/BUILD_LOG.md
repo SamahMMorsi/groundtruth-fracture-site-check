@@ -1,0 +1,27 @@
+# Build log — Groundtruth | Fracture AI Site Check
+
+One line per finished step, plus decisions and reasons. Times are Central Time.
+
+## Before kickoff (carried in)
+- Spec v1.2 (CLAUDE.md + docs/SPEC_v1.2.md, approved Nov 25; CLAUDE.md updated Nov 29/30, documentation only) is in force from the start of the build.
+- Deadline: submission closes Wed Dec 2, 11:00 AM CT (moved up from 12:00 PM by the organizers, Nov 29). Plan to submit by 10:30 AM.
+- Data approval (SPEC H1): Jamie Dulkowski (RSNA), in writing by Nov 28: "Yes, any public, de-id'd dataset is fine to use."
+- GATE F precondition (SPEC J2) MET, Nov 29, 2026. Gmail thread "Re: Your SIIM Hackathon API key for the RSNA Vibe Coding Hackathon", cc Alex Barrington and Mackenzie Mercer (SIIM). Tom O'Sullivan (SIIM mentor): yes at 12:00 PM CT; hold at 12:06 PM (Samah agreed 12:08 PM); confirmed at 12:28 PM CT that public de-identified sets like GRAZPEDWRI-DX are fine for the two images. Conditions (become GATE F steps): (1) Samah confirms no burned-in text beyond L/R markers before upload; (2) keep the CC BY credit in NOTICE.md, app footer and Image Comments.
+
+### Pre-kickoff checks (copied from docs/PREKICKOFF_CHECKS.md; Mon Nov 30 ~8:20 AM, read-only, cloud workspace copies)
+- best.pt SHA-256 301abc17…2b3a81 matches CLAUDE.md §2; test_data.csv SHA-256 23de2db5…fb611d matches.
+- Checkpoint metadata (restricted unpickler): date 2023-03-28T07:19:08, Ultralytics 8.0.54; train_args optimizer SGD, data meta.yaml, epochs 100, imgsz 640, model yolov8s.pt, batch 16, seed 0.
+- GATE B row: SGD → 0.611 (Table 4, original training set) or 0.612 (Table 5, augmented); train_args doesn't say which, Samah picks at GATE B. Not 0.604 (Adam).
+- Patient / filestem / timehash overlap: 0 for train–test, valid–test, train–valid. Splits 14,204 / 4,094 / 2,029 images from 4,263 / 1,218 / 610 patients; the three files together equal dataset.csv (20,327 rows).
+- Limit: disjoint split lists can't show best.pt (Mar 28, 2023) was trained on the split posted Oct 12, 2023; plan §3a provenance check addresses that.
+
+## Phase 1 · Setup (Mon Nov 30)
+- 09:21 SIIM key check (Samah, own Terminal, one GET of R4 /metadata): HTTP 200. Key is in .env only (chmod 600), never printed or committed.
+- 09:25 `date` = Mon Nov 30 09:25 CST; Samah confirmed kickoff has happened.
+- Moved downloads: dataset.csv, folder_structure.zip, images_part1–4.zip → data/raw/grazpedwri/; best.pt → models/best.pt; papers, webinar .mp4, webinar/, smoke/, "Claude outputs/", docs/SPEC_v1.2_PROPOSED.md → _local/. Root now holds only CLAUDE.md, docs/, data/, models/, runs/, .venv/, _local/, .env, .DS_Store (+ .gitignore, .git, requirements.txt, scripts/).
+- Wrote .gitignore (full "Never commit" list + Python caches) before `git init -b main`.
+- Imports OK together: numpy 1.26.4, torch 2.2.2, statsmodels 0.14.4, scipy 1.13.1, ultralytics 8.4.216, pandas 2.3.3, opencv 4.11.0; Python 3.9.6. requirements.txt = `.venv/bin/pip freeze` (47 pins).
+- Re-verified on the Mac: best.pt SHA-256 301abc1774c28dd7c5adbcf1e8a79ed6771273615238b62dd179b622292b3a81 ✓; test_data.csv SHA-256 23de2db554d00499cd2685ff3a3970fd2413c197436071c4c8c61305a9fb611d ✓.
+- Step 5b on the Mac with scripts/read_checkpoint_meta.py (restricted unpickler on archive/data.pkl, no globals resolved beyond builtin containers, no tensors loaded): date 2023-03-28T07:19:08.955065, version 8.0.54, optimizer SGD, data meta.yaml, epochs 100, imgsz 640, model yolov8s.pt, batch 16, seed 0. Identical to the pre-kickoff read. GATE B comparison row: SGD, 0.611 or 0.612 (Samah picks at GATE B).
+- Tools: node v26.13.1; gh signed in as SamahMMorsi (HTTPS); git 2.50.1.
+- Data conventions (CLAUDE.md §2): read CSVs with encoding="utf-8-sig"; tag columns are 1/blank in dataset.csv and 1.0/blank in split CSVs → parse as numbers, blank = 0; study = patient_id + study_number; first presentation = any image with initial_exam = 1.
