@@ -32,7 +32,7 @@ Steps 1–5 below were run mechanically, without Samah at the keyboard. Steps 6 
 ## 2 · The demo path (AT7)
 1. Chrome closed and reopened, Wi-Fi off. Double-click `index.html`, then add `?case=5150-1&layers=r` to the address.
 2. Check: the breadcrumb is at the top, both views are visible, and only the green R1 box is on.
-3. Press **M**: nothing new appears (no model box reached 0.25).
+3. Press **M**: nothing new appears (no model box reached 0.25); the M button reads "· none here".
 4. Press **S**: dashed boxes labeled 0.16 and 0.13 appear on the fracture.
 5. Press **Esc**: the Finding screen opens with "10 missed" highlighted.
 6. Click "10 missed", then use the → arrow key to step through all 10 cases, then press **Esc**.

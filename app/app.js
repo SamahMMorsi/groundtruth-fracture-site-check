@@ -414,7 +414,7 @@
     html += '<div class="case-grid"><div class="views" id="views">' + viewsHtml(s, c) + "</div>";
     html += '<div class="panel">';
     html += '<div class="controls" role="group" aria-label="Layers and navigation">' +
-            layerBtn("r", "R", "Reference") + layerBtn("m", "M", "Model ≥ 0.25") + layerBtn("s", "S", "Below 0.25") +
+            layerBtn("r", "R", "Reference", s) + layerBtn("m", "M", "Model ≥ 0.25", s) + layerBtn("s", "S", "Below 0.25", s) +
             '<button type="button" class="ctl" id="prev" ' + (state.caseIdx > 0 ? "" : "disabled") + '>◀ Previous</button>' +
             '<button type="button" class="ctl" id="next" ' + (idxValid() && state.caseIdx < state.caseList.length - 1 ? "" : "disabled") + '>Next ▶</button>' +
             '<button type="button" class="ctl" id="back">Back (Esc)</button></div>';
@@ -439,8 +439,19 @@
     });
   }
   function idxValid() { return state.caseIdx >= 0 && state.caseList && state.caseList.length > 0; }
-  function layerBtn(k, key, label) {
-    return '<button type="button" class="ctl" data-layer="' + k + '" aria-pressed="' + state.layers[k] + '"><span class="key">' + key + "</span> " + label + "</button>";
+  /* How many boxes a layer has in this exam; a layer with none says so, so a tap that changes nothing isn't a puzzle. */
+  function layerCount(k, s) {
+    var n = 0;
+    s.images.forEach(function (im) {
+      if (k === "r") { n += im.refs.length; return; }
+      im.boxes.forEach(function (b) { if (k === "m" ? b.conf >= M.HIT_CONF : b.conf < M.HIT_CONF) { n += 1; } });
+    });
+    return n;
+  }
+  function layerBtn(k, key, label, s) {
+    var none = s && layerCount(k, s) === 0;
+    return '<button type="button" class="ctl" data-layer="' + k + '" aria-pressed="' + state.layers[k] + '"><span class="key">' + key + "</span> " + label +
+           (none ? '<span class="none"> · none here</span>' : "") + "</button>";
   }
   function legendHtml() {
     function sw(stroke, dash) {
