@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Groundtruth | Fracture AI Site Check</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="banner" class="banner" role="note">Real labels · real model outputs · research data. Not a commercial product. Not a validation of any vendor.</div>
+  <div id="fixture-banner" class="banner fixture" hidden>Synthetic 10-exam test file. The hand-checked counts are in docs/FIXTURE_SPEC.md.</div>
+  <div id="selfcheck-fail" class="banner fail" hidden></div>
+
+  <header class="top">
+    <div class="brand"><span class="brand-name">Groundtruth</span> <span class="brand-sub">Fracture AI Site Check</span></div>
+    <nav class="tabs" aria-label="Screens">
+      <a href="#cohort" data-screen="cohort">Cohort</a>
+      <a href="#finding" data-screen="finding">Finding</a>
+      <a href="#queue" data-screen="queue">Review queue</a>
+      <a href="#export" data-screen="export">Export</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section id="screen-cohort" class="screen" hidden></section>
+    <section id="screen-finding" class="screen" hidden></section>
+    <section id="screen-queue" class="screen" hidden></section>
+    <section id="screen-case" class="screen" hidden></section>
+    <section id="screen-export" class="screen" hidden></section>
+    <section id="screen-loading" class="screen"><p>Loading…</p></section>
+  </main>
+
+  <footer class="foot">
+    <p id="selfcheck" class="selfcheck">Self-check running…</p>
+    <p class="attrib">Images and annotations: GRAZPEDWRI-DX, Nagy E, et al. Sci Data 2022, CC BY 4.0. Converted to 8-bit JPEG and resized for display. Model: YOLOv8s by Ju R-Y and Cai W, Sci Rep 2023.</p>
+  </footer>
+
+  <script src="metrics.js"></script>
+  <script>
+    /* Pick the data file from an allowlist (SPEC C1). Classic script element, no fetch, so it works from file://. */
+    (function () {
+      var m = /[?&]cohort=([a-z]+)/.exec(window.location.search);
+      var name = m && m[1] === "fixture" ? "fixture" : "cohort";
+      window.COHORT_NAME = name;
+      var s = document.createElement("script");
+      s.src = "data/" + name + ".js";
+      s.onload = function () {
+        var a = document.createElement("script");
+        a.src = "app.js";
+        document.body.appendChild(a);
+      };
+      s.onerror = function () {
+        document.getElementById("screen-loading").innerHTML = "<p>Could not load data/" + name + ".js.</p>";
+      };
+      document.body.appendChild(s);
+    }());
+  </script>
+</body>
+</html>
