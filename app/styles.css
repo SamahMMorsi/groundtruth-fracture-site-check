@@ -149,6 +149,23 @@ dl.details dd { margin: 0; font-weight: 600; }
 .stats { font-size: 44px; font-weight: 800; margin: 8px 0 4px; }
 .for { font-size: 22px; font-weight: 600; border-left: 8px solid var(--ink); padding: 6px 12px; background: var(--bg-2); }
 .heldout { font-size: 22px; border-left: 8px solid var(--ok); padding: 6px 12px; background: #f0fdf4; }
+.explore { border: 2px solid var(--line); border-radius: 14px; padding: 8px 18px 14px; margin-top: 8px; }
+.seg { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0 12px; }
+.table-wrap { overflow-x: auto; }
+table.explore-table { border-collapse: collapse; width: 100%; font-size: 20px; }
+table.explore-table th, table.explore-table td { padding: 6px 10px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: middle; }
+table.explore-table thead th { background: var(--bg-2); font-size: 17px; line-height: 1.2; vertical-align: bottom; }
+table.explore-table td .zero { font-size: 17px; }
+@media (max-width: 700px) {
+  /* Phone: one card per subgroup, so every count button is on screen without sideways scrolling (SPEC A12). */
+  table.explore-table thead { display: none; }
+  table.explore-table, table.explore-table tbody, table.explore-table tr,
+  table.explore-table th, table.explore-table td { display: block; width: auto; }
+  table.explore-table tr { border: 2px solid var(--line); border-radius: 12px; margin-bottom: 10px; padding: 6px 12px; }
+  table.explore-table tbody th { border-bottom: none; font-size: 22px; padding: 4px 0; }
+  table.explore-table td { border-bottom: none; padding: 3px 0; }
+  table.explore-table td::before { content: attr(data-label) ": "; font-weight: 600; color: var(--ink-2); }
+}
 .details-panel { border: 2px solid var(--line); border-radius: 12px; padding: 8px 18px; margin-top: 8px; }
 .details-panel table { border-collapse: collapse; font-size: 18px; }
 .details-panel td, .details-panel th { padding: 4px 10px; border-bottom: 1px solid var(--line); text-align: left; }

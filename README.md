@@ -22,6 +22,7 @@ Built at the RSNA 2026 Vibe Coding Hackathon (Nov 30 – Dec 2, 2026). **Researc
 - **Review-first queue:** the missed first-presentation exams in a fixed, pre-specified order.
 - **Case screen:** both views. Reference boxes are green and solid, model boxes at ≥ 0.25 amber and solid, and below-threshold boxes (0.05 to < 0.25) dashed. The R, M and S keys or buttons toggle each layer. A rule trace explains every box, and a breadcrumb keeps the denominator on screen.
 - **Self-check:** on every launch, the browser re-scores all 1,035 exams from the raw boxes and must match the Python pipeline on every count.
+- **Exploratory, not pre-specified:** a collapsed panel on the Finding screen shows age band (< 5, 5 to < 12, ≥ 12) and cast vs no cast, by exam type. It gives Wilson intervals and no verdict, and its counts open exactly those exams too.
 - **Export:** a one-page summary (print → Save as PDF) with the featured case, limitations, the next review step and a link to the FHIR result.
 
 ## Results
@@ -69,7 +70,7 @@ Analysis plan v1.0 was frozen and committed on Nov 30, 2026 (commit `efb3f57`), 
 - **No network use in the app:** no CDN, analytics, backend or LLM. It runs from local files.
 - **Plan before results:** the analysis plan was committed before any test prediction, and the git history shows the order. No training, tuning or threshold choice on any data.
 - **Tests:**
-  - `pytest` (39 tests) and `node --test tests/metrics.test.js` (12 tests), including the acceptance tests: each count opens exactly those exams, and browser and Python agree on every outcome and box;
+  - `pytest` (39 tests) and `node --test tests/metrics.test.js` (14 tests), including the acceptance tests: each count opens exactly those exams, and browser and Python agree on every outcome and box;
   - `metrics.json` is byte-identical across runs.
 - **Security scan:** ArgosX scan of the hosted page, date and result to be added.
 - **How it was built:** with Claude Code. `docs/BUILD_LOG.md` records each step and decision.

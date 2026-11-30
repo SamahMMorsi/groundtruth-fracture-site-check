@@ -235,6 +235,59 @@ test("integrity · queue order follows the frozen §9 rule and every item opens 
   assert.deepStrictEqual([...M.missList(F, "missed:first").map((s) => s.id)], ["2-1", "3-1"], "fixture queue F2, F3");
 });
 
+const EXPLORE = [
+  { band: "lt5", cast: "all", py: "age_lt5" }, { band: "5to12", cast: "all", py: "age_5to12" },
+  { band: "ge12", cast: "all", py: "age_ge12" }, { band: "all", cast: "cast", py: "cast" },
+  { band: "all", cast: "nocast", py: "nocast" }
+];
+
+test("exploratory panel · subgroup numbers equal Python's (all exams), with Wilson CIs", () => {
+  const py = C.metrics.exploratory_not_prespecified;
+  for (const r of EXPLORE) {
+    const c = M.counts(C, { exam: "all", band: r.band, cast: r.cast });
+    assert.strictEqual(c.positive, py[r.py].n, r.py + " n");
+    assert.strictEqual(c.detected, py[r.py].x, r.py + " x");
+    assert.strictEqual(c.studies, py[r.py].studies, r.py + " studies");
+    const w = M.wilson(c.detected, c.positive);
+    assert.ok(Math.abs(w[0] - py[r.py].wilson[0]) < 1e-9 && Math.abs(w[1] - py[r.py].wilson[1]) < 1e-9, r.py + " Wilson");
+  }
+});
+
+test("exploratory panel · each subgroup count opens exactly those exams; breadcrumb names the subgroup", () => {
+  assert.strictEqual(M.isExploratory("missed:first"), false);
+  assert.deepStrictEqual(plain(M.parseKey("missed:first")), { kind: "missed", group: "first", band: "all", cast: "all" });
+  let lists = 0;
+  for (const X of [C, F]) {
+    for (const g of GROUPS) {
+      for (const r of EXPLORE) {
+        const c = M.counts(X, { exam: g, band: r.band, cast: r.cast });
+        for (const kind of ["missed", "false_alarm"]) {
+          const key = [kind, g, r.band, r.cast].join(":");
+          assert.strictEqual(M.isExploratory(key), true);
+          const list = M.missList(X, key);
+          assert.strictEqual(list.length, kind === "missed" ? c.missed : c.false_alarm, key);
+          assert.strictEqual(new Set(list.map((s) => s.id)).size, list.length, "no duplicates in " + key);
+          list.forEach((s, i) => {
+            if (g !== "all") { assert.strictEqual(s.exam_type, g, key); }
+            if (r.band !== "all") { assert.strictEqual(s.age_band, r.band, key); }
+            if (r.cast !== "all") { assert.strictEqual(!!s.cast, r.cast === "cast", key); }
+            const o = M.classified(X)[s.id].outcome;
+            assert.ok(kind === "missed" ? (o === "silent" || o === "flagged_elsewhere") : o === "false_alarm", key);
+            assert.ok(s.display, s.id + " has display images");
+            const bc = M.breadcrumb(X, key, s.id);
+            assert.strictEqual(bc.k, i + 1);
+            assert.strictEqual(bc.m, list.length);
+            assert.strictEqual(bc.N, kind === "missed" ? c.positive : c.negative);
+            assert.match(bc.text, /\(exploratory\)/);
+          });
+          lists += 1;
+        }
+      }
+    }
+  }
+  assert.strictEqual(lists, 60);
+});
+
 test("fixture reproduces the hand-checked numbers (SPEC C1)", () => {
   const h = M.headline(F, "all");
   assert.deepStrictEqual([h.x, h.n, h.silent, h.flagged], [4, 6, 1, 1]);
