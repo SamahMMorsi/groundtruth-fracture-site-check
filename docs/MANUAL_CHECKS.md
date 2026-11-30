@@ -1,0 +1,83 @@
+# Manual checks (Phase 8, GATE D) — for Samah
+
+Automated checks already pass: `node --test tests/metrics.test.js` (12/12: counts, Wilson, zero-positive message, AT1–AT5, image and queue integrity) and `pytest` (39/39, including `test_fhir.py`). These steps are the ones only a person can do. Write ✓ or a note after each line.
+
+The app lives in `app/` inside the project folder. "Open by double-click" means: in Finder, open `GroundtruthSiteCheck` → `app` → double-click `index.html`.
+
+To open a specific case after the app is open: click the address bar, go to the end of the address, type the part shown (for example `?case=5150-1&layers=rms`) right after `index.html`, and press Return.
+
+## 1 · Offline launch (Chrome and Safari)
+1. Turn Wi-Fi off.
+2. Quit Chrome completely (⌘Q), then open `index.html` by double-click (it opens in your default browser; if that is not Chrome, right-click → Open With → Google Chrome).
+3. Check: the footer says "Self-check: … matches the Python pipeline on every count ✓". No red banner anywhere.
+4. Click Cohort, Finding, Review queue and Export. Each one shows content.
+5. Repeat steps 2–4 in Safari (right-click `index.html` → Open With → Safari).
+
+## 2 · The demo path (AT7)
+1. Chrome closed and reopened, Wi-Fi off. Double-click `index.html`, then add `?case=5150-1&layers=r` to the address.
+2. Check: the breadcrumb is at the top, both views are visible, and only the green R1 box is on.
+3. Press **M**: nothing new appears (no model box reached 0.25).
+4. Press **S**: dashed boxes labeled 0.16 and 0.13 appear on the fracture.
+5. Press **Esc**: the Finding screen opens with "10 missed" highlighted.
+6. Click "10 missed", then use the → arrow key to step through all 10 cases, then press **Esc**.
+7. Check the footer ✓ again.
+
+## 3 · Export one page (AT8)
+1. Click **Export**, then **Save as PDF (Print)**. In the print dialog choose "Save as PDF" and check the preview says 1 page.
+2. Read these off the screen and off the PDF; they must match:
+   - N = 707, X = 694 detected, 13 missed;
+   - first presentation 247 / 257, follow-up 447 / 450, difference −3.2 points (CI −6.4 to −1.0), "Observed gap";
+   - featured case: "#1 of 10 in the review-first queue", exam 5150-1, outcome "Missed (silent) …".
+3. Save the PDF outside the project folder (PDFs are never committed).
+
+## 4 · Projector size
+1. Chrome full screen (⌃⌘F) at 100% zoom (⌘0).
+2. Check each screen reads clearly from across the room: headline numbers, breadcrumb, box labels.
+
+## 5 · Fixture view
+1. Open `index.html?cohort=fixture`.
+2. Check: purple banner "Synthetic 10-exam test file …"; Finding shows "Detected 4 of 6 … 2 missed" (1 silent, 1 flagged elsewhere); Review queue lists 2-1 then 3-1; footer ✓.
+
+## 6 · Radiologist spot check: overlay alignment
+Open each with `?case=<ID>&layers=rms` (all three layers on). For each: does the green box sit on the fracture as you would mark it, and do the amber/dashed boxes sit where the trace says? Note anything that looks shifted, flipped or on the wrong view.
+
+Missed exams (10 of 13, drawn with seed 20261130):
+
+| Exam | Type | Outcome | Alignment OK? |
+| --- | --- | --- | --- |
+| 100-1 | first | silent | |
+| 342-1 | first | silent | |
+| 359-2 | first | flagged elsewhere (reference box on the lateral view only; model box 0.77 on the frontal view) | |
+| 1611-1 | first | silent | |
+| 1640-2 | follow-up | silent | |
+| 1677-1 | first | silent | |
+| 2767-1 | first | silent | |
+| 2807-1 | first | silent | |
+| 3844-3 | first | silent | |
+| 5150-1 | first | silent | |
+
+False alarms (5 of 36, same seed):
+
+| Exam | Type | Alignment OK? |
+| --- | --- | --- |
+| 2338-1 | follow-up | |
+| 3151-1 | first | |
+| 3830-8 | follow-up | |
+| 4866-1 | first | |
+| 4967-1 | first | |
+
+## 7 · Featured case (SPEC A9)
+The featured case is the first of these, in queue order, that passes your overlay check. If you reject one, give the reason (it goes in BUILD_LOG).
+
+| Queue # | Exam | Outcome | Below-threshold box on the fracture | Age | Pass? |
+| --- | --- | --- | --- | --- | --- |
+| 1 | 5150-1 | silent | 0.16 | 10.8 | |
+| 2 | 100-1 | silent | 0.13 | 16.8 | |
+| 3 | 1677-1 | silent | 0.12 | 4.5 | |
+| 4 | 342-1 | silent | 0.08 | 7.6 | |
+| 5 | 2807-1 | silent | 0.07 | 7.1 | |
+
+All five have a below-threshold box, so the opening uses the "Below its threshold, it saw something" line (press **S**).
+
+## 8 · Phone (AT9, after Phase 9 when GitHub Pages is live)
+On your phone, open the Pages link. A miss count opens a case; the R, M and S buttons work; Back returns to the count; nothing needs a keyboard or hover.

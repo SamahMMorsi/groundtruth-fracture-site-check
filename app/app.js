@@ -224,7 +224,7 @@
   function groupCard(h, g) {
     var s = '<div class="group num"><h3>' + esc(h.label) + "</h3>";
     if (!h.n) {
-      s += '<p class="zero">No fractures in this group, so sensitivity can\'t be estimated.</p>';
+      s += '<p class="zero">' + esc(M.ZERO_POS_MSG) + '</p>';
     } else {
       s += '<p class="det">' + int(h.x) + " of " + int(h.n) + " detected · " + countBtn("missed:" + g, int(h.missed) + " missed") + "</p>";
       s += "<p>" + pct(h.p) + " · 95% CI " + ci(h.ci) + " · bootstrap " + ci(C.metrics.groups[g].bootstrap) + "</p>";
@@ -508,7 +508,7 @@
     [[f, "first"], [u, "followup"]].forEach(function (g) {
       var x = g[0];
       h += "<tr><td>" + esc(x.label) + "</td><td>" + (x.n ? x.x + " / " + x.n : "–") + "</td><td>" +
-           (x.n ? pct(x.p) + " (" + ci(x.ci) + ")" : "No fractures in this group, so sensitivity can't be estimated.") + "</td><td>" +
+           (x.n ? pct(x.p) + " (" + ci(x.ci) + ")" : esc(M.ZERO_POS_MSG)) + "</td><td>" +
            (x.n ? ci(m.groups[g[1]].bootstrap) : "–") + "</td><td>" + (x.fa.n ? x.fa.x + " / " + x.fa.n + " (" + pct(x.fa.p) + ")" + (x.fa.n < 30 ? " small sample" : "") : "–") + "</td></tr>";
     });
     h += "</tbody></table>";

@@ -288,6 +288,13 @@
     };
   }
 
+  /* Sensitivity text; a group with no exams with a fracture never shows 0% or NaN (plan §6). */
+  var ZERO_POS_MSG = "No fractures in this group, so sensitivity can't be estimated.";
+  function sensText(x, n) {
+    if (!(n > 0)) { return ZERO_POS_MSG; }
+    return x + " of " + n + " · " + fmtPct(x / n) + " (95% CI " + fmtCI(wilson(x, n)) + ")";
+  }
+
   function fmtInt(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ","); }
   function fmtPct(p, d) { return p === null || p === undefined ? "–" : (100 * p).toFixed(d === undefined ? 1 : d) + "%"; }
   function fmtCI(ci, d) {
@@ -304,6 +311,7 @@
     study: study, select: select, counts: counts, expectedKey: expectedKey, parseKey: parseKey,
     missList: missList, headline: headline, breadcrumb: breadcrumb, outcomeSentence: outcomeSentence,
     selfCheck: selfCheck, siteMix: siteMix, exportModel: exportModel,
+    ZERO_POS_MSG: ZERO_POS_MSG, sensText: sensText,
     fmtInt: fmtInt, fmtPct: fmtPct, fmtCI: fmtCI, fmtPts: fmtPts, fmtConf: fmtConf, fmtIoU: fmtIoU
   };
 }));
