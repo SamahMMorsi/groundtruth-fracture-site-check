@@ -1,0 +1,32 @@
+# Hand-checked fixture, docs/FIXTURE_SPEC.md (approved by Samah Morsi, MD, Nov 23, 2026). Synthetic: no real patient.
+filestem,patient_id,study_number,timehash,gender,age,laterality,projection,initial_exam,ao_classification,cast,diagnosis_uncertain,osteopenia,fracture_visible,metal,pixel_spacing,device_manufacturer
+# F1: Plain hit
+FX_F1_1,1,1,1011,F,9,L,1,1,,,,,1,,0.1,SYNTHETIC
+FX_F1_2,1,1,1012,F,9,L,2,1,,,,,,,0.1,SYNTHETIC
+# U1: Partial overlap still counts; same child as F1
+FX_U1_1,1,2,1021,F,9,L,1,,,1,,,1,,0.1,SYNTHETIC
+FX_U1_2,1,2,1022,F,9,L,2,,,1,,,,,0.1,SYNTHETIC
+# F2: Model saw it below the threshold
+FX_F2_1,2,1,2011,F,12,L,1,1,,,,,1,,0.1,SYNTHETIC
+FX_F2_2,2,1,2012,F,12,L,2,1,,,,,,,0.1,SYNTHETIC
+# F3: Box above threshold, but overlap below 0.1
+FX_F3_1,3,1,3011,F,7,L,1,1,,,,,1,,0.1,SYNTHETIC
+FX_F3_2,3,1,3012,F,7,L,2,1,,,,,,,0.1,SYNTHETIC
+# F4: Hit on the second image only; mixed exam tags
+FX_F4_1,4,1,4011,F,10,L,1,1,,,,,,,0.1,SYNTHETIC
+FX_F4_2,4,1,4012,F,10,L,2,,,,,,1,,0.1,SYNTHETIC
+# U2: Just above the 0.1 overlap rule
+FX_U2_1,4,2,4021,F,10,L,1,,,,,,1,,0.1,SYNTHETIC
+FX_U2_2,4,2,4022,F,10,L,2,,,,,,,,0.1,SYNTHETIC
+# F5: Box >= 0.25 on a negative study
+FX_F5_1,5,1,5011,F,6,L,1,1,,,,,,,0.1,SYNTHETIC
+FX_F5_2,5,1,5012,F,6,L,2,1,,,,,,,0.1,SYNTHETIC
+# F6: Sub-threshold boxes never count
+FX_F6_1,6,1,6011,F,3,L,1,1,,,,,,,0.1,SYNTHETIC
+FX_F6_2,6,1,6012,F,3,L,2,1,,,,,,,0.1,SYNTHETIC
+# U3: Nothing anywhere
+FX_U3_1,7,1,7011,F,13,L,1,,,,,,,,0.1,SYNTHETIC
+FX_U3_2,7,1,7012,F,13,L,2,,,,,,,,0.1,SYNTHETIC
+# X1: Would be a hit, so excluding it changes the counts
+FX_X1_1,8,1,8011,F,11,L,1,1,,,1,,1,,0.1,SYNTHETIC
+FX_X1_2,8,1,8012,F,11,L,2,1,,,,,,,0.1,SYNTHETIC

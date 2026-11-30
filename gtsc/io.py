@@ -17,9 +17,12 @@ CLASS_NAMES = ["boneanomaly", "bonelesion", "foreignbody", "fracture", "metal",
 FRACTURE_CLASS = 3
 
 
-def read_table(path):
-    """Read dataset.csv or a split CSV with numeric tags (blank -> 0)."""
-    df = pd.read_csv(path, encoding="utf-8-sig", dtype={"filestem": str})
+def read_table(path, comment=None):
+    """Read dataset.csv or a split CSV with numeric tags (blank -> 0).
+
+    comment: pass "#" for the fixture, whose CSV carries one-line reasons.
+    """
+    df = pd.read_csv(path, encoding="utf-8-sig", dtype={"filestem": str}, comment=comment)
     for col in TAG_COLUMNS:
         df[col] = pd.to_numeric(df[col], errors="raise").fillna(0).astype(int)
     df["patient_id"] = pd.to_numeric(df["patient_id"], errors="raise").astype(int)
