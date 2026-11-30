@@ -6,6 +6,22 @@ The app lives in `app/` inside the project folder. "Open by double-click" means:
 
 To open a specific case after the app is open: click the address bar, go to the end of the address, type the part shown (for example `?case=5150-1&layers=rms`) right after `index.html`, and press Return.
 
+## Results so far (Mon Nov 30, ~4:00 PM CT, run by Claude)
+Steps 1–5 below were run mechanically, without Samah at the keyboard. Steps 6 and 7 are Samah's radiologist judgment and are still open.
+
+| Step | Result | How it was checked |
+| --- | --- | --- |
+| 1 · Safari, double-click | ✓ Opens from the Desktop fully styled; Cohort screen and Held-out line shown | Samah's own Safari, `file:///Users/samahmorsi/Desktop/GroundtruthSiteCheck/app/index.html` |
+| 1 · Chrome, double-click | ✗ on this Mac only: "Could not load data/cohort.js", page unstyled | Samah's own Chrome. Cause: macOS Desktop privacy. Chrome may read only the file it was handed (`index.html`), not `styles.css` or `data/`. The identical files copied outside the Desktop load fully in the same Chrome. Not an app bug. Fix below. |
+| 1 · offline, self-check | ✓ "matches the Python pipeline on every count ✓", no red banner | Chrome (headless) on the Desktop `file://` path with all network blocked (dead proxy) |
+| 1 · four tabs | ✓ Cohort, Finding, Review queue and Export each show content | built-in browser via `localhost:8765` |
+| 2 · AT7 demo path | ✓ `?case=5150-1&layers=r`: breadcrumb "case 1 of 10 · out of 257", only R1 on, both views; M adds nothing; S adds dashed 0.16 and 0.13; Esc → Finding with "10 missed" highlighted; → steps 5150-1, 100-1, 1677-1, 342-1, 2807-1, 178-1, 1611-1, 2767-1, 3844-3, 359-2 and stops at 10 of 10; Esc back; footer ✓ | built-in browser via `localhost:8765`, real key presses |
+| 3 · AT8 export | ✓ 1 page; PDF and screen both show 707, 694, 13 missed, 247/257, 447/450, −3.2 (−6.4 to −1.0), "Observed gap", 5150-1 "#1 of 10 in the review-first queue", "Missed (silent)" | Chrome print-to-PDF (letter, no header/footer); PDF kept outside the repo |
+| 4 · projector size | ✓ no sideways overflow at 1920×1080 or 1280×720; body 20 px, breadcrumb 22 px, headline numbers large | built-in browser at both sizes. Samah: glance from across the room before the recording. |
+| 5 · fixture | ✓ purple "Synthetic 10-exam test file" banner; "Detected 4 of 6 … 2 missed"; 1 silent, 1 flagged elsewhere; queue 2-1 then 3-1; footer ✓ (9 analyzed exams, 1 excluded as uncertain) | built-in browser via `localhost:8765` |
+
+**Chrome fix (Samah, about a minute).** System Settings → Privacy & Security → Files & Folders → Google Chrome → turn on **Desktop Folder**. If Chrome shows "Full Disk Access" there instead, go to Privacy & Security → Full Disk Access and turn Google Chrome off, then on again. Then quit Chrome completely (⌘Q) and double-click `index.html` again. Until then, use Safari for the double-click demo; it already works.
+
 ## 1 · Offline launch (Chrome and Safari)
 1. Turn Wi-Fi off.
 2. Quit Chrome completely (⌘Q), then open `index.html` by double-click (it opens in your default browser; if that is not Chrome, right-click → Open With → Google Chrome).
