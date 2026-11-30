@@ -45,3 +45,5 @@ One line per finished step, plus decisions and reasons. Times are Central Time.
 
 ## Phase 4 · Test predictions (Mon Nov 30)
 - scripts/run_predictions.py: frozen-plan guard; 20-image equivalence check (valid filestems sorted, sampled with default_rng(20261130), list in data/work/equivalence.json); test run conf 0.01, all classes saved, resume by filestem via data/work/predictions_done.txt.
+- 09:58 First run: guard ok (plan efb3f57); equivalence check PASSED (20 valid images, 44 boxes ≥ 0.25, identical, max abs diff 0.0). Test loop then SIGKILLed (exit 137) before the first image was written: in Ultralytics 8.4.216 a list-of-paths source is loaded into memory up front (probe: 6.5 GB max RSS for 100 PNGs; 32 GB RAM). Empty CSV and done-list removed.
+- Fix (implementation only, no analysis change): one path per `model.predict(..., stream=True)` call with the same arguments and loader, as the equivalence check already did (probe: 0.77 GB for 60 images).

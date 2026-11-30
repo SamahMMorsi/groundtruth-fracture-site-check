@@ -135,9 +135,17 @@ def main():
         wr = csv.writer(fh)
         if new_file:
             wr.writerow(FIELDS)
-        paths = [os.path.join(WORK, "images", "test", s + ".png") for s in todo]
-        for i, r in enumerate(model.predict(paths, stream=True, verbose=False, **ARGS)):
-            stem = os.path.splitext(os.path.basename(r.path))[0]
+        # One path per predict() call: in Ultralytics 8.4.216 a list source is
+        # loaded into memory up front (6.5 GB for 100 PNGs; the first run was
+        # SIGKILLed at 2,029). Same loader and arguments per image.
+        for i, stem in enumerate(todo):
+            path = os.path.join(WORK, "images", "test", stem + ".png")
+            results = list(model.predict(path, stream=True, verbose=False, **ARGS))
+            if len(results) != 1:
+                raise SystemExit("expected one result for %s" % stem)
+            r = results[0]
+            if os.path.splitext(os.path.basename(r.path))[0] != stem:
+                raise SystemExit("result path mismatch for %s" % stem)
             for cls, conf, x, y, w, h, iw, ih in boxes_of(r):
                 wr.writerow([stem, cls, CLASS_NAMES[cls], "%.6f" % conf,
                              "%.6f" % x, "%.6f" % y, "%.6f" % w, "%.6f" % h, iw, ih])
