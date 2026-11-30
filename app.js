@@ -26,7 +26,7 @@
   var wBench = C.metrics.site_mix.w_benchmark;
 
   var state = {
-    layers: parseLayers(), w: wBench, splitOpen: false, details: false,
+    layers: parseLayers(), w: wBench, splitOpen: false, details: false, exploreOpen: false, exploreExam: "all",
     origin: "finding", highlight: null, lastScreen: "cohort"
   };
 
@@ -212,6 +212,7 @@
     }
     html += "</section>";
     html += siteMixHtml();
+    html += '<div id="explore-wrap">' + exploratoryHtml() + "</div>";
     $("screen-finding").innerHTML = html;
     $("split-toggle").onclick = function () {
       state.splitOpen = !state.splitOpen;
@@ -220,6 +221,7 @@
       this.innerHTML = "Split by exam type " + (state.splitOpen ? "▴" : "▾");
     };
     bindSlider();
+    bindExplore();
   }
   function groupCard(h, g) {
     var s = '<div class="group num"><h3>' + esc(h.label) + "</h3>";
@@ -234,6 +236,56 @@
     s += "<p>False alarms: " + (h.fa.n ? countBtn("false_alarm:" + g, h.fa.x + " of " + h.fa.n) + " (" + pct(h.fa.p) + ", 95% CI " + ci(h.fa.ci) + ")" +
          (h.fa.n < 30 ? ' <b>small sample</b>' : "") : "no exams without a fracture") + "</p>";
     return s + "</div>";
+  }
+
+  /* ---------- Exploratory subgroups (not pre-specified; collapsed by default) ---------- */
+  var EXPLORE_ROWS = [
+    { label: "Age < 5", band: "lt5", cast: "all" },
+    { label: "Age 5 to < 12", band: "5to12", cast: "all" },
+    { label: "Age ≥ 12", band: "ge12", cast: "all" },
+    { label: "Cast", band: "all", cast: "cast" },
+    { label: "No cast", band: "all", cast: "nocast" }
+  ];
+  function exploratoryHtml() {
+    var g = state.exploreExam;
+    var h = '<button type="button" class="toggle" id="explore-toggle" aria-expanded="' + state.exploreOpen +
+            '" aria-controls="explore">Exploratory: not pre-specified ' + (state.exploreOpen ? "▴" : "▾") + "</button>";
+    h += '<section id="explore" class="explore" ' + (state.exploreOpen ? "" : "hidden") + ">";
+    h += '<p class="small">Not in the frozen analysis plan. Age band and cast are shown to explore, with Wilson 95% intervals and no verdict. ' +
+         "Groups are small, and cast occurs only in follow-up exams. Each count opens exactly those exams.</p>";
+    h += '<div class="seg" role="group" aria-label="Exam type">' + ["all", "first", "followup"].map(function (e) {
+      return '<button type="button" class="ctl" data-explore-exam="' + e + '" aria-pressed="' + (e === g) + '">' + esc(M.GROUP_LABEL[e]) + "</button>";
+    }).join("") + "</div>";
+    h += '<div class="table-wrap"><table class="explore-table num"><thead><tr><th>Subgroup</th><th>Exams with a fracture</th>' +
+         "<th>Detected</th><th>Missed</th><th>Sensitivity (Wilson 95% CI)</th><th>False alarms (exams without a fracture)</th></tr></thead><tbody>";
+    EXPLORE_ROWS.forEach(function (r) {
+      var c = M.counts(C, { exam: g, band: r.band, cast: r.cast });
+      var key = function (kind) { return kind + ":" + g + ":" + r.band + ":" + r.cast; };
+      h += "<tr><th>" + esc(r.label) + '</th><td data-label="Exams with a fracture">' + int(c.positive) + '</td><td data-label="Detected">' + int(c.detected) + "</td>";
+      h += '<td data-label="Missed">' + (c.positive ? countBtn(key("missed"), int(c.missed) + " missed") : "–") + "</td>";
+      h += '<td data-label="Sensitivity (95% CI)">' + (c.positive ? pct(c.sensitivity) + " (" + ci(M.wilson(c.detected, c.positive)) + ")" : '<span class="zero">' + esc(M.ZERO_POS_MSG) + "</span>") + "</td>";
+      h += '<td data-label="False alarms">' + (c.negative ? countBtn(key("false_alarm"), int(c.false_alarm) + " of " + int(c.negative)) + " (" + pct(c.false_alarm_rate) + ")" +
+                     (c.negative < 30 ? " <b>small sample</b>" : "") : "no exams without a fracture") + "</td></tr>";
+    });
+    h += "</tbody></table></div></section>";
+    return h;
+  }
+  function bindExplore() {
+    $("explore-toggle").onclick = function () {
+      state.exploreOpen = !state.exploreOpen;
+      $("explore").hidden = !state.exploreOpen;
+      this.setAttribute("aria-expanded", String(state.exploreOpen));
+      this.innerHTML = "Exploratory: not pre-specified " + (state.exploreOpen ? "▴" : "▾");
+    };
+    Array.prototype.forEach.call(document.querySelectorAll("[data-explore-exam]"), function (b) {
+      b.onclick = function () {
+        state.exploreExam = b.getAttribute("data-explore-exam");
+        $("explore-wrap").innerHTML = exploratoryHtml();
+        bindExplore();
+        var again = document.querySelector('[data-explore-exam="' + state.exploreExam + '"]');
+        if (again) { again.focus({ preventScroll: true }); }
+      };
+    });
   }
 
   /* ---------- Site mix (pre-specified secondary) ---------- */
@@ -486,6 +538,7 @@
     if (state.origin === "queue") { go("#queue"); return; }
     state.highlight = state.caseKey;
     if (/:(first|followup)$/.test(state.caseKey)) { state.splitOpen = true; }
+    if (M.isExploratory(state.caseKey)) { state.exploreOpen = true; state.exploreExam = M.parseKey(state.caseKey).group; }
     go("#finding");
   }
 

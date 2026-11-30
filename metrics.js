@@ -14,6 +14,9 @@
   var COUNT_FIELDS = ["studies", "children", "positive", "negative", "detected", "silent",
                       "flagged_elsewhere", "false_alarm", "missed"];
   var GROUP_LABEL = { all: "All exams", first: "First presentation", followup: "Follow-up" };
+  /* Exploratory subgroups (not pre-specified): age band and cast. */
+  var BAND_LABEL = { lt5: "age < 5", "5to12": "age 5 to < 12", ge12: "age ≥ 12" };
+  var CAST_LABEL = { cast: "cast", nocast: "no cast" };
 
   /* IoU of two normalized xywh boxes ({x, y, w, h}); same arithmetic as gtsc/matching.py. */
   function iou(a, b) {
@@ -140,17 +143,26 @@
   }
 
   /*
-   * Lists behind every clickable count. Key: "<kind>:<group>", kind one of
-   * missed | silent | flagged_elsewhere | false_alarm | detected_examples.
+   * Lists behind every clickable count. Key: "<kind>:<group>[:<band>:<cast>]", kind one of
+   * missed | silent | flagged_elsewhere | false_alarm | detected_examples. The optional
+   * band (lt5 | 5to12 | ge12 | all) and cast (cast | nocast | all) parts are the
+   * exploratory subgroups; without them the key means all ages, cast or not.
    */
   function parseKey(key) {
     var p = String(key).split(":");
-    return { kind: p[0], group: p[1] || "all" };
+    return { kind: p[0], group: p[1] || "all", band: p[2] || "all", cast: p[3] || "all" };
+  }
+  function isExploratory(key) { var k = parseKey(key); return k.band !== "all" || k.cast !== "all"; }
+  function subgroupLabel(k) {
+    var parts = [];
+    if (k.band && k.band !== "all") { parts.push(BAND_LABEL[k.band]); }
+    if (k.cast && k.cast !== "all") { parts.push(CAST_LABEL[k.cast]); }
+    return parts.join(", ");
   }
 
   function missList(cohort, key) {
     var k = parseKey(key), cls = classified(cohort);
-    var list = select(cohort, { exam: k.group }).filter(function (s) {
+    var list = select(cohort, { exam: k.group, band: k.band, cast: k.cast }).filter(function (s) {
       var o = cls[s.id].outcome;
       if (k.kind === "missed") { return o === "silent" || o === "flagged_elsewhere"; }
       if (k.kind === "detected_examples") { return o === "detected" && s.display; }
@@ -175,10 +187,12 @@
   }
 
   /* Numbers for one group's headline (Finding screen, breadcrumb and export all use this). */
-  function headline(cohort, group) {
-    var c = counts(cohort, { exam: group || "all" });
+  function headline(cohort, group, sub) {
+    sub = sub || {};
+    var c = counts(cohort, { exam: group || "all", band: sub.band, cast: sub.cast });
+    var extra = subgroupLabel(sub);
     return {
-      group: group || "all", label: GROUP_LABEL[group || "all"],
+      group: group || "all", label: GROUP_LABEL[group || "all"] + (extra ? " · " + extra : ""),
       x: c.detected, n: c.positive, p: c.sensitivity, ci: wilson(c.detected, c.positive),
       missed: c.missed, silent: c.silent, flagged: c.flagged_elsewhere,
       studies: c.studies, children: c.children, negative: c.negative,
@@ -188,17 +202,18 @@
 
   /* Breadcrumb model (SPEC A2). */
   function breadcrumb(cohort, key, id) {
-    var k = parseKey(key), list = missList(cohort, key), h = headline(cohort, k.group);
+    var k = parseKey(key), list = missList(cohort, key), h = headline(cohort, k.group, k);
+    var extra = subgroupLabel(k), groupText = GROUP_LABEL[k.group] + (extra ? " · " + extra + " (exploratory)" : "");
     var idx = -1;
     for (var i = 0; i < list.length; i++) { if (list[i].id === id) { idx = i; } }
     var kindLabel = { missed: "missed", silent: "missed (silent)", flagged_elsewhere: "missed (flagged elsewhere)",
                       false_alarm: "false alarm", detected_examples: "detected examples" }[k.kind];
     var neg = k.kind === "false_alarm";
     return {
-      group: GROUP_LABEL[k.group], kind: kindLabel, k: idx + 1, m: list.length,
+      group: groupText, kind: kindLabel, k: idx + 1, m: list.length,
       N: neg ? h.negative : h.n,
       denominator: neg ? "exams without a fracture" : "exams with a fracture",
-      text: GROUP_LABEL[k.group] + " · " + kindLabel + " · case " + (idx + 1) + " of " + list.length +
+      text: groupText + " · " + kindLabel + " · case " + (idx + 1) + " of " + list.length +
             " · out of " + fmtInt(neg ? h.negative : h.n) + " " +
             (neg ? "exams without a fracture" : "exams with a fracture") +
             " · counted at confidence ≥ 0.25, overlap IoU ≥ 0.1"
@@ -307,6 +322,7 @@
 
   return {
     HIT_CONF: HIT_CONF, SUB_CONF: SUB_CONF, IOU_MIN: IOU_MIN, GROUP_LABEL: GROUP_LABEL, COUNT_FIELDS: COUNT_FIELDS,
+    BAND_LABEL: BAND_LABEL, CAST_LABEL: CAST_LABEL, isExploratory: isExploratory, subgroupLabel: subgroupLabel,
     iou: iou, bestRef: bestRef, classifyStudy: classifyStudy, wilson: wilson, classified: classified,
     study: study, select: select, counts: counts, expectedKey: expectedKey, parseKey: parseKey,
     missList: missList, headline: headline, breadcrumb: breadcrumb, outcomeSentence: outcomeSentence,
