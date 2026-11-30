@@ -61,39 +61,41 @@ Missed exams (10 of 13, drawn with seed 20261130):
 
 | Exam | Type | Outcome | Alignment OK? |
 | --- | --- | --- | --- |
-| 100-1 | first | silent | |
-| 342-1 | first | silent | |
-| 359-2 | first | flagged elsewhere (reference box on the lateral view only; model box 0.77 on the frontal view) | |
-| 1611-1 | first | silent | |
-| 1640-2 | follow-up | silent | |
-| 1677-1 | first | silent | |
-| 2767-1 | first | silent | |
-| 2807-1 | first | silent | |
-| 3844-3 | first | silent | |
-| 5150-1 | first | silent | |
+| 100-1 | first | silent | ✓ |
+| 342-1 | first | silent | ✓ |
+| 359-2 | first | flagged elsewhere (reference box on the lateral view only; model box 0.77 on the frontal view) | ✓ |
+| 1611-1 | first | silent | ✓ |
+| 1640-2 | follow-up | silent | ✓ |
+| 1677-1 | first | silent | ✓ |
+| 2767-1 | first | silent | ✓ |
+| 2807-1 | first | silent | ✓ |
+| 3844-3 | first | silent | ✓ |
+| 5150-1 | first | silent | ✓ |
 
 False alarms (5 of 36, same seed):
 
 | Exam | Type | Alignment OK? |
 | --- | --- | --- |
-| 2338-1 | follow-up | |
-| 3151-1 | first | |
-| 3830-8 | follow-up | |
-| 4866-1 | first | |
-| 4967-1 | first | |
+| 2338-1 | follow-up | ✓ |
+| 3151-1 | first | ✓ |
+| 3830-8 | follow-up | ✓ |
+| 4866-1 | first | ✓ |
+| 4967-1 | first | ✓ |
 
 ## 7 · Featured case (SPEC A9)
 The featured case is the first of these, in queue order, that passes your overlay check. If you reject one, give the reason (it goes in BUILD_LOG).
 
 | Queue # | Exam | Outcome | Below-threshold box on the fracture | Age | Pass? |
 | --- | --- | --- | --- | --- | --- |
-| 1 | 5150-1 | silent | 0.16 | 10.8 | |
-| 2 | 100-1 | silent | 0.13 | 16.8 | |
-| 3 | 1677-1 | silent | 0.12 | 4.5 | |
-| 4 | 342-1 | silent | 0.08 | 7.6 | |
-| 5 | 2807-1 | silent | 0.07 | 7.1 | |
+| 1 | 5150-1 | silent | 0.16 | 10.8 | ✓ |
+| 2 | 100-1 | silent | 0.13 | 16.8 | ✓ |
+| 3 | 1677-1 | silent | 0.12 | 4.5 | ✓ |
+| 4 | 342-1 | silent | 0.08 | 7.6 | ✓ |
+| 5 | 2807-1 | silent | 0.07 | 7.1 | ✓ |
 
 All five have a below-threshold box, so the opening uses the "Below its threshold, it saw something" line (press **S**).
+
+**Result (Mon Nov 30, ~4:20 PM CT): Samah checked all 15 spot-check exams in Safari with R, M and S on; all 15 look right (no shifted, flipped or wrong-view overlays). Featured case: 5150-1, queue #1, the first that passes. The app already falls back to queue #1 when meta.featured is unset, so the `?case=5150-1&layers=r` bookmark, the Export block and AT5 need no rebuild.**
 
 ## 8 · Phone (AT9, after Phase 9 when GitHub Pages is live)
 On your phone, open the Pages link. A miss count opens a case; the R, M and S buttons work; Back returns to the count; nothing needs a keyboard or hover.
