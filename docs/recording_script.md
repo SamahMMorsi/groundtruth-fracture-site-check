@@ -4,12 +4,23 @@ Screen take of the real app plus an on-camera close, joined. **Limit: ≤ 580 sp
 
 **Changes from v1.4** (after an independent review by Claude Fable 5.2, Nov 30): opening line names the headline; "first visit" → "first presentation" to match the screens; "the commit is on screen" removed (the case screen shows the source line, not the commit); 359-2 described as it is (reference box on the lateral view only); "vendor number" framing softened; the department path shown with the hand-checked test file; answer A no longer overclaims; on-camera close shortened.
 
-## Before recording
+## Before recording (numbered checklist, Tue ~7:30 PM)
 
-- **Browser: Safari**, or Chrome only after it has Desktop-folder permission (MANUAL_CHECKS step 1). Full screen, 100% zoom, Wi-Fi off, Do Not Disturb on.
-- **Tab 1:** `app/index.html?case=5150-1&layers=r`. Both views visible, only the green R1 box on, breadcrumb at the top, footer ✓.
-- **Tab 2:** `app/index.html?cohort=fixture#finding` (purple "Synthetic 10-exam test file" banner). Switch to it with ⌃Tab at the Export step.
-- Rehearse once: **M**, **S**, click the breadcrumb, click "10 missed", **Esc**, Review queue → 359-2, Export, ⌃Tab. Then reload tab 1.
+1. **Browser.** Use **Safari**: it opens the app from the Desktop by double-click (checked Nov 30). Use Chrome only if it can read the Desktop folder: System Settings → Privacy & Security → Files & Folders → Google Chrome → turn on **Desktop Folder** (if it shows "Full Disk Access" instead, turn Google Chrome off and on again under Full Disk Access), then quit Chrome with ⌘Q and reopen it. Test: double-click `app/index.html`; the page must be styled and the footer must end in ✓. If it shows "Could not load data/cohort.js", Chrome still can't read the folder: use Safari.
+2. **Quiet machine.** Wi-Fi off. Focus → Do Not Disturb on. Quit Slack, Mail, Messages and anything else that can pop up. Display at its Default resolution. Plug in the charger.
+3. **Fresh launch.** Quit the browser and reopen it. Double-click `app/index.html` once; check the footer ✓ and no red banner.
+4. **Tab 1:** add `?case=5150-1&layers=r` after `index.html` and press Return. Check: breadcrumb at the top, both views, only the green R1 box, the M button reads "· none here".
+5. **Tab 2:** open a second tab with `index.html?cohort=fixture#finding`. Check: purple "Synthetic 10-exam test file" banner, "Detected 4 of 6". Switch back to tab 1 (⌃⇧Tab).
+6. **Full screen, 100% zoom** (⌘0). Close the sidebar.
+7. **Rehearse the path once, silently:** M, S, click the breadcrumb, click "10 missed", Esc, Cohort, Finding (the split stays open), drag the slider to 80% (reads 96.8%), Review queue → the last item, 359-2, Export, ⌃Tab to tab 2 and back. Then reload tab 1 (step 4) so it starts clean: green box only.
+8. **Microphone:** ⌘⇧5 → Options → Microphone → MacBook Pro Microphone. Say one sentence and play it back.
+9. **Record the screen take** (⌘⇧5 → Record Entire Screen) from the case through "It shows where to look." Stop from the menu bar. A second take is fine; keep the better one.
+10. **Camera take:** QuickTime → File → New Movie Recording, same microphone; read the on-camera text; two or three takes.
+11. **Join and export:** open the screen take in QuickTime → Edit → Add Clip to End → the camera take → File → Export As → 1080p (iMovie if the join fails). Then Claude converts it with `avconvert` and checks that it runs ≤ 4:50.
+
+## Fallback: a rough full take at midday (Tue ~12:00–12:30 PM)
+
+Do steps 1–11 once at midday with the then-current script, without polishing. Keep that file as `Groundtruth_Finals_ROUGH.mp4`. If the 8 PM take fails (machine, audio, time), submit the rough take; if 8 PM goes well, delete it. The midday run also times the script at your real pace: if it runs over 4:50, cut in the order listed at the end of this file before 6 PM.
 
 ## Screen take
 
@@ -33,7 +44,7 @@ Screen take of the real app plus an on-camera close, joined. **Limit: ≤ 580 sp
 > One click opens them.
 
 **[Point to the rule trace]**
-> For each model box: its confidence, its overlap with the radiologists' box, and the rule. A box counts at 0.25 or above, if it overlaps at IoU 0.1 or more. I committed that rule to git before the model saw a single test image. This child appears only in the test split, never in training. And your browser just re-scored all 1,035 exams. It matches the Python pipeline on every count.
+> For each model box: its confidence, its overlap with the radiologists' box, and the rule. A box counts at 0.25 or above, if it overlaps at IoU 0.1 or more. I committed that rule to git before the first test prediction; the commit order shows it. This child appears only in the test split, never in training. And your browser just re-scored all 1,035 exams. It matches the Python pipeline on every count.
 
 **[Press Esc]**
 
@@ -48,7 +59,7 @@ Screen take of the real app plus an on-camera close, joined. **Limit: ≤ 580 sp
 **[Click Finding]**
 > Overall, it detected 694 of 707 exams with a fracture, 98.2 percent. But 450 of those 707 are follow-up films of fractures already diagnosed. Only 257 are first presentations, the reads where a miss changes care.
 
-**[Click Split by exam type]**
+**[Don't click "Split by exam type": it is already open (▴) since the breadcrumb at 0:11; a click would close it. Scroll down to the two group cards]**
 > On first presentations it found 247 of 257, 96.1 percent. On follow-ups, 447 of 450, 99.3 percent. That's a 3.2-point gap, and the confidence interval, minus 6.4 to minus 1.0, excludes zero. The headline was borrowing performance from the follow-up films.
 
 ### 2:55–3:15 · Site mix
@@ -81,8 +92,8 @@ Screen take of the real app plus an on-camera close, joined. **Limit: ≤ 580 sp
 
 Look into the camera. Laptop at eye level, light in front, plain wall behind.
 
-> So what can your department do? Ask any vendor for first-presentation sensitivity at the threshold it will ship. Read every miss before go-live. And box 200 of your own first-presentation fractures to run this same check; the schema and a test file are in the repo. I can't be in the room; my answers and the frozen plan are on the project page. Thank you.
+> So what can your department do? Ask any vendor for first-presentation sensitivity at the threshold it will ship. Read every miss before go-live. And box 200 of your own first-presentation fracture exams to run this same check; the schema and a test file are in the repo. I can't be in the room; my answers and the frozen plan are on the project page. Thank you.
 
 ## Count
 
-Measured with code on the quoted lines only (Nov 30 evening): **571 words** (screen take 506, on camera 65), limit 580. At the rehearsed pace of about 2 words per second that is about 4:45 before pauses for clicks, so time the dry run. If it runs long, cut in this order: "One click opens them."; "Arguable, and shown."; "So what can your department do?". Never cut the finding.
+Measured with code on the quoted lines only (Nov 30 evening): **574 words** (screen take 508, on camera 66), limit 580. At the rehearsed pace of about 2 words per second that is about 4:47 before pauses for clicks, so time the dry run. If it runs long, cut in this order: "One click opens them."; "Arguable, and shown."; "So what can your department do?". Never cut the finding.

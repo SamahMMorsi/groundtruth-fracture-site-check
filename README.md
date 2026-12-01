@@ -27,7 +27,7 @@ Built at the RSNA 2026 Vibe Coding Hackathon (Nov 30 – Dec 2, 2026). All code 
 
 ## Results
 
-Analysis plan v1.0 was frozen and committed on Nov 30, 2026 (commit `efb3f57`), before any test prediction existed.
+Analysis plan v1.0 was frozen and committed on Nov 30, 2026 (commit `efb3f57`) before the first test predictions were committed (`efe07a3`), as the commit order shows; the prediction script refuses to run on the test split until the frozen plan is committed.
 
 | Group | Detected | Sensitivity (Wilson 95% CI) | Patient-cluster bootstrap 95% CI |
 | --- | --- | --- | --- |
@@ -88,7 +88,7 @@ Analysis plan v1.0 was frozen and committed on Nov 30, 2026 (commit `efb3f57`), 
 
 ## Analysis plan
 
-The full text is in `docs/ANALYSIS_PLAN.md`, frozen as v1.0 at commit `efb3f57` before any test prediction existed.
+The full text is in `docs/ANALYSIS_PLAN.md`, frozen as v1.0 at commit `efb3f57`, which precedes the first test-prediction commit (`efe07a3`) in the git history.
 
 - **Cohort:** the Ju & Cai test split, with 2,029 images, 1,063 exams and 610 children. Exams with any image tagged `diagnosis_uncertain` are excluded (28). That leaves 1,035 exams from 590 children: 707 with a fracture and 328 without.
 - **Unit:** the exam (one visit, `patient_id` + `study_number`).
