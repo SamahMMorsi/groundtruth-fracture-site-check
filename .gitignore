@@ -19,3 +19,6 @@ _local/
 __pycache__/
 *.pyc
 .pytest_cache/
+
+# Private Hub instructions for Claude.ai (not part of the public project)
+hub changes.md
