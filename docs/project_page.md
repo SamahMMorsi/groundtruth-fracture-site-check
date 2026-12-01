@@ -1,0 +1,92 @@
+# Project page: final text for the Hub form (DRAFT for Samah's review, Nov 30 evening)
+
+Field by field, in the order of the Hub form (hackathon.rsna.org → My Projects). Fields marked * are required. **[Samah: …]** marks what only Samah can supply or decide; everything else is ready to paste. Numbers come from `docs/RESULTS.md`. Plan: paste and **submit Tuesday morning** (the project page decides the finalists), then resubmit Tuesday night with the video link; resubmission is allowed until Wed Dec 2, 11:00 AM CT.
+
+## 1 · The project
+
+**Project name\***
+Groundtruth | Fracture AI Site Check
+
+**Category\***
+Data, AI & Interoperability
+
+**One-line pitch** (≤ 140 characters) **[Samah: pick one]**
+- Current (114 characters): How many fractures will this AI miss in the cases we read? One click from the number to the radiographs behind it.
+- Alternative with the result (134 characters): Fracture AI: 98% overall, 96% on first presentations. One click from each number to the radiographs it missed. Offline, pre-specified.
+
+**Who is it for?**
+MSK and emergency radiologists, and the AI governance or imaging informatics leads who decide whether a department pilots a fracture-detection AI. They use it before signing a pilot: to see which cases the AI misses, and what to ask the vendor.
+
+**Tags**
+fracture detection, AI evaluation, pediatric, radiography, case mix, pre-specified analysis, FHIR
+
+**Public listing**
+Before a department pilots a fracture-detection AI, Groundtruth shows how many held-out pediatric wrist exams with a fracture a published detector misses, split into first presentations and follow-ups, with confidence intervals. Every count opens the radiographs behind it: the radiologists' box, the model's boxes and the pre-specified rule that called each one a hit or a miss.
+
+**Problem statement\***
+Radiologists and AI governance leads decide whether to pilot a fracture-detection AI from one headline number, and that number never shows which children it missed. It also blends cases that matter very differently. In the public pediatric wrist benchmark we evaluated, 450 of 707 exams with a fracture (64%) are follow-up films of fractures already diagnosed; only 257 are first presentations, where a missed fracture changes care. Fracture AI Site Check splits the result by case mix, with sample sizes and confidence intervals, and opens the exact radiographs behind every miss.
+
+**How you solved it\***
+You open the app in a browser; it runs offline. Screen 1 shows the cohort: 1,035 pediatric wrist exams from 590 children, 707 with a fracture, labeled by pediatric radiologists, with predictions from a published open detector run unchanged on children held out from its training. Screen 2 shows how many exams with a fracture it detected and missed, with confidence intervals, split into first presentations and follow-ups with a pre-specified verdict, plus a slider for your own department's case mix. Every miss count is a button: one click opens the radiographs behind it. Screen 3 shows both views with the radiologists' box (green), the model's boxes (amber) and its below-threshold boxes (dashed), and a table showing how the fixed rule scored each box. Your browser re-scores all 1,035 exams and confirms it matches the Python pipeline. One click exports a one-page summary with the finding, a featured case, its limits and the question to ask before a pilot. The same result is a FHIR R4 MeasureReport, which was posted to SIIM's FHIR test server and read back; the featured exam also made a DICOMweb round trip through SIIM's test PACS with identical model output. Result: the detector found 694 of 707 exams with a fracture (98.2%), but 247 of 257 first presentations (96.1%) vs 447 of 450 follow-ups (99.3%), a gap of −3.2 points (95% CI −6.4 to −1.0); 10 of its 13 misses were first presentations.
+
+## 2 · How you built it
+
+**Tools and technology\***
+Tick Claude Code and Claude.ai. **[Samah: also tick the Claude Console/API if the form lists it; it was used for one independent review.]**
+
+**Models used** **[Samah: confirm the planning model you used in Claude.ai before kickoff]**
+Claude Opus 5.5 in Claude Code for the engineering; Claude Fable 5.2 (Claude Console) for one independent review of the finished project; [Samah: Claude.ai model] for planning before kickoff. Evaluated model: YOLOv8s fracture detector by Ju & Cai (Sci Rep 2023), run unchanged.
+
+**The prompt that unlocked it** **[Samah: choose; suggestion from the build spec]**
+"At each GATE, stop. Show Samah the numbers in a short table and wait for her go. … Never change the threshold, hit rule, exclusions, subgroup or statistics once test predictions exist. If something looks wrong, stop and tell Samah."
+
+**What broke or surprised you?** (from `docs/BUILD_LOG.md`)
+The first prediction run was killed halfway: Ultralytics loads a whole list of image paths into memory (about 6.5 GB per 100 of these 16-bit PNGs), so we switched to one image per call, with resume by filename. The model scored a little above its published validation result (mAP50 0.628 vs 0.611), still inside the window we had set in advance. On the Mac, Chrome couldn't open the app from the Desktop folder (macOS privacy) while Safari could. The ArgosX scanner only tests a domain's root, so a one-page redirect was needed; its first scan scored 95, and fixing every finding a static page can fix brought it to 100. SIIM's DICOMweb server always returns an empty "failed" list, which our script first read as a failure after a successful upload. And the finals script came out 30 words over its limit.
+
+**What did you cut for time?**
+Nothing from the pre-specified plan. Not built: reading a vendor's DICOM SR output (the mapping is documented in `docs/COHORT_SCHEMA.md`), adult and other-anatomy cohorts, and comparing several detectors on the same cases.
+
+**Roughly what did you spend?** **[Samah: fill in your plan]**
+[Samah: Claude plan type]; about $2 of Claude API credit for one model review; $0 for hosting (GitHub Pages), data (public, CC BY) and the SIIM test servers.
+
+**Human hours (team total)** **[Samah: fill in]**
+[Samah: hours] (one person). Pre-kickoff planning: [Samah: hours]; Monday Nov 30: about 10 hours; Tuesday: [Samah: hours].
+
+**How much code did AI write?** **[Samah: confirm]**
+Almost all. Claude Code wrote the code and tests; I wrote the analysis plan and the hand-checked test cases, made every clinical call, approved each gate, and did the radiologist overlay review.
+
+**How did you think about it?**
+I'm the radiologist; Claude was the engineer. Before any code, I wrote down the whole analysis and committed it to git before the model saw a single test image (commit `efb3f57`): the exam as the unit, threshold 0.25, a hit = a model box overlapping the radiologists' box at IoU ≥ 0.1, first presentation vs follow-up as the comparison, the statistics, and a check of whether the model had seen these children. I made every clinical call and signed off on a 10-case hand-checked test set. Claude wrote the code and had to stop at six gates and show me the numbers before going on. We checked the model before trusting it (validation mAP50 0.628, inside the pre-set window, vs 0.611 published), and every count in the app matches the hand-checked cases and is recomputed independently in the browser.
+
+## 3 · Links
+
+**Link to your code repository\***
+https://github.com/SamahMMorsi/groundtruth-fracture-site-check
+
+**Live demo link**
+https://samahmmorsi.github.io/groundtruth-fracture-site-check/
+
+**Video or slides** **[Tuesday night]**
+The 60–90 second trim (0:00–1:25 of the finals recording): [link].
+
+**Screenshot links**
+- Finding: https://github.com/SamahMMorsi/groundtruth-fracture-site-check/blob/main/docs/img/finding.jpg
+- Case 5150-1: https://github.com/SamahMMorsi/groundtruth-fracture-site-check/blob/main/docs/img/case_5150-1.jpg
+- Export: https://github.com/SamahMMorsi/groundtruth-fracture-site-check/blob/main/docs/img/export.jpg
+
+**Judges' Q&A** (if the form has a free-text or link field; otherwise mention it in "How you solved it")
+https://github.com/SamahMMorsi/groundtruth-fracture-site-check/blob/main/docs/qa.md
+
+## 4 · Data and responsibility
+
+**Data you used\***
+GRAZPEDWRI-DX, a public de-identified pediatric wrist radiograph dataset from the Medical University of Graz (Nagy et al., Sci Data 2022; CC BY 4.0), using the patient-level test split published by Ju & Cai (MIT). Predictions come from the YOLOv8s fracture detector released by Ju & Cai (Sci Rep 2023), which we ran unchanged. For display, images were converted to 8-bit JPEG and resized; no labels were changed. No data from any of our own institutions. The RSNA hackathon organizers confirmed in writing (Nov 28, 2026) that public, de-identified datasets may be used.
+
+**No-patient-data confirmation\***
+Tick it. If the form asks for text: We used no real patient data from any clinical system. All images come from a public, de-identified research dataset released under CC BY 4.0. No images, reports or records from any institution were used, and we made no attempt to re-identify anyone.
+
+**Known limitations**
+One public dataset from one hospital, and one research model, not a commercial product. These children come from the hospital whose data trained the model, so this is a best case, not an external validation. Exams are counted per visit, not per fracture. The 0.25 threshold is the model's default, not a vendor's operating point. The site-mix estimate assumes the model performs within each exam type as it did here. Held-out status rests on the authors' published split plus our behavioral check. Before anyone relied on a detector, it would need the same check on the department's own cases.
+
+**What would you do next?**
+Run the same check on about 200 first-presentation fracture exams from a department's own PACS, boxed by a radiologist. Read a vendor's DICOM SR output directly over DICOMweb instead of a file. Extend it to other fracture sites and to adults.
