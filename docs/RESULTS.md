@@ -27,7 +27,7 @@ The submission drafts (kept private in `_local/drafts/`) were written before the
 | hash | Plan-freeze commit | `efb3f57` (Nov 30, 9:45 AM CT); first predictions commit `efe07a3` | git history |
 | study_id / age / c | Featured case / age / below-threshold box on the fracture | 5150-1 / 10.8 years / 0.16 (also 0.13) | `queue`, item 1; `app/data/cohort.js` |
 | c2 | Model box of the first-presentation flagged-elsewhere miss | 0.77 (exam 359-2, frontal view; reference box on the lateral view only) | `queue`, item 10; `app/data/cohort.js` |
-| date / result | ArgosX scan of the live demo | Nov 30, 2026 / 100/100 (Security 100, Accessibility 100; 3 unscored host-only header findings) | ArgosX report https://getargosx.com/r/1scrgmk |
+| date / result | ArgosX scan of the live demo | Dec 1, 2026, after the last app change / 100/100 (Security 100, Accessibility 100; 3 unscored host-only header findings) | ArgosX report https://getargosx.com/r/bvsxe51a (Nov 30: https://getargosx.com/r/1scrgmk) |
 | if GATE E passed | FHIR round trip | Passed Nov 30: posted and read back, 15/15 values equal | `docs/FHIR_ROUNDTRIP.md` |
 | if GATE F passed | DICOMweb round trip | Passed Nov 30: pixels byte-identical, boxes identical | `docs/DICOMWEB_ROUNDTRIP.md` |
 | quote and date | Organizer data approval | "Yes, any public, de-id'd dataset is fine to use." (RSNA organizers, in writing, by Nov 28, 2026) | CLAUDE.md §8 |
@@ -141,5 +141,5 @@ Computed as 1,000 × (1 − sensitivity); each interval is the matching sensitiv
 | --- | --- | --- |
 | FHIR R4 MeasureReport (GATE E) | Posted to SIIM's hackathon FHIR server and read back on Nov 30; 15/15 values equal; `$validate` 0 errors | `docs/FHIR_ROUNDTRIP.md` |
 | DICOMweb round trip (GATE F) | Exam 5150-1 uploaded and retrieved on Nov 30; pixels byte-identical; model boxes identical | `docs/DICOMWEB_ROUNDTRIP.md` |
-| ArgosX scan of the live demo | Nov 30: 100/100 (Security 100, Accessibility 100); 3 unscored host-only header findings | README, "Built responsibly" |
+| ArgosX scan of the live demo | Dec 1, after the last app change: 100/100 (Security 100, Accessibility 100); 3 unscored host-only header findings | README, "Built responsibly" |
 | Tests | pytest 39/39; node 15/15 | Nov 30 evening |
