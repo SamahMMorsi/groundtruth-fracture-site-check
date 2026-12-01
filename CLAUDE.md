@@ -9,10 +9,10 @@ Build spec for the RSNA 2026 Vibe Coding Hackathon (Chicago). Owner and team lea
 - **Never commit** also lists `.env`, `.claude/settings.local.json` and `.DS_Store`; Phase 1 checks that none of them is tracked before the first push.
 - **Phase 1** also moves the superseded drafts (`Claude outputs/`, `docs/SPEC_v1.2_PROPOSED.md`) into `_local/`.
 - **Long jobs** run under `caffeinate -i`, so the Mac can't sleep mid-run.
-- **Phase 7** adds the phone layout (SPEC A12, approved Nov 25) and the Teams readability rule for the finals video (from `docs/submission_v1.2_DRAFT.md` §9).
+- **Phase 7** adds the phone layout (SPEC A12, approved Nov 25) and the Teams readability rule for the finals video (from `_local/drafts/submission_v1.2_DRAFT.md` §9).
 - **Phase 9** adds the browser fallback for switching Pages on, and AT9 (phone check).
 - **Phase 10** follows the Nov 28 finals video plan: script v1.3 (≤ 580 spoken words), a screen take plus an on-camera close, total ≤ 4:50.
-- `docs/submission_v1.2_DRAFT.md` and `docs/SPEC_v1.2.md` were replaced with their latest versions (Nov 29 and Nov 30).
+- `_local/drafts/submission_v1.2_DRAFT.md` and `docs/SPEC_v1.2.md` were replaced with their latest versions (Nov 29 and Nov 30).
 
 **Changes on Nov 30, evening (documentation only; Samah approved them on Nov 30, ~6:00 PM). No rule, threshold, statistic or code changes.**
 - **Status at 5:51 PM:** Phases 1–9 and GATES A–F were finished on Monday (see BUILD_LOG). Left: Phase 10, and Samah's items (live link in the Hub, Chrome's Desktop-folder permission). ArgosX was done at ~6 PM (95/100, Security 100; see BUILD_LOG).
@@ -20,7 +20,7 @@ Build spec for the RSNA 2026 Vibe Coding Hackathon (Chicago). Owner and team lea
   - 7–8 AM: rerun all tests, open the live page, take 2–3 screenshots.
   - 8–10 AM: draft the Phase 10 docs.
   - 10 AM–12 PM: dry-run recording.
-  - ~1:30–2:00 PM: mentor block with Ali Ganjizadeh (mentor and judge) and, if available, Ali Tejani, using the card in `docs/VALUE_PROP_Nov30.md`.
+  - ~1:30–2:00 PM: mentor block with Ali Ganjizadeh (mentor and judge) and, if available, Ali Tejani, using the card in `_local/drafts/VALUE_PROP_Nov30.md`.
   - 3–6 PM: only mentor-flagged wording or display fixes that pass node and pytest and are committed by 5:30.
   - 6 PM freeze; 8 PM recording; submit ~9:30 PM.
 - **Cut decisions, made now:**
@@ -28,9 +28,10 @@ Build spec for the RSNA 2026 Vibe Coding Hackathon (Chicago). Owner and team lea
   - Tue 12 PM: GATE F already passed (Mon 4:37 PM). Send no more SIIM requests of any kind.
   - Tue 2 PM: the slider is done. A change that breaks it is reverted. Fall back to the static chart only if the slider itself regresses.
   - Never cut SPEC A1–A7 or the held-out evidence.
-- **Script v1.4** (`docs/submission_v1.2_DRAFT.md` §3): the 1:00–1:25 block now names the pain. With version A filled in, the script was 610 words. All four §3 cuts plus a shorter GATE F sentence bring it to 578 (≤ 580).
+- **Script v1.4** (`_local/drafts/submission_v1.2_DRAFT.md` §3): the 1:00–1:25 block now names the pain. With version A filled in, the script was 610 words. All four §3 cuts plus a shorter GATE F sentence bring it to 578 (≤ 580).
 - **SIIM servers reset nightly:** FHIR id 39234 and the two DICOM uploads no longer exist. Keep the wording in the past tense; `docs/FHIR_ROUNDTRIP.md` and `docs/DICOMWEB_ROUNDTRIP.md` are the record.
 - **JS tests:** run `node --test tests/metrics.test.js` (passing the `tests/` folder fails on Node 22).
+- **Strategy drafts are private (Nov 30, ~7:30 PM, Samah's go after a Fable 5.2 review):** `submission_v1.2_DRAFT.md`, `submission_package_draft.md` and `VALUE_PROP_Nov30.md` moved from `docs/` to `_local/drafts/` (git-ignored), because judge-facing strategy notes in a public repo read as gaming. They stay the source for Phase 10; the public versions are `docs/project_page.md`, `docs/recording_script.md`, `docs/qa.md` and `docs/RESULTS.md`. The review itself is `_local/fable_review_Nov30.md`.
 
 **Changes in v1.2 (Nov 25; approved by Samah before kickoff).** Details, exact on-screen sentences and acceptance tests are in `docs/SPEC_v1.2.md`, sections A–K. **Read it before Phase 1; it is part of this spec.** If the two ever disagree, ask Samah.
 - **Official rubric** (Hub): judges score finalists 1–5 on, in priority order, Relevance to Medical Imaging, Applicability, Originality & Creativity, Execution & Integration ("does it work, is it built responsibly, and could it plug into real systems?").
@@ -39,7 +40,7 @@ Build spec for the RSNA 2026 Vibe Coding Hackathon (Chicago). Owner and team lea
 - **Held-out evidence** (SPEC B): read `train_args` from `best.pt` at Phase 1; GATE B compares against the matching published row (not always 0.604); a pre-specified provenance check (plan §3a) runs after Phase 4.
 - **Department path** (SPEC C): the hand-checked fixture opens in the same app (`?cohort=fixture`); `docs/COHORT_SCHEMA.md` documents the input format; screen and export say who uses the tool and when.
 - **Integration** (SPEC I, J): a FHIR R4 MeasureReport of the aggregate result (always), posted to SIIM's FHIR test server at GATE E (optional); a DICOMweb round trip on SIIM's test PACS at GATE F (stretch, cut first). Both are scripts; the app stays offline.
-- **Featured case** is fixed by rule (SPEC A9), not picked by taste. The recording opens on it. The script, Q&A and listing are in `docs/submission_v1.2_DRAFT.md`.
+- **Featured case** is fixed by rule (SPEC A9), not picked by taste. The recording opens on it. The script, Q&A and listing are in `_local/drafts/submission_v1.2_DRAFT.md`.
 - **Plan additions** (Nov 25, approved): §3 published comparison, §3a provenance check, §6 box-level count, §9 full miss order.
 - ArgosX scan of the hosted page; Claude API credits are a backup for Claude Code only, never used in the app.
 
@@ -184,8 +185,7 @@ Tag columns (`initial_exam`, `cast`, `diagnosis_uncertain`, `fracture_visible`, 
 ```
 GroundtruthSiteCheck/
   CLAUDE.md  README.md  LICENSE  NOTICE.md  requirements.txt  .gitignore
-  docs/      ANALYSIS_PLAN.md  FIXTURE_SPEC.md  submission_package_draft.md
-             SPEC_v1.2.md  submission_v1.2_DRAFT.md  COHORT_SCHEMA.md
+  docs/      ANALYSIS_PLAN.md  FIXTURE_SPEC.md  SPEC_v1.2.md  COHORT_SCHEMA.md
              BUILD_LOG.md  RESULTS.md  project_page.md
              recording_script.md  qa.md  MANUAL_CHECKS.md
              FHIR_ROUNDTRIP.md  DICOMWEB_ROUNDTRIP.md     # written only if GATE E / F run
@@ -386,7 +386,7 @@ Tell Samah which version applies and wait for her "go".
 ### Phase 9 · Publish (Tue 3:00–6:00)
 
 - **README.md:**
-  - start from the README section of `docs/submission_package_draft.md`;
+  - start from the README section of `_local/drafts/submission_package_draft.md`;
   - fill in the results from `metrics.json`;
   - use the real script names and the plan commit hash.
 - **Repo hygiene:** run `du -sh .git` and the `git ls-files` check from Phase 1; no raw data, no PNGs and no `best.pt` may be tracked.
@@ -401,21 +401,21 @@ Tell Samah which version applies and wait for her "go".
 ### Phase 10 · Submission package and recording (Tue 6:00–9:00)
 
 - **`docs/RESULTS.md`:** every [bracketed] placeholder from the submission package, with its value and the field in `metrics.json` it comes from.
-- **`docs/project_page.md`:** final text for every field of the Hub form, in the form's order, from section 8 of `docs/submission_v1.2_DRAFT.md` (the v1.2 field text, which Samah pasted into the Hub draft on Nov 25), falling back to the "Project page copy" section of `docs/submission_package_draft.md` only for fields section 8 lacks (category: Data, AI & Interoperability; the no-patient-data statement). Samah pasted the "Now" fields into the Hub draft on Nov 23; fill every "Tue" field and [bracket]:
+- **`docs/project_page.md`:** final text for every field of the Hub form, in the form's order, from section 8 of `_local/drafts/submission_v1.2_DRAFT.md` (the v1.2 field text, which Samah pasted into the Hub draft on Nov 25), falling back to the "Project page copy" section of `_local/drafts/submission_package_draft.md` only for fields section 8 lacks (category: Data, AI & Interoperability; the no-patient-data statement). Samah pasted the "Now" fields into the Hub draft on Nov 23; fill every "Tue" field and [bracket]:
   - result sentence at the end of "How you solved it";
   - exact model names; the prompt that unlocked it; what broke or surprised us; what we cut; spend; human hours; share of AI-written code (all from BUILD_LOG, candid);
   - links: repo, live demo, recording, 2–3 screenshots committed to the repo;
   - data used (with RSNA's written confirmation if it has arrived);
-  - the public listing from section 1 of `docs/submission_v1.2_DRAFT.md`;
+  - the public listing from section 1 of `_local/drafts/submission_v1.2_DRAFT.md`;
   - recount the one-line pitch with code (≤ 140 characters).
-- **`docs/recording_script.md`:** the finals script from section 3 of `docs/submission_v1.2_DRAFT.md` (it replaces the v1.1 script), with the final numbers, the finding version (A, B or C) from GATE C, and the GATE E/F sentences only if those gates passed. Spoken text, screen take plus on-camera close, ≤ 580 words (script v1.4, Nov 30; about 4:50); count it with `wc -w` on the spoken lines only, and cut in the order listed in section 3 of the draft.
-- **`docs/qa.md`:** the judge Q&A with the numbers filled in, including the new rows in section 5 of `docs/submission_v1.2_DRAFT.md`. Samah is not in the room for the judges' questions, so this file is linked from the project page and the README.
+- **`docs/recording_script.md`:** the finals script from section 3 of `_local/drafts/submission_v1.2_DRAFT.md` (it replaces the v1.1 script), with the final numbers, the finding version (A, B or C) from GATE C, and the GATE E/F sentences only if those gates passed. Spoken text, screen take plus on-camera close, ≤ 580 words (script v1.4, Nov 30; about 4:50); count it with `wc -w` on the spoken lines only, and cut in the order listed in section 3 of the draft.
+- **`docs/qa.md`:** the judge Q&A with the numbers filled in, including the new rows in section 5 of `_local/drafts/submission_v1.2_DRAFT.md`. Samah is not in the room for the judges' questions, so this file is linked from the project page and the README.
 - **Recording (Tue ~8:00 PM, Samah):**
   1. Wi-Fi off, notifications off (Focus → Do Not Disturb), display at its Default resolution, browser full screen at 100% zoom.
-  2. Open the app by double-click, then load `index.html?case=<featured id>&layers=r` (the recording opens on the featured case; checklist in section 7 of `docs/submission_v1.2_DRAFT.md`).
+  2. Open the app by double-click, then load `index.html?case=<featured id>&layers=r` (the recording opens on the featured case; checklist in section 7 of `_local/drafts/submission_v1.2_DRAFT.md`).
   3. Press ⌘⇧5, choose Record Entire Screen, Options → Microphone → MacBook Pro Microphone, then Record.
   4. Read the screen part of the script once through, ending on "It shows where to look." Stop with the stop button in the menu bar. A second take is fine; keep the better one.
-  5. Camera take: QuickTime → File → New Movie Recording, same microphone, and read the on-camera close (section 3 of `docs/submission_v1.2_DRAFT.md`). Then join the two takes (section 7, step 7: Edit → Add Clip to End, then File → Export As → 1080p; iMovie if the join fails).
+  5. Camera take: QuickTime → File → New Movie Recording, same microphone, and read the on-camera close (section 3 of `_local/drafts/submission_v1.2_DRAFT.md`). Then join the two takes (section 7, step 7: Edit → Add Clip to End, then File → Export As → 1080p; iMovie if the join fails).
 - **Convert** with macOS's built-in converter (H.264 + AAC, scaled to fit 1080p; the 16:10 screen comes out about 1728 × 1080, and players add the side bars): `avconvert --preset Preset1920x1080 --source in.mov --output finals.mp4`. Then check that it plays in QuickTime and runs ≤ 4:50 (`mdls -name kMDItemDurationSeconds finals.mp4`). Adjust to whatever format and length the organizers specify.
 
 ### Wed Dec 2 · 8:00–10:30 AM (submission closes 11:00 AM)
@@ -464,7 +464,7 @@ When a gate fails, stop, tell Samah which fallback applies, and wait for her "go
 | Node still missing at kickoff | Run the JS tests in `app/test.html`. |
 | GitHub Pages fails | The offline app is the demo and the repo link is the required field. Note it in BUILD_LOG and move on. |
 | `avconvert` fails | Screen recordings are already H.264, so copy the `.mov` and rename the copy to `.mp4` (Apple's documented shortcut). Or export from QuickTime (File → Export As → 1080p) and tell the organizers the format. |
-| Recording runs over 4:50 | Cut in the order listed in section 3 of `docs/submission_v1.2_DRAFT.md`, then from the limits section; never from the finding. |
+| Recording runs over 4:50 | Cut in the order listed in section 3 of `_local/drafts/submission_v1.2_DRAFT.md`, then from the limits section; never from the finding. |
 
 ---
 

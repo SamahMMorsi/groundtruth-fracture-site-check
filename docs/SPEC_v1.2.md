@@ -215,7 +215,7 @@ Goal: show that the same check runs on images pulled from a PACS interface, not 
 
 ## E. Script and recording
 
-The revised 5-minute script is in `docs/submission_v1.2_DRAFT.md`. Its decisions:
+The revised 5-minute script is in `_local/drafts/submission_v1.2_DRAFT.md`. Its decisions:
 - the recording **opens on the featured case** (`?case=[id]&layers=r`), not on the Cohort screen;
 - the slider is dragged only in versions A and B; in version C it gets one sentence;
 - the closing line answers "What can a department do after seeing this?"
@@ -244,7 +244,7 @@ Never cut A1–A6 or B. If the slider isn't done by Tue 2:00 PM, use the static 
 
 1. ~~RSNA's **written** approval of GRAZPEDWRI-DX and the Ju & Cai weights.~~ Answered by Nov 28: Jamie Dulkowski wrote "Yes, any public, de-id'd dataset is fine to use."
 2. ~~Whether the Hub accepts a submission before Dec 2, 10:00 AM~~ Answered Nov 25 by the Hub's project page: submit any time and resubmit until the deadline, which moved to **Dec 2, 11:00 AM CT** on Nov 29 (Jamie's email). Submission opens at kickoff, not before. Plan: submit Tue night.
-3. Recording length, format, where to hand it over and by when. Partly answered Nov 28: "short and sweet", any video format or slides, through the Hub's My Projects tab by the deadline. Our target is ≤ 4:50 (`docs/submission_v1.2_DRAFT.md` §9).
+3. Recording length, format, where to hand it over and by when. Partly answered Nov 28: "short and sweet", any video format or slides, through the Hub's My Projects tab by the deadline. Our target is ≤ 4:50 (`_local/drafts/submission_v1.2_DRAFT.md` §9).
 4. Still open: how the judges' Q&A (now 2 minutes, through a Teams link) works for an absent solo presenter, who plays the recording, and whether judges will open the live demo link themselves. Ask Jamie at kickoff.
 5. ~~Whether Audience Choice requires being in the room.~~ Answered Nov 23: presenting by video doesn't affect eligibility for Judges' Choice or Audience Choice.
 6. The rubric is now known (see the top of this file). Still open: whether "order of priority" means weights or a tie-breaker.

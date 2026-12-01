@@ -2,9 +2,9 @@
 
 How many fractures will this AI miss in the cases we read? One click from the number to the radiographs behind it.
 
-Before a department pilots a fracture-detection AI, Groundtruth shows how many held-out pediatric wrist exams with a fracture a published detector misses, split into first visits and follow-ups, with confidence intervals. Every count opens the radiographs behind it: the radiologists' box, the model's boxes and the pre-specified rule that called each one a hit or a miss.
+Before a department pilots a fracture-detection AI, Groundtruth shows how many held-out pediatric wrist exams with a fracture a published detector misses, split into first presentations and follow-ups, with confidence intervals. Every count opens the radiographs behind it: the radiologists' box, the model's boxes and the pre-specified rule that called each one a hit or a miss.
 
-Built at the RSNA 2026 Vibe Coding Hackathon (Nov 30 – Dec 2, 2026). **Research prototype: real labels, real model outputs, research data. Not a commercial product, not a medical device, not for clinical decisions, and not a validation of any vendor.**
+Built at the RSNA 2026 Vibe Coding Hackathon (Nov 30 – Dec 2, 2026). All code in this repository was written after kickoff (Nov 30, 9:00 AM CT; first commit 9:26 AM, as the git history shows). Before kickoff there were documents only: the build spec, the analysis-plan draft, the fixture spec and submission drafts, plus the data downloads and read-only checks of the label counts, split lists and checksums (`docs/PREKICKOFF_CHECKS.md`). **Research prototype: real labels, real model outputs, research data. Not a commercial product, not a medical device, not for clinical decisions, and not a validation of any vendor.**
 
 - **Live demo:** https://samahmmorsi.github.io/groundtruth-fracture-site-check/
 - **Finals recording:** link added Dec 1
@@ -50,7 +50,7 @@ Analysis plan v1.0 was frozen and committed on Nov 30, 2026 (commit `efb3f57`), 
 
 - **Split:** the 590 children appear only in the authors' published test list (0 in training, 0 in validation). The app's build fails if any displayed child appears in the training or validation list.
 - **Model check before the test run:**
-  - validation mAP50 was 0.628 (all classes), against 0.611 published for YOLOv8s, SGD, 640 px (Ju & Cai, Table 4);
+  - validation mAP50 was 0.628 (all classes), inside the pre-set 0.50–0.70 window, against 0.611 published for YOLOv8s, SGD, 640 px (Ju & Cai, Table 4);
   - the checkpoint's `train_args` (SGD, 640 px) were read without executing the file.
 - **Behavioral check** (plan §3a, fixed before test predictions):
   - fracture-class AP50 was 0.939 on validation, 0.919 on test and 0.992 on a training sample;

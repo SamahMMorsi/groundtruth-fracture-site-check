@@ -1,6 +1,6 @@
 # Manual checks (Phase 8, GATE D) — for Samah
 
-Automated checks already pass: `node --test tests/metrics.test.js` (12/12: counts, Wilson, zero-positive message, AT1–AT5, image and queue integrity) and `pytest` (39/39, including `test_fhir.py`). These steps are the ones only a person can do. Write ✓ or a note after each line.
+Automated checks pass: `node --test tests/metrics.test.js` (15/15 as of Nov 30 evening: counts, Wilson, zero-positive message, AT1–AT5, image and queue integrity, the exploratory panel and the page's security policy) and `pytest` (39/39, including `test_fhir.py`). These steps are the ones only a person can do. Write ✓ or a note after each line.
 
 The app lives in `app/` inside the project folder. "Open by double-click" means: in Finder, open `GroundtruthSiteCheck` → `app` → double-click `index.html`.
 
