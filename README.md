@@ -7,8 +7,8 @@ Before a department pilots a fracture-detection AI, Groundtruth shows how many h
 Built at the RSNA 2026 Vibe Coding Hackathon (Nov 30 – Dec 2, 2026). All code in this repository was written after kickoff (Nov 30, 9:00 AM CT; first commit 9:26 AM, as the git history shows). Before kickoff there were documents only: the build spec, the analysis-plan draft, the fixture spec and submission drafts, plus the data downloads and read-only checks of the label counts, split lists and checksums (`docs/PREKICKOFF_CHECKS.md`). **Research prototype: real labels, real model outputs, research data. Not a commercial product, not a medical device, not for clinical decisions, and not a validation of any vendor.**
 
 - **Live demo:** https://samahmmorsi.github.io/groundtruth-fracture-site-check/
-- **Finals recording:** link added Dec 1
-- **Judges' Q&A:** `docs/qa.md` (added Dec 1)
+- **Finals recording:** OPEN, the only open item in this repository: the link is added after the recording on Tue Dec 1.
+- **Judges' Q&A:** [docs/qa.md](docs/qa.md): written answers to the questions judges are most likely to ask, since I can't be in the room.
 
 **For:** the department's AI governance review (MSK or ED section lead, imaging informatics), before signing a pilot.
 
