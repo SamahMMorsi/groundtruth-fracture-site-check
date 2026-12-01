@@ -108,6 +108,7 @@ Computed as 1,000 × (1 − sensitivity); each interval is the matching sensitiv
 | --- | --- | --- |
 | Featured case (queue #1, passed Samah's overlay check) | exam 5150-1, age 10.8, silent miss | `queue`, item 1 |
 | Below-threshold boxes on its fracture | 0.16 (IoU 0.71) and 0.13 (IoU 0.46) | `app/data/cohort.js` |
+| Radiologist's read of the 10 first-presentation misses | Most subtle and non-displaced: 4 distal radius buckle, 2 scaphoid waist, 1 Salter-Harris I radius, 1 ulnar styloid avulsion; little or no cortical step, often clear on only one view; several a radiologist reading cold could also miss | Samah's unblinded read, Dec 1 (descriptive, not a measured result) |
 | The only first-presentation flagged-elsewhere miss | exam 359-2: model box 0.77 on the frontal view; reference box on the lateral view only | `queue`, item 10 |
 
 ## Not pre-specified (reported for transparency only)

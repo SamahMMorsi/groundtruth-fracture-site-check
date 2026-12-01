@@ -38,7 +38,7 @@ Analysis plan v1.0 was frozen and committed on Nov 30, 2026 (commit `efb3f57`) b
 
 - **Verdict (pre-specified: the Newcombe interval excludes 0): Observed gap**, with first presentations lower.
 - **Per 1,000 exams with a fracture** (the same results restated as 1 − sensitivity, not a new analysis): about 39 missed among first presentations (95% CI 21–70) vs 7 among follow-ups (2–19), so about 32 more per 1,000 (Newcombe 10 to 64; patient-cluster bootstrap 9 to 59). This is per 1,000 exams with a fracture, not per 1,000 exams read.
-- **Misses:** 13 (12 silent, 1 flagged elsewhere), 10 of them first presentations. 5 of the 9 first-presentation silent misses have a below-threshold model box on the fracture.
+- **Misses:** 13 (12 silent, 1 flagged elsewhere), 10 of them first presentations. 5 of the 9 first-presentation silent misses have a below-threshold model box on the fracture. In my read of the 10 first-presentation misses (one radiologist, unblinded), most are subtle, non-displaced injuries (four distal radius buckle fractures, two scaphoid waist fractures, a Salter-Harris I radius and an ulnar styloid avulsion) with little or no cortical step, often clear on only one view, and several are fractures a radiologist reading cold could also miss on the first film; see the [Q&A](docs/qa.md).
 - **False alarms:**
   - overall: 36 of 328 exams without a fracture (11.0%, 95% CI 8.0–14.8);
   - first presentation: 24 of 299 (8.0%, 5.5–11.7);

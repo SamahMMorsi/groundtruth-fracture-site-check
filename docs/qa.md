@@ -22,6 +22,9 @@ Possibly, in part. 0.25 is the model's default threshold, fixed in the frozen pl
 **Is exam 359-2 really a miss?**
 By the frozen rule, yes; I show it because it is arguable. It is the only first-presentation miss "flagged elsewhere": the model's 0.77 box is on the frontal view, while the radiologists boxed the fracture only on the lateral view. The rule compares boxes on the same image, so the box doesn't count. As a check that was not pre-specified: counting 359-2 as detected gives 248 of 257 (96.5%) and a difference of −2.8 points (Newcombe −5.9 to −0.8), which still excludes zero.
 
+**Why does the model miss these?**
+My read of the 10 first-presentation misses (one radiologist, unblinded: I knew they were misses, so this is a description, not a measured result): most are subtle, non-displaced injuries (four distal radius buckle fractures, two scaphoid waist fractures, a Salter-Harris I radius and an ulnar styloid avulsion) with little or no cortical step, often clear on only one view, and several are fractures a radiologist reading cold could also miss on the first film. That is why the question for a vendor is about first presentations specifically, and why the review-first queue puts silent misses with a below-threshold box on the fracture first (5 of the 9 silent ones had one).
+
 **What about false alarms?**
 36 of 328 exams without a fracture had a counted box (11.0%, 95% CI 8.0–14.8): 24 of 299 first presentations (8.0%) and 12 of 29 follow-ups (41.4%, a small sample). Each count opens those exams.
 
