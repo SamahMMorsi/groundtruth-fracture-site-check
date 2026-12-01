@@ -14,7 +14,7 @@ Data, AI & Interoperability
 A fracture AI scores 98% overall but 96% on first presentations. Every miss count opens the radiographs behind it.
 
 **Who is it for?**
-MSK and emergency radiologists, and the AI governance or imaging informatics leads who decide whether a department pilots a fracture-detection AI. They use it before signing a pilot: to see which cases the AI misses, and what to ask the vendor.
+MSK and emergency radiologists, and the AI governance or imaging informatics leads who decide whether a department pilots a fracture-detection AI. They use it before signing a pilot: to see which cases the AI misses, and what to ask the vendor. It supports a step the 2024 multi-society statement (ACR, CAR, ESR, RANZCR, RSNA) recommends before clinical introduction: checking an AI tool's accuracy on the population where it will be used. The output is what a committee files: a one-page PDF for the pilot decision and a machine-readable FHIR R4 MeasureReport.
 
 **Tags**
 fracture detection, AI evaluation, pediatric, radiography, case mix, pre-specified analysis, FHIR
