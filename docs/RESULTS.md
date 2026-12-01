@@ -89,7 +89,7 @@ The submission drafts (kept private in `_local/drafts/`) were written before the
 | Validation mAP50, all classes (published: 0.611, Ju & Cai Table 4, YOLOv8s SGD 640) | 0.628, inside the pre-set 0.50–0.70 window | `data/work/validation.json`, `meta.published_map50_comparison` |
 | Fracture AP50: validation / test / training sample | 0.939 / 0.919 / 0.992 | `provenance.ap50_fracture` |
 | Provenance verdict (plan §3a) | consistent with held-out | `provenance.verdict` |
-| Children in training or validation lists | 0 / 0 (of 590) | `meta.split_check` in `app/data/cohort.js` |
+| Children in training or validation lists | 0 / 0 of the 610 test-split children (which include the 590 analyzed) | `meta.split_check` in `app/data/cohort.js` |
 
 ## Featured case and review queue
 
@@ -106,6 +106,22 @@ The submission drafts (kept private in `_local/drafts/`) were written before the
 | If 359-2 counted as detected | first presentation 248 / 257 = 96.5%; difference −2.8 points, Newcombe −5.9 to −0.8 | computed with `gtsc.stats.newcombe_diff`, Nov 30 |
 | Age < 5 / 5 to < 12 / ≥ 12 | 49/51 (96.1%), 398/403 (98.8%), 247/253 (97.6%) | `exploratory_not_prespecified` |
 | Cast / no cast | 265/266 (99.6%), 429/441 (97.3%) | `exploratory_not_prespecified` |
+
+## Dataset and process facts (not in `metrics.json`; each with its source)
+
+| Fact | Value | Source |
+| --- | --- | --- |
+| Test split | 2,029 images, 1,063 exams, 610 children | `tests/test_cohort.py` (GATE A) |
+| Split sizes (training / validation / test) | 14,204 / 4,094 / 2,029 images; 4,263 / 1,218 / 610 patients | `docs/PREKICKOFF_CHECKS.md`; `docs/SPEC_v1.2.md` B1 |
+| Random patient splits matching both published counts | 6 of 200,000 draws | `docs/SPEC_v1.2.md` B1 (pre-kickoff simulation) |
+| Follow-up exams with a fracture come from | 182 children | `tests/test_cohort.py` (GATE A) |
+| Children with exams in both groups | 78 (476 first presentation + 192 follow-up − 590) | `groups.first.children`, `groups.followup.children`, `groups.overall.children` |
+| Reference boxes on images / children (exams with a fracture) | 1,729 boxes on 1,301 images from 345 children | `tests/test_cohort.py` (GATE A) |
+| Box-level overlap | 1,609 / 1,729 = 93.1% | `box_level` |
+| Median reference box size | 1.7% of the image (IQR 1.1–2.4%) | computed from the reference boxes in `app/data/cohort.js`, Nov 30 |
+| Reader agreement in the dataset | mean box IoU 0.70 on a 100-image sample | Nagy et al., Sci Data 2022 |
+| Overlay spot check | 10 of 13 misses and 5 of 36 false alarms, all 15 aligned | `docs/MANUAL_CHECKS.md` |
+| Plan before predictions | plan commit `efb3f57` precedes the first predictions commit `efe07a3`; the prediction script refuses to run until the frozen plan is committed | git history; `scripts/run_predictions.py` |
 
 ## Integration and security
 

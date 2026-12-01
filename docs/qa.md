@@ -1,6 +1,6 @@
 # Questions and answers
 
-I'm Samah Morsi, a diagnostic radiology resident, and I built this alone. My flight leaves before the finals, so these written answers stand in for the judges' questions. Every number comes from `docs/RESULTS.md`, which maps each one to the analysis output. For anything else, please ask on the hackathon Slack.
+I'm Samah Morsi, a diagnostic radiology resident, and I built this alone. My flight leaves before the finals, so these written answers stand in for the judges' questions. Every number comes from `docs/RESULTS.md`, which maps each one to the analysis output or, for dataset and process facts, to its source. For anything else, please ask on the hackathon Slack.
 
 ## What it shows
 
@@ -8,7 +8,7 @@ I'm Samah Morsi, a diagnostic radiology resident, and I built this alone. My fli
 Yes. They are the outputs of a published YOLOv8s fracture detector (Ju & Cai, Sci Rep 2023) with public weights. I ran it unchanged on the 2,029 test images and trained or tuned nothing. Nothing on screen is simulated.
 
 **What does "694 of 707" count?**
-Exams, not fractures. One exam is one visit, usually a frontal and a lateral view. An exam counts as detected if any model box at confidence ≥ 0.25 overlaps any radiologist box at IoU ≥ 0.1 on the same image. The 707 exams carry 1,729 radiologist boxes on 1,301 images from 345 children; 1,609 of those boxes overlap a counted model box (a descriptive, pre-specified count). The case screen lists every box and how the rule scored it.
+Exams, not fractures. One exam is one visit, usually a frontal and a lateral view. An exam counts as detected if any model box at confidence ≥ 0.25 overlaps any radiologist box at IoU ≥ 0.1 on the same image. The 707 exams carry 1,729 radiologist boxes on 1,301 images from 345 children; 1,609 of those boxes (93.1%) overlap a counted model box (a descriptive, pre-specified count; the exam-level rule is more lenient than a box-level one). The case screen lists every box and how the rule scored it.
 
 **What can you conclude from this sample?**
 Only what the intervals allow. On 257 first-presentation exams with a fracture, sensitivity was 96.1% (95% CI 93.0–97.9), against 99.3% (98.1–99.8) on 450 follow-ups. The difference, −3.2 points (Newcombe −6.4 to −1.0), excludes zero, so the pre-specified verdict is "Observed gap". The headline 98.2% leans on follow-up films, which are 64% of this benchmark's exams with a fracture. It does not tell you how the model will do at your hospital; that needs your own cases.
@@ -43,10 +43,10 @@ Not as far as the public record and our checks show. All 590 test children appea
 0.25 is the model's default output threshold, so it is what you get out of the box; I did not tune it. Fracture boxes are small (median 1.7% of the image), and the dataset's own pediatric radiologists agreed at a mean box IoU of 0.70 on a 100-image sample (Nagy et al., 2022), so a strict 0.5 rule would count reader disagreement as a miss.
 
 **Your intervals assume independent exams, but follow-ups repeat the same children.**
-Correct: the 450 follow-up exams with a fracture come from 182 children. Every estimate also has a patient-cluster bootstrap interval (2,000 resamples of children, seed 20261130): −5.9 to −0.9 points for the difference.
+Correct: the 450 follow-up exams with a fracture come from 182 children, and 78 children have exams in both groups. Every estimate also has a patient-cluster bootstrap interval (2,000 resamples of children, seed 20261130): −5.9 to −0.9 points for the difference.
 
 **Did you pick the most dramatic case?**
-No. The featured case was fixed by a rule set before any predictions existed: the highest-ranked first-presentation miss in the pre-specified review queue that passed my check that the overlays line up. That is exam 5150-1, #1 of 10; the screen and the export show its queue position. I checked the overlays on 10 of the 13 misses and 5 of the 36 false alarms, drawn at random with a fixed seed; all 15 aligned.
+No. The featured case was fixed by a rule set before any predictions existed: the highest-ranked first-presentation miss in the pre-specified review queue that passed my check that the overlays line up. By design, that rule puts first the silent miss with the highest below-threshold box, so the featured case is the clearest near-miss, chosen by the rule rather than by me. That is exam 5150-1, #1 of 10; the screen and the export show its queue position. I checked the overlays on 10 of the 13 misses and 5 of the 36 false alarms, drawn at random with a fixed seed; all 15 aligned (recorded in `docs/MANUAL_CHECKS.md`).
 
 **What existed before kickoff?**
 Documents only: the build spec, the analysis-plan draft, the fixture spec and submission drafts, plus the data downloads and read-only checks of the label counts, split lists and checksums (`docs/PREKICKOFF_CHECKS.md`). All code was written after the 9:00 AM kickoff on Nov 30; the first commit is 9:26 AM, and the plan was frozen at 9:45 AM.
@@ -65,11 +65,11 @@ Vendor numbers describe the vendor's test set, and monitoring starts after go-li
 **Does it connect to anything?**
 On the output side, the result is a FHIR R4 MeasureReport of aggregate counts only, with no images and no IDs. On Nov 30 I posted it to SIIM's hackathon FHIR server and read it back: all 15 counts, scores and intervals matched, and validation found no errors (`docs/FHIR_ROUNDTRIP.md`). On the input side, I uploaded the two images of exam 5150-1 to SIIM's DICOMweb test PACS, retrieved them, and re-ran the model on the retrieved pixels: the pixels were byte-identical and the boxes matched (`docs/DICOMWEB_ROUNDTRIP.md`). Reading a vendor's own DICOM SR output is the next step; the mapping is written down in `docs/COHORT_SCHEMA.md`. The SIIM test servers reset nightly, so those documents, with the servers' replies, are the record.
 
-**Is it safe to use?**
-It uses no patient data from any clinical system: only a public, de-identified CC BY dataset, with attribution and the changes listed (`NOTICE.md`). The app runs offline with no server, no tracking and no AI calls, and its in-page security policy makes the browser block every network request. On Nov 30, an ArgosX scan of the live demo scored 100/100 (Security 100, Accessibility 100); the 3 remaining findings are server headers that GitHub Pages doesn't let a site set. The code is open under AGPL-3.0.
+**Is it safe to share and run? (data and security; not a claim about clinical safety)**
+It uses no patient data from any clinical system: only a public, de-identified CC BY dataset, with attribution and the changes listed (`NOTICE.md`). The app runs offline with no server, no tracking and no AI calls, and its in-page security policy makes the browser load only the app's own files and refuse any request to another server. On Nov 30, an ArgosX scan of the live demo scored 100/100 (Security 100, Accessibility 100); the 3 remaining findings are server headers that GitHub Pages doesn't let a site set. The code is open under AGPL-3.0.
 
 **Would it work for adults or other anatomy?**
 The method and the app are anatomy-agnostic: they need exam IDs, reference boxes, exam-type tags and model boxes. This demo is pediatric wrist because that is where open labels and an open model exist together.
 
 **Is this a product?**
-No. It's a hackathon prototype and research data, not a commercial product and not a validation of any vendor. Longer term it's the core of Groundtruth, an imaging-AI evaluation studio I'm building for departments that want to test AI on their own cases before they buy.
+No. It's a hackathon prototype and research data, not a commercial product and not a validation of any vendor. After the hackathon I plan to build on it as Groundtruth, an imaging-AI evaluation studio for departments that want to test AI on their own cases before they buy.

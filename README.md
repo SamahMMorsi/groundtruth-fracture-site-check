@@ -2,12 +2,12 @@
 
 How many fractures will this AI miss in the cases we read? One click from the number to the radiographs behind it.
 
-Before a department pilots a fracture-detection AI, Groundtruth shows how many held-out pediatric wrist exams with a fracture a published detector misses, split into first presentations and follow-ups, with confidence intervals. Every count opens the radiographs behind it: the radiologists' box, the model's boxes and the pre-specified rule that called each one a hit or a miss.
+Before a department pilots a fracture-detection AI, Groundtruth shows how many held-out pediatric wrist exams with a fracture a published detector misses, split into first presentations and follow-ups, with confidence intervals. Every miss and false-alarm count opens the radiographs behind it: the radiologists' box, the model's boxes and the pre-specified rule that called each one a hit or a miss.
 
 Built at the RSNA 2026 Vibe Coding Hackathon (Nov 30 – Dec 2, 2026). All code in this repository was written after kickoff (Nov 30, 9:00 AM CT; first commit 9:26 AM, as the git history shows). Before kickoff there were documents only: the build spec, the analysis-plan draft, the fixture spec and submission drafts, plus the data downloads and read-only checks of the label counts, split lists and checksums (`docs/PREKICKOFF_CHECKS.md`). **Research prototype: real labels, real model outputs, research data. Not a commercial product, not a medical device, not for clinical decisions, and not a validation of any vendor.**
 
 - **Live demo:** https://samahmmorsi.github.io/groundtruth-fracture-site-check/
-- **Finals recording:** OPEN, the only open item in this repository: the link is added after the recording on Tue Dec 1.
+- **Finals recording:** OPEN: the link is added after the recording on Tue Dec 1.
 - **Judges' Q&A:** [docs/qa.md](docs/qa.md): written answers to the questions judges are most likely to ask, since I can't be in the room.
 
 **For:** the department's AI governance review (MSK or ED section lead, imaging informatics), before signing a pilot.
@@ -67,7 +67,7 @@ Analysis plan v1.0 was frozen and committed on Nov 30, 2026 (commit `efb3f57`) b
 
 ## Built responsibly
 
-- **No network use in the app:** no CDN, analytics, backend or LLM. It runs from local files, and its Content-Security-Policy (in the page, since GitHub Pages can't send headers) has the browser block every network request and allow only the app's own files, with no inline code.
+- **No network use in the app:** no CDN, analytics, backend or LLM. It runs from local files, and its Content-Security-Policy (in the page, since GitHub Pages can't send headers) has the browser load only the app's own files and refuse any request to another server, with no inline code.
 - **Plan before results:** the analysis plan was committed before any test prediction, and the git history shows the order. No training, tuning or threshold choice on any data.
 - **Tests:**
   - `pytest` (39 tests) and `node --test tests/metrics.test.js` (15 tests), including the acceptance tests: each count opens exactly those exams, and browser and Python agree on every outcome and box;
@@ -127,7 +127,7 @@ Our predictions are committed in `data/predictions/predictions_test.csv`; its SH
 
 ## Limitations
 
-- **Data:** one public dataset from one hospital (Graz, 2008–2018). The children were held out from training, but this is not an external validation, and it certifies nothing.
+- **Data:** one public dataset from one hospital (Graz, 2008–2018). The children come from the authors' held-out test split, but this is not an external validation, and it certifies nothing.
 - **Model:** one research model, not a commercial product. The fixed 0.25 threshold is the model's default, not a vendor operating point.
 - **Reference labels:** radiologist annotations, with known inter-reader variation.
 - **Clustering:** follow-up exams cluster within children.
