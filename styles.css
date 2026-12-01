@@ -263,7 +263,9 @@ table.explore-table td .zero { font-size: var(--fs-small); }
 /* Screen-only refinements. Kept out of print so the one-page sheet lays out exactly as before. */
 @media screen {
   /* Even line lengths: no one-word last line, no CI split at the dash. Ignored where unsupported. */
-  .question, .screen h1.question, .callout { text-wrap: balance; }
+  .question, .screen h1.question { text-wrap: balance; }
+  /* The callout is a full-width tinted bar: no one-word last line, but no half-empty bar either (balance did that at 1280). */
+  .callout { text-wrap: pretty; }
   /* Fixed-width digits: numbers do not shift while the slider moves; table digits align. */
   .headline .big, .stats, .group .det, .diff .val, .sitemix .out, .queue .rank,
   table.trace td, table.explore-table td { font-variant-numeric: tabular-nums; }
