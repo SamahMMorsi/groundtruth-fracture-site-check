@@ -52,11 +52,11 @@ Do steps 1–11 once at midday with the then-current script, without polishing. 
 
 Look into the camera. Laptop at eye level, light in front, plain wall behind.
 
-> Five radiology societies, RSNA among them, recommend checking an AI tool on your own patient population before clinical use. This makes that check concrete. Before a pilot, ask the vendor for first-presentation sensitivity at the threshold it will ship. Read every miss before go-live. Box 200 of your own first-presentation fracture exams to run this same check. I can't be in the room; my answers and the frozen plan are in the repo. Thank you.
+> Five radiology societies, RSNA among them, recommend checking an AI tool on your own patient population before clinical use. This makes that check concrete. Before a pilot, ask the vendor for first-presentation sensitivity. Read every miss before go-live. Box 200 of your own first-presentation fracture exams to run this check. My answers are in the repo. Thank you.
 
 ## Count
 
-Counted on the Say column and the on-camera text (same method as before, by code; Dec 1, ~5 PM): **580 words** (screen 505 + camera 75), limit 580. The Time column is an estimate (2.2 words per second plus 1.5 s per click or key) and was not re-timed for v1.8: the screen take is about 6 s shorter and the camera close about 7 s longer, so the whole video stays about 4:47, and "This runs offline." (the Hub clip's end) now comes at about 1:17. At 2.0 words per second the video would run about 5:12, over the 4:50 limit, so time the 8 PM take. `wc -w` counts 1,035 or 96.1 as one word although it takes several to say.
+Counted on the Say column and the on-camera text (same method as before, by code; Dec 1, ~5 PM): **563 words** (screen 505 + camera 58), limit 580. Close shortened at ~5:15 PM to fit the real take: the main video was cut to 4:18 at Samah's pace (about 2 words per second), so the close must stay near 30 s to keep the total under 4:50. The Time column is an estimate (2.2 words per second plus 1.5 s per click or key) and was not re-timed for v1.8: the screen take is about 6 s shorter and the camera close about 7 s longer, so the whole video stays about 4:47, and "This runs offline." (the Hub clip's end) now comes at about 1:17. At 2.0 words per second the video would run about 5:12, over the 4:50 limit, so time the 8 PM take. `wc -w` counts 1,035 or 96.1 as one word although it takes several to say.
 
 If it runs long, cut in this order until it fits. Never cut the finding or the first two sentences of the on-camera close. (v1.7 cut "One click opens them." and "So what can your department do?"; v1.8 used the old items 2 and 3.)
 1. "Arguable, and shown." (3 words)
