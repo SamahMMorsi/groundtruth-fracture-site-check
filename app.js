@@ -226,7 +226,7 @@
     bindExplore();
   }
   function groupCard(h, g) {
-    var s = '<div class="group num"><h3>' + esc(h.label) + "</h3>";
+    var s = '<div class="group num"><h2>' + esc(h.label) + "</h2>";
     if (!h.n) {
       s += '<p class="zero">' + esc(M.ZERO_POS_MSG) + '</p>';
     } else {

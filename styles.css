@@ -84,7 +84,7 @@ main { padding: 16px 24px 24px; max-width: 1760px; margin: 0 auto; }
 .callout { font-size: 24px; font-weight: 600; border-left: 8px solid var(--accent); padding: 6px 14px; margin: 10px 0; background: var(--accent-bg); }
 .groups { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
 .group { border: 2px solid var(--line); border-radius: 14px; padding: 12px 18px; }
-.group h3 { margin: 0 0 6px; font-size: 26px; }
+.group h2 { margin: 0 0 6px; font-size: 26px; }
 .group .det { font-size: 32px; font-weight: 700; }
 .group .det .count { font-size: 32px; }
 .diff { margin-top: 14px; border: 2px solid var(--ink); border-radius: 14px; padding: 12px 18px;
