@@ -179,7 +179,7 @@
     var m = C.metrics, o = overall, f = M.headline(C, "first"), u = M.headline(C, "followup");
     var nDetEx = M.missList(C, "detected_examples:all").length;
     var html = "";
-    html += '<p class="question">' + esc(QUESTION) + "</p>";
+    html += '<h1 class="question">' + esc(QUESTION) + "</h1>";
     html += '<section class="headline">';
     html += '<div class="big num">Detected <span class="n">' + int(o.x) + '</span> of <span class="n">' + int(o.n) +
             "</span> exams with a fracture · " + countBtn("missed:all", int(o.missed) + " missed") +
@@ -408,7 +408,7 @@
   function renderCase() {
     var s = M.study(C, state.caseId), c = cls[s.id];
     var bc = idxValid() ? M.breadcrumb(C, state.caseKey, s.id) : null;
-    var html = "";
+    var html = '<h1 class="sr-only">Exam ' + esc(s.id) + " · " + esc(outcomeLabel(c.outcome)) + "</h1>";
     html += '<button type="button" class="crumb num" id="crumb" title="Back to the count">' +
             (bc ? esc(bc.text) : "Exam " + esc(s.id)) + "</button>";
     html += '<div class="case-grid"><div class="views" id="views">' + viewsHtml(s, c) + "</div>";

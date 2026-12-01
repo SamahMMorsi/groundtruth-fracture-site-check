@@ -288,6 +288,25 @@ test("exploratory panel · each subgroup count opens exactly those exams; breadc
   assert.strictEqual(lists, 60);
 });
 
+test("built responsibly · the page blocks network requests and loads only the app's own files", () => {
+  const html = fs.readFileSync(path.join(ROOT, "app", "index.html"), "utf8");
+  const csp = (/<meta http-equiv="Content-Security-Policy" content="([^"]+)"/.exec(html) || [])[1];
+  assert.ok(csp, "index.html declares a Content-Security-Policy");
+  for (const d of ["default-src 'none'", "script-src 'self'", "style-src 'self'", "connect-src 'none'", "object-src 'none'", "base-uri 'none'"]) {
+    assert.ok(csp.split(";").map((s) => s.trim()).includes(d), "CSP has " + d);
+  }
+  assert.ok(!/unsafe-inline|unsafe-eval/.test(csp), "no unsafe-inline or unsafe-eval");
+  assert.ok(!/<script(?![^>]*\bsrc=)[^>]*>/.test(html), "no inline <script> blocks");
+  const loads = [...html.matchAll(/<(?:script|img)[^>]*\bsrc="([^"]+)"|<link[^>]*rel="stylesheet"[^>]*href="([^"]+)"/g)].map((m) => m[1] || m[2]);
+  assert.ok(loads.length >= 3);
+  for (const u of loads) { assert.ok(!/^[a-z]+:|^\/\//i.test(u), "relative: " + u); }
+  for (const f of ["app.js", "metrics.js", "loader.js"]) {
+    const js = fs.readFileSync(path.join(ROOT, "app", f), "utf8");
+    assert.ok(!/fetch\(|XMLHttpRequest|sendBeacon|WebSocket|https?:\/\//.test(js), f + " makes no network requests");
+    assert.ok(!/style=["']|setAttribute\(\s*["']style/.test(js), f + " writes no inline style attributes (the CSP would block them)");
+  }
+});
+
 test("fixture reproduces the hand-checked numbers (SPEC C1)", () => {
   const h = M.headline(F, "all");
   assert.deepStrictEqual([h.x, h.n, h.silent, h.flagged], [4, 6, 1, 1]);

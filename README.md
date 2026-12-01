@@ -67,10 +67,10 @@ Analysis plan v1.0 was frozen and committed on Nov 30, 2026 (commit `efb3f57`), 
 
 ## Built responsibly
 
-- **No network use in the app:** no CDN, analytics, backend or LLM. It runs from local files.
+- **No network use in the app:** no CDN, analytics, backend or LLM. It runs from local files, and its Content-Security-Policy (in the page, since GitHub Pages can't send headers) has the browser block every network request and allow only the app's own files, with no inline code.
 - **Plan before results:** the analysis plan was committed before any test prediction, and the git history shows the order. No training, tuning or threshold choice on any data.
 - **Tests:**
-  - `pytest` (39 tests) and `node --test tests/metrics.test.js` (14 tests), including the acceptance tests: each count opens exactly those exams, and browser and Python agree on every outcome and box;
+  - `pytest` (39 tests) and `node --test tests/metrics.test.js` (15 tests), including the acceptance tests: each count opens exactly those exams, and browser and Python agree on every outcome and box;
   - `metrics.json` is byte-identical across runs.
 - **Security scan:** ArgosX free deep scan of the live demo, Nov 30, 2026 ([full report](https://getargosx.com/r/iwnsq8vv)). VibeScore 95/100, Security 100/100, and "nothing critical exposed to visitors". All 12 findings are Low: five security headers that GitHub Pages doesn't let a site set (reported for the record and not scored), plus SEO and accessibility polish. ArgosX scans a domain's root, so `samahmmorsi.github.io` forwards to the demo (repository `SamahMMorsi.github.io`).
 - **How it was built:** with Claude Code. `docs/BUILD_LOG.md` records each step and decision.
