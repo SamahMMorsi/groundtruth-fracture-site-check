@@ -200,7 +200,7 @@
     html += '<button type="button" class="toggle" id="split-toggle" aria-expanded="' + state.splitOpen + '" aria-controls="split">Split by exam type ' + (state.splitOpen ? "▴" : "▾") + "</button>";
     html += '<section id="split" ' + (state.splitOpen ? "" : "hidden") + ">";
     if (o.n) {
-      html += '<p class="callout num">' + Math.round(100 * u.n / o.n) + "% of this benchmark's exams with a fracture are follow-up films of known fractures.</p>";
+      html += '<p class="callout num">' + Math.round(100 * u.n / o.n) + "% of this benchmark's exams with a fracture are follow-up exams (no image tagged as the initial examination).</p>";
     }
     html += '<div class="groups">' + groupCard(f, "first") + groupCard(u, "followup") + "</div>";
     if (m.difference) {
@@ -600,8 +600,8 @@
       h += "<p><i>One case shows the kind of miss; it is not evidence of a rate.</i></p></div></div>";
     }
     h += "<h2>Limitations</h2>";
-    h += "<p>One public dataset from one hospital (Graz, 2008–2018) and one research model. The children were held out from training" +
-         (p ? " (behavioral check: " + esc(p.verdict) + ")" : "") + ", but this is not an external validation and certifies nothing. " +
+    h += "<p>One public dataset from one hospital (Graz, 2008–2018) and one research model. The children are held out according to the authors' published split; we cannot verify what the released weights were trained on" +
+         (p ? " (behavioral check: " + esc(p.verdict) + ")" : "") + ". This is not an external validation and certifies nothing. " +
          "Exam-level counts; boxes overlapping at IoU ≥ 0.1. Research data, not a commercial product, not a validation of any vendor.</p>";
     h += "<h2>Provenance</h2>";
     h += '<p class="tiny">Data: GRAZPEDWRI-DX test split of the Ju &amp; Cai published patient-level split (' + int(m.cohort.analyzed) + " exams, " +
