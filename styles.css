@@ -237,7 +237,11 @@ table.explore-table td .zero { font-size: var(--fs-small); }
 .facts dd { margin: 0; }
 
 /* Export */
-.export-actions { display: flex; gap: var(--sp-3); margin-bottom: var(--sp-3); flex-wrap: wrap; }
+.export-actions { display: flex; gap: var(--sp-3); margin-bottom: var(--sp-3); flex-wrap: wrap; align-items: center; }
+/* FHIR link as a secondary button next to Print (screen only; .export-actions is hidden in print). */
+.export-actions a { display: inline-block; border: 2px solid var(--accent); border-radius: var(--r-ctl); padding: var(--sp-2) 18px;
+                    color: var(--accent); background: #fff; font-weight: 700; text-decoration: none; }
+.export-actions a:hover { background: var(--accent-bg); }
 .primary { background: var(--accent); color: #fff; border: none; border-radius: var(--r-ctl); padding: 10px var(--sp-5); font-weight: 800; cursor: pointer; }
 .sheet { max-width: 1100px; border: var(--border); border-radius: var(--r-card); padding: 22px 28px; background: #fff; font-size: 16px; line-height: 1.35; }
 .sheet h1 { font-size: var(--fs-h3); margin: 0 0 var(--sp-1); }
