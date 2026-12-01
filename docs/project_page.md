@@ -31,10 +31,10 @@ A published pediatric wrist fracture detector, run unchanged on the authors' hel
 ## 2 · How you built it
 
 **Tools and technology\***
-Tick Claude Code and Claude.ai, plus the Claude Console/API (two independent reviews) and Kiro (one independent, read-only claims audit on a copy of the repository) if the form lists them.
+Tick Claude Code and Claude.ai, plus the Claude Console/API (two independent reviews and one stylesheet polish) and Kiro (one independent, read-only claims audit on a copy of the repository) if the form lists them.
 
 **Models used** **[Samah: confirm the planning model you used in Claude.ai before kickoff]**
-Claude Opus 5.5 in Claude Code for the engineering; Claude Fable 5.2 (Claude Console) for two independent reviews of the finished project; [Samah: Claude.ai model] for planning before kickoff. Evaluated model: YOLOv8s fracture detector by Ju & Cai (Sci Rep 2023), run unchanged.
+Claude Opus 5.5 in Claude Code for the engineering; Claude Fable 5.2 (Claude Console) for two independent reviews of the finished project and a display-only polish of the stylesheet; [Samah: Claude.ai model] for planning before kickoff. Evaluated model: YOLOv8s fracture detector by Ju & Cai (Sci Rep 2023), run unchanged.
 
 **The prompt that unlocked it** (from the build spec, `CLAUDE.md` §0)
 "At each GATE, stop. Show Samah the numbers in a short table and wait for her go. … Never change the threshold, hit rule, exclusions, subgroup or statistics once test predictions exist. If something looks wrong, stop and tell Samah."
@@ -46,13 +46,13 @@ The first prediction run was killed halfway: Ultralytics loads a whole list of i
 Nothing from the pre-specified plan. Not built: reading a vendor's DICOM SR output (the mapping is documented in `docs/COHORT_SCHEMA.md`), adult and other-anatomy cohorts, and comparing several detectors on the same cases.
 
 **Roughly what did you spend?** **[Samah: your Claude plan]**
-[Samah: Claude plan type]; $5.89 of Claude API credit (Console balance $100 → $94.11) for two independent reviews with Claude Fable 5.2; Kiro credits for one read-only audit (Kiro's own estimate: 2.90 credits); $0 for hosting (GitHub Pages), data (public, CC BY) and the SIIM test servers.
+[Samah: Claude plan type]; $7.33 of Claude API credit (Console balance $100 → $92.67) for two independent reviews and one stylesheet polish with Claude Fable 5.2; Kiro credits for one read-only audit (Kiro's own estimate: 2.90 credits); $0 for hosting (GitHub Pages), data (public, CC BY) and the SIIM test servers.
 
 **Human hours (team total)** **[Samah: fill in]**
 [Samah: hours] (one person). Pre-kickoff planning: [Samah: hours]; Monday Nov 30: [Samah: hours]; Tuesday: [Samah: hours].
 
 **How much code did AI write?**
-Almost all: Claude Code wrote all of the code and tests (about 4,000 lines of Python and JavaScript, 45 commits from kickoff to Monday night); I wrote the analysis plan and the hand-checked test cases, made every clinical call, approved each gate, and did the radiologist overlay review.
+Almost all: Claude Code wrote all of the code and tests (about 4,000 lines of Python and JavaScript, 49 commits from kickoff to Monday night), and Claude Fable 5.2 wrote a final display-only polish of the stylesheet that Claude Code checked and applied; I wrote the analysis plan and the hand-checked test cases, made every clinical call, approved each gate, and did the radiologist overlay review.
 
 **How did you think about it?**
 I'm the radiologist; Claude was the engineer. Before any code, I wrote down the whole analysis. It was committed to git (commit `efb3f57`) before the first test predictions (`efe07a3`), as the commit order shows, and the prediction script refuses to run until the frozen plan is committed. The plan fixed the exam as the unit, threshold 0.25, a hit = a model box overlapping the radiologists' box at IoU ≥ 0.1, first presentation vs follow-up as the comparison, the statistics, and a check of whether the model had seen these children. I made every clinical call and signed off on a 10-case hand-checked test set. Claude wrote the code and had to stop at six gates and show me the numbers before going on. We checked the model before trusting it (validation mAP50 0.628, inside the pre-set window, vs 0.611 published). The app reproduces the hand-checked counts of a 10-exam test file, and the browser re-scores every exam from the stored model boxes with a separate JavaScript implementation of the rule, which must match the Python pipeline.
