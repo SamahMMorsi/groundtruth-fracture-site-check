@@ -153,7 +153,7 @@ main { padding: var(--sp-4) var(--sp-6) var(--sp-6); max-width: 1760px; margin: 
 
 /* Queue */
 .queue { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
-.queue li button { width: 100%; display: grid; grid-template-columns: 60px 200px 1fr; gap: 14px; align-items: center;
+.queue li button { width: 100%; display: grid; grid-template-columns: 60px 140px 1fr; /* 140 = widest thumbnail pair (117 px real, 138 px fixture) */ gap: 14px; align-items: center;
                    text-align: left; background: #fff; border: var(--border); border-radius: var(--r-card);
                    padding: 3px var(--sp-3); cursor: pointer; }
 .queue li button:hover, .queue li button:focus-visible { border-color: var(--accent); background: var(--accent-bg); }
