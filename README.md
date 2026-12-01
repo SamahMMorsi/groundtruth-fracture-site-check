@@ -68,7 +68,7 @@ Analysis plan v1.0 was frozen and committed on Nov 30, 2026 (commit `efb3f57`) b
 ## Built responsibly
 
 - **No network use in the app:** no CDN, analytics, backend or LLM. It runs from local files, and its Content-Security-Policy (in the page, since GitHub Pages can't send headers) has the browser load only the app's own files and refuse any request to another server, with no inline code.
-- **Plan before results:** the analysis plan was committed before any test prediction, and the git history shows the order. No training, tuning or threshold choice on any data.
+- **Plan before results:** the analysis plan was committed before the first test predictions, and the commit order shows it. No training, tuning or threshold choice on any data.
 - **Tests:**
   - `pytest` (39 tests) and `node --test tests/metrics.test.js` (15 tests), including the acceptance tests: each count opens exactly those exams, and browser and Python agree on every outcome and box;
   - `metrics.json` is byte-identical across runs.

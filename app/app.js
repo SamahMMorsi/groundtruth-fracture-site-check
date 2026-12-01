@@ -10,7 +10,7 @@
   var FOR_LINE = "For: the department's AI governance review (MSK or ED section lead, imaging informatics), before signing a pilot.";
   var SUBLABEL = "One exam = one visit, usually 2 views. Detected = any counted model box overlaps any reference fracture box.";
   var ASSUMPTION = "Assumption: the detector performs within each exam type as it did here.";
-  var PREPILOT_Q = "Of 200 of our own first-visit pediatric wrist exams with a fracture, how many does this detector miss at the threshold we would deploy?";
+  var PREPILOT_Q = "Of 200 of our own first-presentation pediatric wrist exams with a fracture, how many does this detector miss at the threshold we would deploy?";
   var PREPILOT_N = "At 85% sensitivity, 200 positive exams give a 95% CI of about ±5 points (Wilson 79–89%).";
   /* Held-out facts checked on the split CSVs and the checkpoint (SPEC B1; docs/BUILD_LOG.md). */
   var HELD_OUT = {
@@ -131,7 +131,7 @@
     html += "<dt>Counted</dt><dd>A model fracture box at confidence ≥ 0.25 that overlaps a reference fracture box (IoU ≥ 0.1) on the same image. Below-threshold boxes are shown, never counted.</dd>";
     html += "<dt>Exam type</dt><dd>First presentation if any image of the exam is tagged initial exam; otherwise follow-up.</dd>";
     html += "<dt>Analysis plan</dt><dd>Frozen " + esc(C.meta.plan_date) + " in commit <b>" + esc(C.meta.plan_commit) +
-            "</b>, before any test prediction existed. App data built from commit " + esc(C.meta.built_from) + ".</dd>";
+            "</b>, before the first test predictions were committed. App data built from commit " + esc(C.meta.built_from) + ".</dd>";
     html += "</dl>";
     html += "<h2>Cohort flow</h2>";
     html += '<table class="details-panel num"><tbody>';
@@ -589,7 +589,7 @@
     h += "<h2>Before a local pilot</h2>";
     h += '<p class="q">' + esc(PREPILOT_Q) + "</p><p>" + esc(PREPILOT_N) + "</p>";
     h += "<h2>Next review step</h2>";
-    h += "<p>Read the " + e.queueLength + " missed first-presentation exams in review-first order (silent misses with a below-threshold box first), and ask the vendor for first-visit sensitivity at the threshold it will ship.</p>";
+    h += "<p>Read the " + e.queueLength + " missed first-presentation exams in review-first order (silent misses with a below-threshold box first), and ask the vendor for first-presentation sensitivity at the threshold it will ship.</p>";
     h += "</div><div>";
     if (e.featured) {
       h += "<h2>Featured case</h2>";
@@ -607,7 +607,7 @@
     h += '<p class="tiny">Data: GRAZPEDWRI-DX test split of the Ju &amp; Cai published patient-level split (' + int(m.cohort.analyzed) + " exams, " +
          int(m.cohort.children) + " children after excluding " + m.cohort.excluded + " exams tagged diagnosis uncertain). Model: YOLOv8s (Ju &amp; Cai 2023) best.pt, unchanged" +
          (C.meta.validation_map50 ? "; validation mAP50 " + C.meta.validation_map50.toFixed(3) + " vs " + m.meta.published_map50_comparison.toFixed(3) + " published" : "") +
-         ". Analysis plan frozen " + esc(e.planDate) + ", commit " + esc(e.planCommit) + ", before any test prediction; built from commit " + esc(e.builtFrom) +
+         ". Analysis plan frozen " + esc(e.planDate) + ", commit " + esc(e.planCommit) + ", before the first test predictions were committed; built from commit " + esc(e.builtFrom) +
          ". Predictions SHA-256 " + esc(C.meta.predictions_sha256.slice(0, 12)) + ". Aggregate result also as FHIR R4 MeasureReport: data/site_check_measurereport.json.</p>";
     h += '<p class="tiny">' + esc(C.meta.attribution) + "</p>";
     h += "</div></div></article>";
