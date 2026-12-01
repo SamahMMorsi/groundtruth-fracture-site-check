@@ -1,8 +1,8 @@
-# Finals recording script (v1.6, Nov 30 evening)
+# Finals recording script (v1.7, Dec 1, early morning)
 
 Screen take of the real app plus an on-camera close, joined. **Limit: ≤ 580 spoken words and ≤ 4:50.** The screen take is a table: time, what to click or press, what should be on screen, and what to say. Only the Say column and the on-camera text are counted, with `wc -w`. Numbers are finding version A (GATE C), from `docs/RESULTS.md`.
 
-**Changes from v1.4, made in v1.5–v1.6** (after independent reviews by Claude Fable 5.2 and Kiro, Nov 30): opening line names the headline; "first visit" → "first presentation" to match the screens; "the commit is on screen" removed (the case screen shows the source line, not the commit); 359-2 described as it is (reference box on the lateral view only); "vendor number" framing softened; the department path shown with the hand-checked test file; answer A no longer overclaims; on-camera close shortened.
+**Changes from v1.4, made in v1.5–v1.6** (after independent reviews by Claude Fable 5.2 and Kiro, Nov 30): opening line names the headline; "first visit" → "first presentation" to match the screens; "the commit is on screen" removed (the case screen shows the source line, not the commit); 359-2 described as it is (reference box on the lateral view only); "vendor number" framing softened; the department path shown with the hand-checked test file; answer A no longer overclaims; on-camera close shortened. **v1.7 (Dec 1):** the app now opens on Finding with the split open, and the 2:05 line restates the gap per 1,000 fracture exams (replacing "The 98 percent headline leans on the follow-up films.", which 1:13 and 1:46 already say).
 
 ## Before recording (numbered checklist, Tue ~7:30 PM)
 
@@ -37,7 +37,7 @@ Do steps 1–11 once at midday with the then-current script, without polishing. 
 | 1:13 | Nothing | Finding screen | One headline number cannot tell a department which cases were missed. It blends follow-up films with first presentations. Would we ask for more evidence? This runs offline. |
 | 1:26 | Click **Cohort** | "1,035 exams · 707 with a fracture · 590 children" | The cohort: 1,035 pediatric wrist exams from 590 children, 707 with a fracture, labeled by pediatric radiologists in a public dataset. The predictions are real: a published, open detector, run unchanged on children from the authors' held-out test split. |
 | 1:46 | Click **Finding** | Headline "Detected 694 of 707 exams with a fracture · 13 missed · 95% CI 96.9–98.9%" | Overall, it detected 694 of 707 exams with a fracture, 98.2 percent. But 450 of those 707 are follow-up exams, not tagged as initial examinations. Only 257 are first presentations, the reads where a miss can delay the diagnosis. |
-| 2:05 | **Don't click "Split by exam type"**: it is already open (▴) since the breadcrumb click, and a click would close it. Scroll down to the two group cards | "247 of 257 detected · 10 missed" and "447 of 450 detected · 3 missed"; "Difference, first presentation minus follow-up: −3.2 points 95% CI −6.4 to −1.0 (Newcombe) · bootstrap −5.9 to −0.9"; badge "Observed gap" | On first presentations it found 247 of 257, 96.1 percent. On follow-ups, 447 of 450, 99.3 percent. That's a 3.2-point gap, and the confidence interval, minus 6.4 to minus 1.0, excludes zero. The 98 percent headline leans on the follow-up films. |
+| 2:05 | **Don't click "Split by exam type"**: it is already open (▴), and a click would close it. Scroll down to the two group cards and the line under the difference | "247 of 257 detected · 10 missed" and "447 of 450 detected · 3 missed"; "Difference, first presentation minus follow-up: −3.2 points 95% CI −6.4 to −1.0 (Newcombe) · bootstrap −5.9 to −0.9"; badge "Observed gap"; "Per 1,000 exams with a fracture: about 39 missed among first presentations vs 7 among follow-ups, so about 32 more (95% CI 10 to 64)." | On first presentations it found 247 of 257, 96.1 percent. On follow-ups, 447 of 450, 99.3 percent. That's a 3.2-point gap, and the confidence interval, minus 6.4 to minus 1.0, excludes zero. Per 1,000 fracture exams: 39 first presentations missed, against 7 follow-ups. |
 | 2:25 | Drag the **slider** to 80% | "Expected sensitivity on your mix: 96.8% (95% CI 94.7–98.5%)" | This benchmark's fracture exams are 36 percent first presentations. Say your department mostly sees new injuries: 80 percent. Expected sensitivity is 96.8 percent, interval 94.7 to 98.5, if the model performs within each exam type as it did here. |
 | 2:44 | Click **Review queue** | Heading "Review first: missed first-presentation exams (10)" | This is the review-first queue: silent misses with a box below the threshold first, then other silent misses, then counted boxes that miss the radiologists' box. |
 | 2:58 | Open **359-2**, the last item | Case 359-2: "Missed (flagged elsewhere). The model drew a box at 0.77 on the frontal view, but it does not overlap any reference fracture box (best IoU 0.00 < 0.1)." | Here the model's 0.77 box is on the frontal view; the radiologists boxed only the lateral. My frozen same-image rule calls that a miss. Arguable, and shown. |
@@ -46,7 +46,7 @@ Do steps 1–11 once at midday with the then-current script, without polishing. 
 | 3:46 | **⌃Tab** back to tab 1 | The Export page | So, would our team ask for more evidence? Yes. On first presentations it was 96, not 98; we'd ask any vendor for that split. |
 | 3:57 | Nothing; stop the screen recording after "It shows where to look." | The Export page | What this is not: one public dataset from one hospital, and one research model. The children come from the authors' held-out test split, but this is not an external validation, and it certifies nothing. It shows where to look. |
 
-## On camera (~4:15–4:46; separate QuickTime take, joined to the end)
+## On camera (~4:16–4:47; separate QuickTime take, joined to the end)
 
 Look into the camera. Laptop at eye level, light in front, plain wall behind.
 
@@ -54,7 +54,7 @@ Look into the camera. Laptop at eye level, light in front, plain wall behind.
 
 ## Count
 
-Counted with `wc -w` on the Say column and the on-camera text (Nov 30, late evening): **577 words**, limit 580. The Time column is an estimate: 2.2 words per second plus 1.5 s for each click or key, which puts the screen take at about 4:15, the whole video at about 4:46, and the end of "This runs offline." (the Hub clip's end) at about 1:25. At 2.0 words per second the video would run about 5:12, over the 4:50 limit. `wc -w` also counts a number such as 1,035 or 96.1 as one word although it takes several to say, so the midday rough take is the real test.
+Counted with `wc -w` on the Say column and the on-camera text (Dec 1, early morning): **579 words**, limit 580. The Time column is an estimate: 2.2 words per second plus 1.5 s for each click or key, which puts the screen take at about 4:16, the whole video at about 4:47, and the end of "This runs offline." (the Hub clip's end) at about 1:25. At 2.0 words per second the video would run about 5:12, over the 4:50 limit. `wc -w` also counts a number such as 1,035 or 96.1 as one word although it takes several to say, so the midday rough take is the real test.
 
 If it runs long, cut in this order until it fits (about 57 words, roughly 28 seconds, in all). Never cut the finding.
 1. "One click opens them." (4 words)

@@ -37,6 +37,7 @@ Analysis plan v1.0 was frozen and committed on Nov 30, 2026 (commit `efb3f57`) b
 | Difference, first minus follow-up | | −3.2 points (Newcombe −6.4 to −1.0) | −5.9 to −0.9 |
 
 - **Verdict (pre-specified: the Newcombe interval excludes 0): Observed gap**, with first presentations lower.
+- **Per 1,000 exams with a fracture** (the same results restated as 1 − sensitivity, not a new analysis): about 39 missed among first presentations (95% CI 21–70) vs 7 among follow-ups (2–19), so about 32 more per 1,000 (Newcombe 10 to 64; patient-cluster bootstrap 9 to 59). This is per 1,000 exams with a fracture, not per 1,000 exams read.
 - **Misses:** 13 (12 silent, 1 flagged elsewhere), 10 of them first presentations. 5 of the 9 first-presentation silent misses have a below-threshold model box on the fracture.
 - **False alarms:**
   - overall: 36 of 328 exams without a fracture (11.0%, 95% CI 8.0–14.8);

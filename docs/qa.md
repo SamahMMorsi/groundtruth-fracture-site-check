@@ -13,6 +13,9 @@ Exams, not fractures. One exam is one visit, usually a frontal and a lateral vie
 **What can you conclude from this sample?**
 Only what the intervals allow. On 257 first-presentation exams with a fracture, sensitivity was 96.1% (95% CI 93.0–97.9), against 99.3% (98.1–99.8) on 450 follow-ups. The difference, −3.2 points (Newcombe −6.4 to −1.0), excludes zero, so the pre-specified verdict is "Observed gap". The headline 98.2% leans on follow-up films, which are 64% of this benchmark's exams with a fracture. It does not tell you how the model will do at your hospital; that needs your own cases.
 
+**What does the gap mean for a department?**
+Restated per 1,000 exams with a fracture (1 − sensitivity, the same frozen results, not a new analysis): the detector missed about 39 per 1,000 first presentations (10 of 257; 95% CI 21–70) and about 7 per 1,000 follow-ups (3 of 450; 2–19), so about 32 more per 1,000 (Newcombe 10 to 64; patient-cluster bootstrap 9 to 59). That is per 1,000 exams with a fracture, not per 1,000 exams read, which would depend on how often a department's wrist exams show a fracture. It holds for this model, at this threshold, in this hospital's children; a department would check it on its own first presentations.
+
 **Is the gap just a threshold artifact?**
 Possibly, in part. 0.25 is the model's default threshold, fixed in the frozen plan before the first test predictions were committed, not a vendor's operating point. 5 of the 9 silent first-presentation misses had a below-threshold box on the fracture. That is exactly why the question for a vendor is first-presentation sensitivity at the threshold it will ship.
 

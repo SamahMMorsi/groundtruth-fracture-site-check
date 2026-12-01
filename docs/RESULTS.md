@@ -74,6 +74,17 @@ The submission drafts (kept private in `_local/drafts/`) were written before the
 | False alarms, first presentation | 24 / 299 = 8.0% (5.5–11.7) | `groups.first.false_alarm` |
 | False alarms, follow-up | 12 / 29 = 41.4% (25.5–59.3), small sample | `groups.followup.false_alarm` |
 
+## Misses per 1,000 exams with a fracture (the primary results restated; not a new analysis)
+
+Computed as 1,000 × (1 − sensitivity); each interval is the matching sensitivity interval restated the same way. Per 1,000 exams with a fracture, not per 1,000 exams read.
+
+| Value | Number | Derived from |
+| --- | --- | --- |
+| First presentation | 38.9 per 1,000 (10 / 257); Wilson 21–70; bootstrap 17–65 | `groups.first.x`, `.n`, `.wilson`, `.bootstrap` |
+| Follow-up | 6.7 per 1,000 (3 / 450); Wilson 2–19; bootstrap 0–15 | `groups.followup.*` |
+| All exams with a fracture | 18.4 per 1,000 (13 / 707); Wilson 11–31; bootstrap 9–29 | `groups.overall.*` |
+| Difference (first presentations miss more) | 32.2 more per 1,000; Newcombe 10 to 64; bootstrap 9 to 59 | `difference.diff`, `.newcombe`, `.bootstrap` |
+
 ## Site mix (pre-specified secondary)
 
 | Share of first presentations, w | Expected sensitivity S(w) (bootstrap 95% CI) | `metrics.json` field |

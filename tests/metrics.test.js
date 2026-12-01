@@ -64,6 +64,17 @@ test("self-check passes on the real cohort and the fixture", () => {
   }
 });
 
+test("per-1,000 line restates 1 − sensitivity and the Newcombe interval (no new analysis)", () => {
+  assert.equal(M.missPer1000(5, 0), null);
+  assert.equal(M.per1000Text({ x: 0, n: 0 }, { x: 3, n: 4 }, { diff: 0, newcombe: [0, 0] }), null);
+  const f = M.headline(C, "first"), u = M.headline(C, "followup"), d = C.metrics.difference;
+  assert.equal(Math.round(M.missPer1000(f.x, f.n)), Math.round(1000 * (1 - f.x / f.n)));
+  assert.equal(M.per1000Text(f, u, d),
+    "Per 1,000 exams with a fracture: about 39 missed among first presentations vs 7 among follow-ups, so about 32 more (95% CI 10 to 64).");
+  assert.equal(M.per1000Text({ x: 9, n: 10 }, { x: 8, n: 10 }, { diff: 0.1, newcombe: [-0.2, 0.4] }),
+    "Per 1,000 exams with a fracture: about 100 missed among first presentations vs 200 among follow-ups, so about 100 fewer (95% CI −200 to 400).");
+});
+
 test("JS Wilson matches Python within 1e-9", () => {
   const ref = JSON.parse(fs.readFileSync(path.join(ROOT, "tests", "fixtures", "wilson_reference.json"), "utf8"));
   assert.ok(ref.cases.length > 50);
