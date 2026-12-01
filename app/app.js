@@ -183,7 +183,7 @@
     html += '<section class="headline">';
     html += '<div class="big num">Detected <span class="n">' + int(o.x) + '</span> of <span class="n">' + int(o.n) +
             "</span> exams with a fracture · " + countBtn("missed:all", int(o.missed) + " missed") +
-            " · 95% CI " + ci(o.ci) + "</div>";
+            ' · <span class="nowrap">95% CI ' + ci(o.ci) + "</span></div>";
     html += '<p class="sublabel">' + esc(SUBLABEL) + "</p>";
     html += '<div class="row num">';
     html += "<span>Misses: " + countBtn("silent:all", int(o.silent) + " silent") + " no box ≥ 0.25 anywhere · " +
