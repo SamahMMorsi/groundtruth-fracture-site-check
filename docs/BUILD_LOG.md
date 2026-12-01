@@ -154,3 +154,15 @@ One line per finished step, plus decisions and reasons. Times are Central Time.
 - Private (_local/): status of every Fable review item (done / open / needs Samah) appended to fable_review_Nov30.md; 60-second pitch wording fixed; two-minute mentor card with three questions (VALUE_PROP §6); dossier_Dec1.txt (50 KB) and review_prompt_Dec1.md for Samah's second Console review.
 - Credits: AWS, Kiro, Adaption not used (no rubric gain; risk to the demo path this close to the freeze). Claude Console: two Fable runs on Nov 30 (Console estimates $1.03 and $1.16); the balance figure for the Hub comes from Samah.
 - Decision (Samah, Nov 30 ~7:00 PM): keep the README's first line "How many fractures will this AI miss in the cases we read? …" as it is; it's a question, not a count of the 707 (same reasoning as the Nov 25 pitch note). The project page keeps it as the current pitch option.
+
+## Phase 10 "ready" brief (Mon Nov 30, 19:04–19:20 CT; 22.9 h before the freeze; docs and local checks only)
+- Start: pytest 39/39, node 15/15. All four Phase 10 files existed; continued rather than redone.
+- RESULTS: placeholder map added (every bracketed name in the drafts → value → metrics.json field or source); names written without brackets so a bracket grep finds only real gaps. Commits 30271d2, e142779.
+- Project page: pitch = the README's first line, 114 of 140 characters (len, by code); tools line final; the Q&A link added to "How you solved it". Open, Samah only: planning model, prompt (confirm or replace), plan and spend, hours, AI share, Tuesday video link. Commits c526bf9, 3ce7f68.
+- Recording script v1.6: the screen take is a table (time, click or press, on screen, say). wc -w on the Say column and the camera text: 508 + 66 = 574 (limit 580). GATE E and F sentences in the past tense. Commit bae3c6a.
+- README: "Judges' Q&A" links docs/qa.md; "Finals recording" marked as the only open item. Commit 03d0705.
+- Screenshots: the three JPEGs from Nov 30 stand (finding, case_5150-1, export; 1440×900); retake steps and sips commands in the private run sheet.
+- Rehearsal against the app (browser on localhost, Nov 30 19:1x): all 13 on-screen strings the script table quotes match the app's text exactly; every click target exists (breadcrumb, "10 missed" in the First presentation card, Esc, tabs, slider at 80, last queue item 359-2, Export; fixture tab checked earlier). No behavior differs from the script.
+- Consistency pass: every number traces to metrics.json or a verified fact (unmatched tokens: step numbers, 1080p, the hypothetical "0.5 rule"); no brackets left except Samah's fields in project_page.md; wording rules hold ("certifies nothing" is a negation; "first visit" appears only in the script's changelog); never-commit checks print nothing; gh-pages tree = app/ at HEAD (4bf89f8a…), checked locally.
+- Private run sheet: _local/SUBMIT_RUNSHEET.md (35 steps, Tuesday morning to Wednesday 10:30 AM; avconvert Preset1920x1080 confirmed present; Hub clip by avconvert --duration 85).
+- No network request, no install, no change to app/, gtsc/, scripts/ or any number. Commits are local; pushing waits for Samah.
