@@ -25,7 +25,7 @@ By the frozen rule, yes; I show it because it is arguable. It is the only first-
 **What is a silent vs a flagged-elsewhere miss?**
 Silent: no box at 0.25 or above anywhere on the exam. Flagged elsewhere: a box at 0.25 or above, but not overlapping the radiologists' box on the same image. A silent miss with a below-threshold box on the fracture is a threshold question; a flagged-elsewhere miss is a localization question.
 
-**Why does the follow-up split matter if those fractures are already known?**
+**Why does the follow-up split matter?**
 Because the benchmark counts them: 64% of its exams with a fracture are follow-ups. Whichever way the two groups differ, the headline reflects this benchmark's mix, not yours. The site-mix slider shows the expected sensitivity for your own mix. Exam type comes from the dataset's initial-exam tag, and 114 of the 590 children have only follow-up exams in this test split.
 
 **What does the site-mix slider assume?**

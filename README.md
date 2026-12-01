@@ -43,7 +43,7 @@ Analysis plan v1.0 was frozen and committed on Nov 30, 2026 (commit `efb3f57`) b
   - first presentation: 24 of 299 (8.0%, 5.5–11.7);
   - follow-up: 12 of 29 (41.4%, 25.5–59.3; small sample).
 - **Site mix:** 98.2% (97.1–99.1) at this benchmark's mix (36% of its exams with a fracture are first presentations), 96.8% (94.7–98.5) at 80%, and 96.1% (93.5–98.3) at 100%.
-- **Case mix:** 64% of this benchmark's exams with a fracture are follow-up films of known fractures.
+- **Case mix:** 64% of this benchmark's exams with a fracture are follow-up exams (no image of the exam is tagged as the initial examination).
 - **Box level (descriptive):** 1,609 of the 1,729 reference fracture boxes overlap a counted model box.
 
 ## Was the model trained on these images?
