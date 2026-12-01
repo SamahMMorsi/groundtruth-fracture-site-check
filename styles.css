@@ -77,6 +77,8 @@ body {
 }
 button { font: inherit; }
 a { color: var(--accent); }
+/* One visible keyboard focus ring for every control (R/M/S, Previous/Next, toggles, Print, links, slider). */
+button:focus-visible, a:focus-visible, input:focus-visible { outline: var(--ring); outline-offset: 2px; }
 .num { font-variant-numeric: tabular-nums; }
 .nowrap { white-space: nowrap; } /* keeps "95% CI a–b%" on one line */
 
