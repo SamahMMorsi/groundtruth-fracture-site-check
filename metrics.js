@@ -310,6 +310,20 @@
     return x + " of " + n + " · " + fmtPct(x / n) + " (95% CI " + fmtCI(wilson(x, n)) + ")";
   }
 
+  /* Misses per 1,000 exams with a fracture: the frozen results restated as 1,000 × (1 − sensitivity),
+     with the Newcombe interval of the difference restated the same way. Not a new analysis. */
+  function missPer1000(x, n) { return n > 0 ? 1000 * (n - x) / n : null; }
+  function per1000Text(f, u, d) {
+    var a = missPer1000(f.x, f.n), b = missPer1000(u.x, u.n);
+    if (a === null || b === null || !d || !d.newcombe) { return null; }
+    var r = function (v) { var k = Math.round(v); return k < 0 ? "\u2212" + (-k) : String(k); };
+    var more = -1000 * d.diff, lo = -1000 * d.newcombe[1], hi = -1000 * d.newcombe[0];
+    var gap = more >= 0 ? "about " + r(more) + " more (95% CI " + r(lo) + " to " + r(hi) + ")"
+                        : "about " + r(-more) + " fewer (95% CI " + r(-hi) + " to " + r(-lo) + ")";
+    return "Per 1,000 exams with a fracture: about " + r(a) + " missed among first presentations vs " + r(b) +
+           " among follow-ups, so " + gap + ".";
+  }
+
   function fmtInt(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ","); }
   function fmtPct(p, d) { return p === null || p === undefined ? "–" : (100 * p).toFixed(d === undefined ? 1 : d) + "%"; }
   function fmtCI(ci, d) {
@@ -327,7 +341,7 @@
     study: study, select: select, counts: counts, expectedKey: expectedKey, parseKey: parseKey,
     missList: missList, headline: headline, breadcrumb: breadcrumb, outcomeSentence: outcomeSentence,
     selfCheck: selfCheck, siteMix: siteMix, exportModel: exportModel,
-    ZERO_POS_MSG: ZERO_POS_MSG, sensText: sensText,
+    ZERO_POS_MSG: ZERO_POS_MSG, sensText: sensText, missPer1000: missPer1000, per1000Text: per1000Text,
     fmtInt: fmtInt, fmtPct: fmtPct, fmtCI: fmtCI, fmtPts: fmtPts, fmtConf: fmtConf, fmtIoU: fmtIoU
   };
 }));

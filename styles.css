@@ -94,6 +94,7 @@ main { padding: 16px 24px 24px; max-width: 1760px; margin: 0 auto; }
 .badge.gap { color: var(--gap); border-color: var(--gap); }
 .badge.inconclusive { color: var(--ink-2); border-color: var(--ink-2); }
 .zero { font-style: italic; color: var(--ink-2); }
+.per1000 { font-size: 22px; font-weight: 600; margin: 10px 0 0; }
 
 /* Site mix */
 .sitemix { margin-top: 18px; border: 2px solid var(--line); border-radius: 14px; padding: 12px 18px; }

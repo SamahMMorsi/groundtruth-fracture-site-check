@@ -26,7 +26,7 @@
   var wBench = C.metrics.site_mix.w_benchmark;
 
   var state = {
-    layers: parseLayers(), w: wBench, splitOpen: false, details: false, exploreOpen: false, exploreExam: "all",
+    layers: parseLayers(), w: wBench, splitOpen: true, details: false, exploreOpen: false, exploreExam: "all",
     origin: "finding", highlight: null, lastScreen: "cohort"
   };
 
@@ -72,12 +72,12 @@
   function route() {
     var h = window.location.hash.replace(/^#/, "");
     var parts = h.split("/");
-    var screen = parts[0] || "cohort";
+    var screen = parts[0] || "finding";
     if (screen === "case" && parts.length >= 3) {
       showCase(decodeURIComponent(parts[1]), decodeURIComponent(parts.slice(2).join("/")));
       return;
     }
-    if (["cohort", "finding", "queue", "export"].indexOf(screen) < 0) { screen = "cohort"; }
+    if (["cohort", "finding", "queue", "export"].indexOf(screen) < 0) { screen = "finding"; }
     show(screen);
   }
   function show(screen) {
@@ -209,6 +209,8 @@
               ' points</span> <span>95% CI ' + M.fmtPts(d.newcombe[0]) + " to " + M.fmtPts(d.newcombe[1]) +
               " (Newcombe) · bootstrap " + M.fmtPts(d.bootstrap[0]) + " to " + M.fmtPts(d.bootstrap[1]) + "</span>" +
               '<span class="badge ' + (VERDICT_CLASS[m.verdict] || "") + '">' + esc(m.verdict) + "</span></div>";
+      var per = M.per1000Text(f, u, d);
+      if (per) { html += '<p class="per1000 num">' + esc(per) + "</p>"; }
     }
     html += "</section>";
     html += siteMixHtml();
@@ -579,7 +581,8 @@
     if (e.difference) {
       h += "<p><b>Difference (first − follow-up): " + M.fmtPts(e.difference.diff) + " points</b>, 95% CI " + M.fmtPts(e.difference.newcombe[0]) +
            " to " + M.fmtPts(e.difference.newcombe[1]) + " (Newcombe); bootstrap " + M.fmtPts(e.difference.bootstrap[0]) + " to " +
-           M.fmtPts(e.difference.bootstrap[1]) + ". <b>Verdict: " + esc(e.verdict) + ".</b></p>";
+           M.fmtPts(e.difference.bootstrap[1]) + ". <b>Verdict: " + esc(e.verdict) + ".</b> " +
+           esc(M.per1000Text(f, u, e.difference) || "") + "</p>";
     }
     h += "<p>False alarms overall: " + o.fa.x + " of " + o.fa.n + " exams without a fracture (" + pct(o.fa.p) + ", 95% CI " + ci(o.fa.ci) + ").</p>";
     if (e.siteMix) {
