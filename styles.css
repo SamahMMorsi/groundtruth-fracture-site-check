@@ -188,6 +188,7 @@ main { padding: var(--sp-4) var(--sp-6) var(--sp-6); max-width: 1760px; margin: 
 .ctl .none { font-weight: 400; }
 .legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: var(--fs-small); align-items: center; }
 .legend svg { vertical-align: middle; }
+.legend .swatch { background: var(--image-bg); border-radius: 4px; } /* line colours on it: 8.4 / 9.0 / 15.4:1 */
 .sentence { font-size: var(--fs-lead); font-weight: 600; border-left: 8px solid var(--ink); padding: 6px var(--sp-3); background: var(--bg-2); margin: 0; }
 .trace-wrap { overflow-x: auto; border: var(--border); border-radius: var(--r-ctl); }
 table.trace { border-collapse: collapse; width: 100%; font-size: var(--fs-table); }

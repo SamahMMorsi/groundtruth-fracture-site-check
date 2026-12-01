@@ -457,13 +457,14 @@
   }
   function legendHtml() {
     function sw(stroke, dash) {
-      return '<svg width="46" height="18" aria-hidden="true"><line x1="2" y1="9" x2="44" y2="9" stroke="' + stroke +
+      /* Drawn on a dark chip, like the radiograph, so each line keeps >= 3:1 contrast and matches the boxes. */
+      return '<svg class="swatch" width="46" height="18" aria-hidden="true"><line x1="5" y1="9" x2="41" y2="9" stroke="' + stroke +
              '" stroke-width="4"' + (dash ? ' stroke-dasharray="9 6"' : "") + "/></svg>";
     }
     return '<div class="legend">' +
       "<span>" + sw("#22c55e") + " <b>R</b> reference fracture (radiologists), solid</span>" +
       "<span>" + sw("#f59e0b") + " <b>M</b> model box ≥ 0.25 (counted), solid</span>" +
-      "<span>" + sw("#c9a227", true) + " <b>S</b> model box 0.05–0.25 (never counted), dashed</span></div>";
+      "<span>" + sw("#fde68a", true) + " <b>S</b> model box 0.05–0.25 (never counted), dashed</span></div>";
   }
   function viewsHtml(s, c) {
     var refNo = 0;
