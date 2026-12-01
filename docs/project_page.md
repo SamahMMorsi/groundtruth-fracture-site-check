@@ -1,4 +1,4 @@
-# Project page: final text for the Hub form (DRAFT for Samah's review, Nov 30 evening)
+# Project page: final text for the Hub form (final, Dec 1; pasted into the Hub draft by Claude, Samah types the hours and clicks Submit)
 
 Field by field, in the order of the Hub form (hackathon.rsna.org → My Projects). Fields marked * are required. **[Samah: …]** marks what only Samah can supply or decide; everything else is ready to paste. Numbers come from `docs/RESULTS.md`. Plan: paste and **submit Tuesday morning** (the project page decides the finalists), then resubmit Tuesday night with the video link; resubmission is allowed until Wed Dec 2, 11:00 AM CT.
 
@@ -31,10 +31,10 @@ A published pediatric wrist fracture detector, run unchanged on the authors' hel
 ## 2 · How you built it
 
 **Tools and technology\***
-Tick Claude Code and Claude.ai, plus the Claude Console/API (two independent reviews and one stylesheet polish) and Kiro (one independent, read-only claims audit on a copy of the repository) if the form lists them.
+Ticked: Claude Code, Claude.ai, and Other (the form doesn't list the Claude Console/API, used for two independent reviews and one stylesheet polish, or Kiro, used for one independent, read-only claims audit on a copy of the repository).
 
-**Models used** **[Samah: confirm the planning model you used in Claude.ai before kickoff]**
-Claude Opus 5.5 in Claude Code for the engineering; Claude Fable 5.2 (Claude Console) for two independent reviews of the finished project and a display-only polish of the stylesheet; [Samah: Claude.ai model] for planning before kickoff. Evaluated model: YOLOv8s fracture detector by Ju & Cai (Sci Rep 2023), run unchanged.
+**Models used**
+Claude Opus 5.5 in Claude Code for the engineering; Claude Fable 5.2 in Claude.ai for planning before kickoff, and in the Claude Console for two independent reviews of the finished project and a display-only polish of the stylesheet; Kiro for one independent, read-only claims audit of a copy of the repository. Evaluated model: YOLOv8s fracture detector by Ju & Cai (Sci Rep 2023), run unchanged.
 
 **The prompt that unlocked it** (from the build spec, `CLAUDE.md` §0)
 "At each GATE, stop. Show Samah the numbers in a short table and wait for her go. … Never change the threshold, hit rule, exclusions, subgroup or statistics once test predictions exist. If something looks wrong, stop and tell Samah."
@@ -45,13 +45,13 @@ The first prediction run was killed halfway: Ultralytics loads a whole list of i
 **What did you cut for time?**
 Nothing from the pre-specified plan. Not built: reading a vendor's DICOM SR output (the mapping is documented in `docs/COHORT_SCHEMA.md`), adult and other-anatomy cohorts, and comparing several detectors on the same cases.
 
-**Roughly what did you spend?** **[Samah: your Claude plan]**
-[Samah: Claude plan type]; $7.33 of Claude API credit (Console balance $100 → $92.67) for two independent reviews and one stylesheet polish with Claude Fable 5.2; Kiro credits for one read-only audit (Kiro's own estimate: 2.90 credits); $0 for hosting (GitHub Pages), data (public, CC BY) and the SIIM test servers.
+**Roughly what did you spend?** (Hub menu: "One paid subscription")
+A Claude Max subscription; $7.33 of Claude API credit (Console balance $100 → $92.67) for two independent reviews and one stylesheet polish with Claude Fable 5.2; Kiro credits for one read-only audit (Kiro's own estimate: 2.90 credits); $0 for hosting (GitHub Pages), data (public, CC BY) and the SIIM test servers.
 
-**Human hours (team total)** **[Samah: fill in]**
+**Human hours (team total)** **[Samah: types the total in the Hub]**
 [Samah: hours] (one person). Pre-kickoff planning: [Samah: hours]; Monday Nov 30: [Samah: hours]; Tuesday: [Samah: hours].
 
-**How much code did AI write?**
+**How much code did AI write?** (Hub menu: "Almost all AI-written")
 Almost all: Claude Code wrote all of the code and tests (about 4,000 lines of Python and JavaScript, 49 commits from kickoff to Monday night), and Claude Fable 5.2 wrote a final display-only polish of the stylesheet that Claude Code checked and applied; I wrote the analysis plan and the hand-checked test cases, made every clinical call, approved each gate, and did the radiologist overlay review.
 
 **How did you think about it?**
@@ -68,7 +68,7 @@ https://samahmmorsi.github.io/groundtruth-fracture-site-check/
 **Video or slides** **[Tuesday night]**
 The 60–90 second trim (the start of the finals recording through "This runs offline.", about 1:25): [link].
 
-**Screenshot links**
+**Screenshot links** (the Hub takes bare URLs, one per line)
 - Finding: https://github.com/SamahMMorsi/groundtruth-fracture-site-check/blob/main/docs/img/finding.jpg
 - Case 5150-1: https://github.com/SamahMMorsi/groundtruth-fracture-site-check/blob/main/docs/img/case_5150-1.jpg
 - Export: https://github.com/SamahMMorsi/groundtruth-fracture-site-check/blob/main/docs/img/export.jpg
