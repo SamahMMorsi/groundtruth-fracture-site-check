@@ -2,14 +2,30 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <!-- Security policy (the host can't send headers): only the app's own files load, no inline code, and no network requests at all. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Groundtruth | Fracture AI Site Check</title>
+  <meta name="description" content="Before a department pilots a fracture-detection AI: how many held-out pediatric wrist exams with a fracture a published detector misses, first visits vs follow-ups, with confidence intervals. Every count opens the radiographs behind it. Research data; not a validation of any vendor.">
+  <link rel="canonical" href="https://samahmmorsi.github.io/groundtruth-fracture-site-check/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Groundtruth | Fracture AI Site Check">
+  <meta property="og:description" content="Before a department pilots a fracture-detection AI: how many held-out pediatric wrist exams with a fracture a published detector misses, first visits vs follow-ups, with confidence intervals. Every count opens the radiographs behind it. Research data; not a validation of any vendor.">
+  <meta property="og:url" content="https://samahmmorsi.github.io/groundtruth-fracture-site-check/">
+  <meta property="og:image" content="https://samahmmorsi.github.io/groundtruth-fracture-site-check/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Finding screen: detected 694 of 707 exams with a fracture, 13 missed, with the 95% confidence interval.">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <div id="banner" class="banner" role="note">Real labels · real model outputs · research data. Not a commercial product. Not a validation of any vendor.</div>
-  <div id="fixture-banner" class="banner fixture" hidden>Synthetic 10-exam test file. The hand-checked counts are in docs/FIXTURE_SPEC.md.</div>
-  <div id="selfcheck-fail" class="banner fail" hidden></div>
+  <section class="notices" aria-label="Notices">
+    <div id="banner" class="banner" role="note">Real labels · real model outputs · research data. Not a commercial product. Not a validation of any vendor.</div>
+    <div id="fixture-banner" class="banner fixture" hidden>Synthetic 10-exam test file. The hand-checked counts are in docs/FIXTURE_SPEC.md.</div>
+    <div id="selfcheck-fail" class="banner fail" hidden></div>
+  </section>
 
   <header class="top">
     <div class="brand"><span class="brand-name">Groundtruth</span> <span class="brand-sub">Fracture AI Site Check</span></div>
@@ -36,24 +52,6 @@
   </footer>
 
   <script src="metrics.js"></script>
-  <script>
-    /* Pick the data file from an allowlist (SPEC C1). Classic script element, no fetch, so it works from file://. */
-    (function () {
-      var m = /[?&]cohort=([a-z]+)/.exec(window.location.search);
-      var name = m && m[1] === "fixture" ? "fixture" : "cohort";
-      window.COHORT_NAME = name;
-      var s = document.createElement("script");
-      s.src = "data/" + name + ".js";
-      s.onload = function () {
-        var a = document.createElement("script");
-        a.src = "app.js";
-        document.body.appendChild(a);
-      };
-      s.onerror = function () {
-        document.getElementById("screen-loading").innerHTML = "<p>Could not load data/" + name + ".js.</p>";
-      };
-      document.body.appendChild(s);
-    }());
-  </script>
+  <script src="loader.js"></script>
 </body>
 </html>
