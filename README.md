@@ -4,7 +4,7 @@ How many fractures will this AI miss in the cases we read? One click from the nu
 
 Before a department pilots a fracture-detection AI, Groundtruth shows how many held-out pediatric wrist exams with a fracture a published detector misses, split into first presentations and follow-ups, with confidence intervals. Every miss and false-alarm count opens the radiographs behind it: the radiologists' box, the model's boxes and the pre-specified rule that called each one a hit or a miss.
 
-Built at the RSNA 2026 Vibe Coding Hackathon (Nov 30 – Dec 2, 2026). All code in this repository was written after kickoff (Nov 30, 9:00 AM CT; first commit 9:26 AM, as the git history shows). Before kickoff there were documents only: the build spec, the analysis-plan draft, the fixture spec and submission drafts, plus the data downloads and read-only checks of the label counts, split lists and checksums (`docs/PREKICKOFF_CHECKS.md`). **Research prototype: real labels, real model outputs, research data. Not a commercial product, not a medical device, not for clinical decisions, and not a validation of any vendor.**
+Built at the RSNA 2026 Vibe Coding Hackathon (Nov 30 – Dec 2, 2026). All code in this repository was written after kickoff (Nov 30, 9:00 AM CT; first commit 9:26 AM, as the git history shows). Before kickoff there were documents only: the build spec, the analysis-plan draft, the fixture spec and submission drafts, plus the data downloads and read-only checks of the label counts, split lists and checksums (`docs/PREKICKOFF_CHECKS.md`), and a small simulation of random patient splits run on the published split lists (`docs/SPEC_v1.2.md` B1). **Research prototype: real labels, real model outputs, research data. Not a commercial product, not a medical device, not for clinical decisions, and not a validation of any vendor.**
 
 - **Live demo:** https://samahmmorsi.github.io/groundtruth-fracture-site-check/
 - **Finals recording:** OPEN: the link is added after the recording on Tue Dec 1.
@@ -18,7 +18,7 @@ Built at the RSNA 2026 Vibe Coding Hackathon (Nov 30 – Dec 2, 2026). All code 
 - **Cohort:** 1,035 exams · 707 with a fracture · 590 children, with where every label and prediction came from and whether the children were held out.
 - **Finding:** "Detected 694 of 707 exams with a fracture", with Wilson and patient-cluster bootstrap 95% intervals. One exam = one visit, usually 2 views. **Every miss and false-alarm count is a button that opens exactly those exams.**
 - **Split by exam type:** first presentation vs follow-up, with the difference, its Newcombe interval and a pre-specified verdict.
-- **Site-mix slider:** expected sensitivity for a department's own share of first presentations.
+- **Site-mix slider:** expected sensitivity for a department's own share of first presentations among its exams with a fracture.
 - **Review-first queue:** the missed first-presentation exams in a fixed, pre-specified order.
 - **Case screen:** both views. Reference boxes are green and solid, model boxes at ≥ 0.25 amber and solid, and below-threshold boxes (0.05 to < 0.25) dashed. The R, M and S keys or buttons toggle each layer. A rule trace explains every box, and a breadcrumb keeps the denominator on screen.
 - **Self-check:** on every launch, the browser re-scores all 1,035 exams from the raw boxes and must match the Python pipeline on every count.
@@ -42,7 +42,7 @@ Analysis plan v1.0 was frozen and committed on Nov 30, 2026 (commit `efb3f57`) b
   - overall: 36 of 328 exams without a fracture (11.0%, 95% CI 8.0–14.8);
   - first presentation: 24 of 299 (8.0%, 5.5–11.7);
   - follow-up: 12 of 29 (41.4%, 25.5–59.3; small sample).
-- **Site mix:** 98.2% (97.1–99.1) at this benchmark's 36% first presentations, 96.8% (94.7–98.5) at 80%, and 96.1% (93.5–98.3) at 100%.
+- **Site mix:** 98.2% (97.1–99.1) at this benchmark's mix (36% of its exams with a fracture are first presentations), 96.8% (94.7–98.5) at 80%, and 96.1% (93.5–98.3) at 100%.
 - **Case mix:** 64% of this benchmark's exams with a fracture are follow-up films of known fractures.
 - **Box level (descriptive):** 1,609 of the 1,729 reference fracture boxes overlap a counted model box.
 
@@ -84,7 +84,7 @@ Analysis plan v1.0 was frozen and committed on Nov 30, 2026 (commit `efb3f57`) b
 | Ju & Cai YOLOv8s weights (`best.pt`, release "Trained_model"; Sci Rep 2023) | Predictions, model unchanged | MIT repo; Ultralytics AGPL-3.0; weights not redistributed |
 
 - **Changes to CC BY material:** the displayed images were converted to 8-bit grayscale JPEG and resized. Labels are unchanged. Details are in `NOTICE.md`.
-- **Data approval:** the RSNA hackathon organizers confirmed in writing on Nov 28, 2026: "Yes, any public, de-id'd dataset is fine to use."
+- **Data approval:** the RSNA hackathon organizers confirmed in writing by Nov 28, 2026: "Yes, any public, de-id'd dataset is fine to use."
 
 ## Analysis plan
 
@@ -132,6 +132,7 @@ Our predictions are committed in `data/predictions/predictions_test.csv`; its SH
 - **Reference labels:** radiologist annotations, with known inter-reader variation.
 - **Clustering:** follow-up exams cluster within children.
 - **Site mix:** the estimates assume the model performs within each exam type as it did here.
+- **Exam type:** it comes from the dataset's initial-exam tag; 114 of the 590 children have only follow-up exams in this test split.
 
 ## License and attribution
 

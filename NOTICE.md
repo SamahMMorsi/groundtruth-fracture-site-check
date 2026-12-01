@@ -32,4 +32,4 @@ The weights (`best.pt`, from the authors' "Trained_model" release) were used unc
 
 ## Data approval
 
-The RSNA hackathon organizers confirmed in writing (Nov 28, 2026) that any public, de-identified dataset may be used.
+The RSNA hackathon organizers confirmed in writing (by Nov 28, 2026) that any public, de-identified dataset may be used.
