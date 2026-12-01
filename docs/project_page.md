@@ -10,9 +10,8 @@ Groundtruth | Fracture AI Site Check
 **Category\***
 Data, AI & Interoperability
 
-**One-line pitch** (≤ 140 characters) **[Samah: pick one]**
-- Current (114 characters): How many fractures will this AI miss in the cases we read? One click from the number to the radiographs behind it.
-- Alternative with the result (134 characters): Fracture AI: 98% overall, 96% on first presentations. One click from each number to the radiographs it missed. Offline, pre-specified.
+**One-line pitch** (114 of 140 characters, counted with code; same sentence as the README's first line)
+How many fractures will this AI miss in the cases we read? One click from the number to the radiographs behind it.
 
 **Who is it for?**
 MSK and emergency radiologists, and the AI governance or imaging informatics leads who decide whether a department pilots a fracture-detection AI. They use it before signing a pilot: to see which cases the AI misses, and what to ask the vendor.
@@ -32,12 +31,12 @@ You open the app in a browser; it runs offline. Screen 1 shows the cohort: 1,035
 ## 2 · How you built it
 
 **Tools and technology\***
-Tick Claude Code and Claude.ai. **[Samah: also tick the Claude Console/API if the form lists it; it was used for one independent review.]**
+Tick Claude Code and Claude.ai, and the Claude Console/API if the form lists it (used once, for an independent review).
 
 **Models used** **[Samah: confirm the planning model you used in Claude.ai before kickoff]**
 Claude Opus 5.5 in Claude Code for the engineering; Claude Fable 5.2 (Claude Console) for one independent review of the finished project; [Samah: Claude.ai model] for planning before kickoff. Evaluated model: YOLOv8s fracture detector by Ju & Cai (Sci Rep 2023), run unchanged.
 
-**The prompt that unlocked it** **[Samah: choose; suggestion from the build spec]**
+**The prompt that unlocked it** (from the build spec, `CLAUDE.md` §0; [Samah: confirm or replace])
 "At each GATE, stop. Show Samah the numbers in a short table and wait for her go. … Never change the threshold, hit rule, exclusions, subgroup or statistics once test predictions exist. If something looks wrong, stop and tell Samah."
 
 **What broke or surprised you?** (from `docs/BUILD_LOG.md`)
