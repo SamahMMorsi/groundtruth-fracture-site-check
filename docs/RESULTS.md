@@ -2,6 +2,37 @@
 
 All values come from `data/work/metrics.json`, written by `scripts/compute_metrics.py` (deterministic: a rerun on Nov 30 evening was byte-identical) under analysis plan v1.0, frozen in commit `efb3f57` (Nov 30, 9:45 AM CT) before the first test predictions (commit `efe07a3`, 10:12 AM CT). Percentages are rounded to one decimal; differences are first presentation minus follow-up, in percentage points. Finding version: **A** (gap, first presentations lower), selected mechanically by the frozen rule at GATE C.
 
+## Placeholder map (the [brackets] in the submission drafts)
+
+The submission drafts (kept private in `_local/drafts/`) were written before the results, with [brackets]. Each one is filled from this table; the public documents use these values.
+
+| Placeholder | Meaning | Value | `metrics.json` field or source |
+| --- | --- | --- | --- |
+| [X] / [n] | Detected / exams with a fracture, all | 694 / 707 | `groups.overall.x`, `.n` |
+| [p] | Overall sensitivity | 98.2% | `groups.overall.p` |
+| [a]–[b] (overall) | Wilson 95% CI; bootstrap 95% CI | 96.9–98.9%; 97.1–99.1% | `groups.overall.wilson`, `.bootstrap` |
+| [x1] / [p1] | First presentation detected / sensitivity | 247 of 257 / 96.1% (Wilson 93.0–97.9; bootstrap 93.5–98.3) | `groups.first.*` |
+| [x2] / [p2] | Follow-up detected / sensitivity | 447 of 450 / 99.3% (Wilson 98.1–99.8; bootstrap 98.5–100.0) | `groups.followup.*` |
+| [d] | Difference, first presentation minus follow-up | −3.2 points | `difference.diff` |
+| [a] to [b] (difference) | Newcombe 95% CI; bootstrap 95% CI | −6.4 to −1.0; −5.9 to −0.9 | `difference.newcombe`, `.bootstrap` |
+| verdict / version | Pre-specified verdict; finding version | Observed gap; A | `verdict`, `finding_version` |
+| [m1] | First-presentation misses | 10 (9 silent, 1 flagged elsewhere) | `groups.first.missed` |
+| [s] / [f] | Silent / flagged-elsewhere misses, all | 12 / 1 | `groups.overall.silent`, `.flagged_elsewhere` |
+| [m] / [r] | False alarms, all / rate | 36 of 328 / 11.0% (Wilson 8.0–14.8) | `groups.overall.false_alarm` |
+| [S36] / [S80] / [S100] | Site-mix sensitivity at 36% / 80% / 100% first presentations | 98.2% (97.1–99.1) / 96.8% (94.7–98.5) / 96.1% (93.5–98.3) | `site_mix.curve` |
+| [k] | Reference boxes overlapped by a counted model box | 1,609 of 1,729 | `box_level` |
+| [T] / [V] / [Tr] | Fracture AP50 on test / validation / training sample | 0.919 / 0.939 / 0.992 | `provenance.ap50_fracture` |
+| [verdict] (provenance) | Provenance check | consistent with held-out | `provenance.verdict` |
+| [v] / published value | Validation mAP50 / published comparison | 0.628 / 0.611 (Ju & Cai Table 4) | `data/work/validation.json`, `meta.published_map50_comparison` |
+| [hash] | Plan-freeze commit | `efb3f57` (Nov 30, 9:45 AM CT); first predictions commit `efe07a3` | git history |
+| [study_id] / [age] / [c] | Featured case / age / below-threshold box on the fracture | 5150-1 / 10.8 years / 0.16 (also 0.13) | `queue`, item 1; `app/data/cohort.js` |
+| [c2] | Model box of the first-presentation flagged-elsewhere miss | 0.77 (exam 359-2, frontal view; reference box on the lateral view only) | `queue`, item 10; `app/data/cohort.js` |
+| [date] / [result] | ArgosX scan of the live demo | Nov 30, 2026 / 100/100 (Security 100, Accessibility 100; 3 unscored host-only header findings) | ArgosX report https://getargosx.com/r/1scrgmk |
+| [if GATE E passed] | FHIR round trip | Passed Nov 30: posted and read back, 15/15 values equal | `docs/FHIR_ROUNDTRIP.md` |
+| [if GATE F passed] | DICOMweb round trip | Passed Nov 30: pixels byte-identical, boxes identical | `docs/DICOMWEB_ROUNDTRIP.md` |
+| [quote and date] | Organizer data approval | "Yes, any public, de-id'd dataset is fine to use." (RSNA organizers, in writing, by Nov 28, 2026) | CLAUDE.md §8 |
+| [link] (video) | Finals recording | Open until the recording exists (Tue night) | — |
+
 ## Cohort
 
 | Value | Number | `metrics.json` field |
@@ -64,9 +95,9 @@ All values come from `data/work/metrics.json`, written by `scripts/compute_metri
 
 | Value | Number | Source |
 | --- | --- | --- |
-| Featured case (queue #1, passed Samah's overlay check) | exam 5150-1, age 10.8, silent miss | `queue[0]` |
+| Featured case (queue #1, passed Samah's overlay check) | exam 5150-1, age 10.8, silent miss | `queue`, item 1 |
 | Below-threshold boxes on its fracture | 0.16 (IoU 0.71) and 0.13 (IoU 0.46) | `app/data/cohort.js` |
-| The only first-presentation flagged-elsewhere miss | exam 359-2: model box 0.77 on the frontal view; reference box on the lateral view only | `queue[9]` |
+| The only first-presentation flagged-elsewhere miss | exam 359-2: model box 0.77 on the frontal view; reference box on the lateral view only | `queue`, item 10 |
 
 ## Not pre-specified (reported for transparency only)
 
