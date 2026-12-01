@@ -197,6 +197,8 @@ main { padding: var(--sp-4) var(--sp-6) var(--sp-6); max-width: 1760px; margin: 
 table.trace { border-collapse: collapse; width: 100%; font-size: var(--fs-table); }
 table.trace th, table.trace td { padding: 5px var(--sp-2); border-bottom: 1px solid var(--line); text-align: left; white-space: nowrap; }
 table.trace th { background: var(--bg-2); font-size: var(--fs-th); white-space: normal; vertical-align: bottom; line-height: 1.2; }
+/* Short rule heads stay on one line ("≥ 0.25?", "IoU ≥ 0.1?") where the panel is wide enough; narrower, they wrap as before. */
+@media (min-width: 1400px) { table.trace th:nth-child(5), table.trace th:nth-child(6) { white-space: nowrap; } }
 table.trace td.yes { color: var(--ok-ink); font-weight: 800; }
 table.trace td.no { color: var(--ink-2); }
 table.trace tr.hit td { background: var(--hit-bg); }
