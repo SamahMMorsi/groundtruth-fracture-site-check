@@ -1,6 +1,6 @@
 # Groundtruth | Fracture AI Site Check
 
-How many fractures will this AI miss in the cases we read? One click from the number to the radiographs behind it.
+A fracture AI scores 98% overall but 96% on first presentations. Every miss count opens the radiographs behind it.
 
 Before a department pilots a fracture-detection AI, Groundtruth shows how many held-out pediatric wrist exams with a fracture a published detector misses, split into first presentations and follow-ups, with confidence intervals. Every miss and false-alarm count opens the radiographs behind it: the radiologists' box, the model's boxes and the pre-specified rule that called each one a hit or a miss.
 

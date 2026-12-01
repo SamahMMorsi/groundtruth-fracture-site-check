@@ -11,7 +11,7 @@ Groundtruth | Fracture AI Site Check
 Data, AI & Interoperability
 
 **One-line pitch** (114 of 140 characters, counted with code; same sentence as the README's first line)
-How many fractures will this AI miss in the cases we read? One click from the number to the radiographs behind it.
+A fracture AI scores 98% overall but 96% on first presentations. Every miss count opens the radiographs behind it.
 
 **Who is it for?**
 MSK and emergency radiologists, and the AI governance or imaging informatics leads who decide whether a department pilots a fracture-detection AI. They use it before signing a pilot: to see which cases the AI misses, and what to ask the vendor.
@@ -56,8 +56,8 @@ Nothing from the pre-specified plan. Not built: reading a vendor's DICOM SR outp
 **Roughly what did you spend?** (Hub menu: "One paid subscription")
 A Claude Max subscription; $7.33 of Claude API credit (Console balance $100 → $92.67) for two independent reviews and one stylesheet polish with Claude Fable 5.2; Kiro credits for one read-only audit (Kiro's own estimate: 2.90 credits); $0 for hosting (GitHub Pages), data (public, CC BY) and the SIIM test servers.
 
-**Human hours (team total)** **[Samah: types the total in the Hub]**
-[Samah: hours] (one person). Pre-kickoff planning: [Samah: hours]; Monday Nov 30: [Samah: hours]; Tuesday: [Samah: hours].
+**Human hours (team total)**
+18 (one person; Samah's total, entered in the Hub Dec 1).
 
 **How much code did AI write?** (Hub menu: "Almost all AI-written")
 Almost all: Claude Code wrote all of the code and tests (about 4,000 lines of Python and JavaScript, 49 commits from kickoff to Monday night), and Claude Fable 5.2 wrote a final display-only polish of the stylesheet that Claude Code checked and applied; I wrote the analysis plan and the hand-checked test cases, made every clinical call, approved each gate, and did the radiologist overlay review.
