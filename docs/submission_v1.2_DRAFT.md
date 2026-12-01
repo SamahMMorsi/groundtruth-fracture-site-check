@@ -1,6 +1,6 @@
 # Submission package v1.2 — DRAFT for Samah's review (Nov 23, 2026; updated Nov 25, Nov 28 and Nov 29)
 
-This file adds to `docs/submission_package_draft.md` and the Claude Doc; it doesn't replace either. Updated Nov 24 for the official rubric: judges score 1–5 per criterion, in the priority order Relevance, Applicability, Originality, Execution & Integration. Updated Nov 28 with Jamie's written answers (data approval filled in, submission opens at kickoff, recording "short and sweet") and with the finals video plan (§9): the recording ends on camera, runs ≤ 4:50, and is built to play without Samah in the room. Updated Nov 29: the organizers moved the submission deadline to **11:00 AM CT on Wed Dec 2** (was noon); §7, §8 and §9 now say so. Nothing here has been pasted into the Hub. Result numbers stay in [brackets] until GATE C, and case details until GATE D. Word and character counts were measured with code.
+This file adds to `docs/submission_package_draft.md` and the Claude Doc; it doesn't replace either. Updated Nov 24 for the official rubric: judges score 1–5 per criterion, in the priority order Relevance, Applicability, Originality, Execution & Integration. Updated Nov 28 with Jamie's written answers (data approval filled in, submission opens at kickoff, recording "short and sweet") and with the finals video plan (§9): the recording ends on camera, runs ≤ 4:50, and is built to play without Samah in the room. Updated Nov 29: the organizers moved the submission deadline to **11:00 AM CT on Wed Dec 2** (was noon); §7, §8 and §9 now say so. Updated Nov 30 evening (Samah approved): value-proposition framing after Ali Ganjizadeh's Slack questions to all teams: §3 script v1.4 (1:00–1:25 block, length fix), §4 pitch, §5 new Q&A row, §8 Problem statement, new §10 open questions. Drafts and word counts: `docs/VALUE_PROP_Nov30.md`. Nothing here has been pasted into the Hub. Result numbers stay in [brackets] until GATE C, and case details until GATE D. Word and character counts were measured with code.
 
 ## 1 · Public listing (replaces "Idea still taking shape")
 
@@ -21,7 +21,7 @@ This file adds to `docs/submission_package_draft.md` and the Claude Doc; it does
 
 If the featured case has no below-threshold box: skip **S** and say "It saw nothing at all."
 
-## 3 · Finals script v1.3 (Nov 28: screen take + on-camera close)
+## 3 · Finals script v1.4 (Nov 30; v1.3 Nov 28: screen take + on-camera close)
 
 **Length rule:** all spoken text, screen take plus camera close, must be **≤ 580 words** (about 4:50 at the rehearsed pace, leaving ~10 s for Teams start-up). After the Nov 28 change it is about 585–607 words before the brackets are filled (the exhibit sentence and the old closing lines, 79 words, came out; the camera close, 75 words, went in). Recount with `wc -w` after filling the brackets, then cut in this order until it fits:
 1. "One exam is one visit, usually two views." (cohort)
@@ -29,7 +29,9 @@ If the featured case has no below-threshold box: skip **S** and say "It saw noth
 3. "That's the number a vendor slide shows." (finding)
 4. "and the frozen plan" (camera close)
 
-If GATE F (DICOMweb) passed, add after the FHIR sentence: "It also runs on images pulled over DICOMweb from SIIM's test PACS; the boxes matched exactly." Then cut further to stay ≤ 580. Clicks are in **[bold brackets]**. Timings after 3:45 are approximate; the recount decides.
+**Nov 30 count (code, version A filled, GATE E and F sentences in, v1.4 block):** 609 words before cuts. All four cuts above are applied (582), plus the shorter GATE F sentence below (578). Final: **578 / 580**. If the timed read-through still runs long, the next candidate is "from the raw boxes" (0:15 block), never the finding.
+
+If GATE F (DICOMweb) passed, add after the FHIR sentence: "Images pulled back over DICOMweb from SIIM's test PACS gave identical boxes." (v1.4; 12 words, was 16.) GATE F passed on Nov 30. Clicks are in **[bold brackets]**. Timings after 3:45 are approximate; the recount decides.
 
 ### 0:00–0:15 · The case
 See section 2.
@@ -37,8 +39,8 @@ See section 2.
 ### 0:15–1:00 · How it was counted (for the skeptical judge)
 I'm Samah Morsi, a diagnostic radiology resident, and every number here can be checked. [m1] missed, out of 257 first-visit exams with a fracture. **[Click "[m1] missed"]** One click opens them. **[Point to the rule trace]** For each model box: its confidence, its overlap with the radiologists' box, and the rule. A box counts at 0.25 or above, if it overlaps at IoU 0.1 or more. I committed that rule to git before the model saw a single test image; the commit is on screen. This child appears only in the test split, never in training. And your browser just re-scored all 1,035 exams from the raw boxes. It matches the Python pipeline on every count. **[Press Esc]**
 
-### 1:00–1:25 · The question
-Every fracture AI arrives with one headline number. My department's real question is different: would we ask for more evidence before piloting this detector, and which cases would we review first? This all runs offline on a laptop; I recorded it with Wi-Fi off.
+### 1:00–1:25 · The question (v1.4, Nov 30)
+The pain: departments decide on fracture-AI pilots from one vendor number. It blends follow-up films with first visits and never shows the missed children. Radiologists and governance leads sign off without seeing one miss. Would we ask for more evidence? This runs offline.
 
 ### 1:25–1:55 · The cohort
 **[Click Cohort]** The cohort: 1,035 pediatric wrist exams from 590 children, 707 with a fracture, labeled by pediatric radiologists in a public dataset from Graz. The predictions are real: a published, open detector, run unchanged on children held out from its training. One exam is one visit, usually two views.
@@ -58,6 +60,7 @@ Then read the version that GATE C selects:
 ### 3:15–3:45 · The review queue
 **[Click Review queue]** This is the review-first queue: silent misses with a box below the threshold first, then other silent misses, then boxes in the wrong place. **[Open the first flagged-elsewhere case]** Here the model drew a box at [c2], but not on the fracture. That's a localization problem, not a threshold one. Different misses mean different questions for the vendor.
 (If there is no flagged-elsewhere first-visit miss: open the second queue item and drop the last two sentences.)
+**Open for Samah (Nov 30):** the only flagged-elsewhere first-visit miss, 359-2, has its reference box on the lateral view only and the model's 0.77 box on the frontal view. The frozen rule matches boxes on the same image, so it is a miss by rule, but "not on the fracture" may not be accurate. Decide the wording before recording.
 
 ### ~3:45–4:05 · Export and the answer
 **[Export summary]** One click exports a one-page Site Check: the finding with its sample sizes, the featured case, the limits, and one question to answer before a pilot. The same result goes out as a standard FHIR MeasureReport, which I sent to SIIM's FHIR test server and read back. So, would our team ask for more evidence?
@@ -80,9 +83,9 @@ Look into the camera, not at the screen. Laptop raised to eye level, a window or
 
 ## 4 · Sixty-second audience pitch
 
-> Every fracture AI arrives with one number, and that number hides two things. First, what it was measured on: in this public benchmark of 707 children's wrist exams with a fracture, 64 percent were follow-up films of fractures doctors already knew about. Second, which cases it misses. Fracture AI Site Check shows both. I ran a published detector, unchanged, on 590 children it never trained on, with a rule I committed to before seeing a single result. Every count is a button: click the misses and you see the radiographs, the radiologists' box, the model's boxes and the rule that called it a miss. It runs offline, and the code is public. What can a department do next? Ask the vendor one question, run the same check on 200 of its own first-visit exams, and review every miss before go-live.
+> Radiologists and AI committees decide whether to pilot a fracture AI from one vendor number. That number hides two things. First, what it was measured on: in this public benchmark of 707 children's wrist exams with a fracture, 64 percent were follow-up films of known fractures. Second, who was missed: here, 10 of the 13 missed exams were first visits, the reads where a miss changes care. Fracture AI Site Check shows both. I ran a published detector, unchanged, on 590 children it never trained on, with a rule I committed to before seeing a single result. Every count is a button that opens the radiographs behind it. It runs offline, and the code is public. What can a department do next? Ask the vendor one question, check 200 of its own first-visit exams, and review every miss before go-live.
 
-(140 words, about 60 seconds at a normal pace.)
+(140 words, about 60 seconds at a normal pace; v1.4, Nov 30.)
 
 ## 5 · The three questions most likely to cost points
 
@@ -102,6 +105,9 @@ On the output side, yes. The result is exported as a FHIR R4 MeasureReport: aggr
 
 **New row (criterion 4, "built responsibly"): Is it safe to use?**
 It uses no patient data from any clinical system: only a public, de-identified CC BY dataset, with attribution and the changes listed. The app runs offline, with no server, no tracking and no AI calls. Anything sent to the SIIM test servers is aggregate counts, plus [if GATE F passed] two public dataset images under pseudonymous tags. The hosted page passed an ArgosX security scan on [date] ([result]). The code is open under AGPL-3.0.
+
+**New row (Nov 30, Applicability): Who would use this, and would they actually spend the time?**
+The AI governance lead and an MSK or ED radiologist, before signing a pilot. Reading the app takes minutes: every miss is one click from its radiographs. The real cost is the local check: about 200 first-visit fracture exams boxed by a radiologist, roughly a ±5-point interval at 85% sensitivity. Here 10 of 13 misses were first visits, so that is where the time goes. Whether a committee will spend it, I haven't tested yet.
 
 **New row (protects against a cherry-picking deduction): Did you pick the most dramatic case?**
 The featured case was fixed by rule before any predictions existed: the highest-ranked first-visit miss in the pre-specified queue that passed my check that the overlays line up. The screen and the export show its queue position.
@@ -133,7 +139,7 @@ The featured case was fixed by rule before any predictions existed: the highest-
 These replace the matching fields in the "Project page copy" section of `docs/submission_package_draft.md`. Samah pastes them into the Hub draft (My Projects) now and **saves without submitting**. Phase 10 fills only the [brackets] and the Tuesday fields. The My Projects tab appears only after the Groundtruth team exists on the Hub (a team of one is fine).
 
 **Problem statement**
-Radiology teams are asked to pilot fracture-detection AI on the strength of one benchmark number. That number blends cases that matter very differently. In the public pediatric wrist benchmark we evaluated, 450 of 707 exams with a fracture (64%) are follow-up films of fractures already diagnosed; only 257 are first visits, where a missed fracture changes care. And one number never shows which children were missed. Fracture AI Site Check is for the radiologists and AI governance leads who decide whether to pilot. It splits the result by case mix, with sample sizes and confidence intervals, and opens the exact radiographs behind every miss.
+Radiologists and AI governance leads decide whether to pilot a fracture-detection AI from one vendor number, and that number never shows which children it missed. It also blends cases that matter very differently. In the public pediatric wrist benchmark we evaluated, 450 of 707 exams with a fracture (64%) are follow-up films of fractures already diagnosed; only 257 are first visits, where a missed fracture changes care. Fracture AI Site Check splits the result by case mix, with sample sizes and confidence intervals, and opens the exact radiographs behind every miss.
 
 **How you solved it**
 You open the app in a laptop browser; it runs offline. Screen 1 shows the cohort: 1,035 pediatric wrist exams from 590 children, 707 with a fracture, labeled by pediatric radiologists, with predictions from a published open detector run unchanged on children held out from its training. Screen 2 shows how many exams with a fracture it detected and missed, with confidence intervals, split into first visits and follow-ups with a pre-specified verdict, plus a slider for your own department's case mix. Every miss count is a button: one click opens the radiographs behind it. Screen 3 shows both views with the radiologists' box (green), the model's boxes (amber) and its below-threshold boxes (dashed), and a table showing how the fixed rule scored each box. Your browser re-scores all 1,035 exams and confirms it matches the Python pipeline. One click exports a one-page summary with the finding, a featured case, its limits and the question to ask before a pilot. The same result is saved as a FHIR R4 MeasureReport [if GATE E passed: and was posted to SIIM's FHIR test server and read back]. [Result sentence from GATE C.]
@@ -199,3 +205,11 @@ If Jamie says no to C, skip it: the written Q&A on the project page covers those
 
 - 6:00 PM freeze → 8:00 PM recording (§7) → about 9:00 PM upload and submit.
 - Wednesday morning: watch A once on your phone, re-check the project page (any resubmission by 11:00 AM), leave by 11:45 AM.
+
+## 10 · Open questions (finals logistics; list created Nov 30 evening)
+
+1. **Pre-recorded finals presentation: PARTLY ANSWERED.** Jamie Dulkowski (organizer) wrote on the hackathon Slack on Nov 30, publicly, to another participant: a team leaving early may submit before the deadline and, if selected as a finalist, pre-record its presentation for the Wednesday-afternoon finals. This confirms the plan.
+2. **Who plays the video over Teams in Theater 1: OPEN.**
+3. **The judges' 2 minutes of questions without a presenter: OPEN.** (Written Q&A in `docs/qa.md` stands in for now; Q&A clip only if Jamie agrees, §9.)
+4. **MP4 file vs link: OPEN.**
+5. **Whether the finals time shifts: OPEN.**

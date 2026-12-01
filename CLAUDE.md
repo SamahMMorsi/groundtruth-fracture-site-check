@@ -14,6 +14,24 @@ Build spec for the RSNA 2026 Vibe Coding Hackathon (Chicago). Owner and team lea
 - **Phase 10** follows the Nov 28 finals video plan: script v1.3 (≤ 580 spoken words), a screen take plus an on-camera close, total ≤ 4:50.
 - `docs/submission_v1.2_DRAFT.md` and `docs/SPEC_v1.2.md` were replaced with their latest versions (Nov 29 and Nov 30).
 
+**Changes on Nov 30, evening (documentation only; Samah approved them on Nov 30, ~6:00 PM). No rule, threshold, statistic or code changes.**
+- **Status at 5:51 PM:** Phases 1–9 and GATES A–F were finished on Monday (see BUILD_LOG). Left: Phase 10, and Samah's items (live link in the Hub, Chrome's Desktop-folder permission). ArgosX was done at ~6 PM (95/100, Security 100; see BUILD_LOG).
+- **Revised Tuesday schedule:**
+  - 7–8 AM: rerun all tests, open the live page, take 2–3 screenshots.
+  - 8–10 AM: draft the Phase 10 docs.
+  - 10 AM–12 PM: dry-run recording.
+  - ~1:30–2:00 PM: mentor block with Ali Ganjizadeh (mentor and judge) and, if available, Ali Tejani, using the card in `docs/VALUE_PROP_Nov30.md`.
+  - 3–6 PM: only mentor-flagged wording or display fixes that pass node and pytest and are committed by 5:30.
+  - 6 PM freeze; 8 PM recording; submit ~9:30 PM.
+- **Cut decisions, made now:**
+  - Tue 10 AM: if the Phase 10 drafts aren't done, no more app changes. If the exploratory panel misbehaves, hide it rather than fix it.
+  - Tue 12 PM: GATE F already passed (Mon 4:37 PM). Send no more SIIM requests of any kind.
+  - Tue 2 PM: the slider is done. A change that breaks it is reverted. Fall back to the static chart only if the slider itself regresses.
+  - Never cut SPEC A1–A7 or the held-out evidence.
+- **Script v1.4** (`docs/submission_v1.2_DRAFT.md` §3): the 1:00–1:25 block now names the pain. With version A filled in, the script was 610 words. All four §3 cuts plus a shorter GATE F sentence bring it to 578 (≤ 580).
+- **SIIM servers reset nightly:** FHIR id 39234 and the two DICOM uploads no longer exist. Keep the wording in the past tense; `docs/FHIR_ROUNDTRIP.md` and `docs/DICOMWEB_ROUNDTRIP.md` are the record.
+- **JS tests:** run `node --test tests/metrics.test.js` (passing the `tests/` folder fails on Node 22).
+
 **Changes in v1.2 (Nov 25; approved by Samah before kickoff).** Details, exact on-screen sentences and acceptance tests are in `docs/SPEC_v1.2.md`, sections A–K. **Read it before Phase 1; it is part of this spec.** If the two ever disagree, ask Samah.
 - **Official rubric** (Hub): judges score finalists 1–5 on, in priority order, Relevance to Medical Imaging, Applicability, Originality & Creativity, Execution & Integration ("does it work, is it built responsibly, and could it plug into real systems?").
 - **Signature interaction, "Open the count"** (SPEC A): every miss count is a button that opens exactly those exams. The Case screen has R/M/S layer keys, a rule trace for every box, a source line with the held-out check, and a breadcrumb that keeps the denominator on screen. A browser self-check re-scores all 1,035 exams and must match Python.
@@ -390,7 +408,7 @@ Tell Samah which version applies and wait for her "go".
   - data used (with RSNA's written confirmation if it has arrived);
   - the public listing from section 1 of `docs/submission_v1.2_DRAFT.md`;
   - recount the one-line pitch with code (≤ 140 characters).
-- **`docs/recording_script.md`:** the finals script from section 3 of `docs/submission_v1.2_DRAFT.md` (it replaces the v1.1 script), with the final numbers, the finding version (A, B or C) from GATE C, and the GATE E/F sentences only if those gates passed. Spoken text, screen take plus on-camera close, ≤ 580 words (script v1.3, Nov 28; about 4:50); count it with `wc -w` on the spoken lines only, and cut in the order listed in section 3 of the draft.
+- **`docs/recording_script.md`:** the finals script from section 3 of `docs/submission_v1.2_DRAFT.md` (it replaces the v1.1 script), with the final numbers, the finding version (A, B or C) from GATE C, and the GATE E/F sentences only if those gates passed. Spoken text, screen take plus on-camera close, ≤ 580 words (script v1.4, Nov 30; about 4:50); count it with `wc -w` on the spoken lines only, and cut in the order listed in section 3 of the draft.
 - **`docs/qa.md`:** the judge Q&A with the numbers filled in, including the new rows in section 5 of `docs/submission_v1.2_DRAFT.md`. Samah is not in the room for the judges' questions, so this file is linked from the project page and the README.
 - **Recording (Tue ~8:00 PM, Samah):**
   1. Wi-Fi off, notifications off (Focus → Do Not Disturb), display at its Default resolution, browser full screen at 100% zoom.

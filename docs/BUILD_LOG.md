@@ -119,3 +119,13 @@ One line per finished step, plus decisions and reasons. Times are Central Time.
 - A rescan right after still got GitHub's stored 404 (Pages cache max-age=600, and ArgosX reused its saved report). After 10 minutes, ran "Retest" from Samah's ArgosX dashboard ("same tier: Free deep scan"; nothing paid).
 - Result, Nov 30, 2026: VibeScore 95/100 (UX 85, Accessibility 94, Security 100; Functional and Performance N/A), "Nothing critical exposed to visitors"; 1 page and 4 views reached; 8 checks (secrets, headers, cookies/CORS, TLS, axe accessibility, SEO, broken links, database exposure). Report: https://getargosx.com/r/iwnsq8vv; score card: https://getargosx.com/s/43addaff28748d4e.
 - 12 findings, all Low. Security headers (5): CSP, X-Frame-Options, X-Content-Type-Options, Permissions-Policy, Referrer-Policy missing; ArgosX notes GitHub Pages can't set them and doesn't score them. CSP and Referrer-Policy could go in a <meta> tag. Site health (7): no sitemap.xml and no robots.txt at the domain root; no level-one heading on the Finding view; 1 element outside landmarks; no meta description, Open Graph tags or canonical link. README updated; qa.md gets the same at Phase 10.
+
+## Status pass and value-prop framing (Mon Nov 30, ~5:50–6:15 PM; docs only)
+- Status from the reflog, the logs and test reruns on copies: Phases 1–9 and GATES A–F done; Phase 10 not started (on schedule). Plan freeze efb3f57 (9:45) precedes predictions efe07a3 (10:12; file written 10:12:05). pytest 28 pass + test_cohort skipped on the copy (39/39 on the Mac); node 13/14 on the copy (the 1 failure needs app/img, which wasn't copied; 14/14 on the Mac).
+- GATE C and GATE D: the log above says "Waiting for Samah's go" and work continued; an explicit go line was not written at the time.
+- Found: the filled finals script was 610 spoken words (limit 580). Fixed in the submission draft v1.4: all four §3 cuts plus a shorter GATE F sentence → 578.
+- Found: 359-2 queue wording ("not on the fracture") may be inaccurate (reference box on the lateral view only, model box on the frontal view). Left for Samah.
+- Value-prop drafts (Ali Ganjizadeh's Slack questions, Nov 30) in docs/VALUE_PROP_Nov30.md, merged after Samah's go: §3 1:00–1:25 block, §4 pitch, §5 Q&A row, §8 Problem statement; §10 open questions created (the draft had no open-questions list); pre-recorded finals presentation partly answered (Jamie on Slack, Nov 30).
+- CLAUDE.md header: Nov 30 evening note with the revised Tuesday schedule and cut decisions.
+- Tool note: this status pass ran from a linked chat session whose shell couldn't mount the project folder, so files were written directly and Samah ran the commit.
+
