@@ -131,6 +131,9 @@ main { padding: var(--sp-4) var(--sp-6) var(--sp-6); max-width: 1760px; margin: 
 .group h2 { margin: 0 0 6px; font-size: var(--fs-h2); }
 .group .det { font-size: var(--fs-stat); font-weight: 700; }
 .group .det .count { font-size: var(--fs-stat); }
+/* Compact card: count, interval and false alarms read as one block. */
+.group p { margin: 6px 0; }
+.group .det { margin: var(--sp-2) 0 var(--sp-1); }
 .diff { margin-top: 14px; border: 2px solid var(--ink); border-radius: var(--r-card); padding: var(--sp-3) 18px;
         display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3) var(--sp-6); }
 .diff .val { font-size: var(--fs-stat); font-weight: 800; }
