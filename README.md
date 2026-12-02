@@ -8,8 +8,8 @@ Built at the RSNA 2026 Vibe Coding Hackathon (Nov 30 – Dec 2, 2026). All code 
 
 - **Live demo:** https://samahmmorsi.github.io/groundtruth-fracture-site-check/
 - **90-second walkthrough:** https://youtu.be/mVgzw6y1e6k
-- **Finals recording (≤ 4:50):** link added once uploaded.
-- **Judges' Q&A:** [docs/qa.md](docs/qa.md): written answers to the questions judges are most likely to ask, since I can't be in the room.
+- **Finals recording (4:50):** https://youtu.be/oqX5Uzd12zE
+- **Judges' Q&A:** a 2:32 video answering the five questions judges are most likely to ask, https://youtu.be/slScf37Qm9Q, and written answers to the rest in [docs/qa.md](docs/qa.md), since I can't be in the room.
 
 **For:** the department's AI governance review (MSK or ED section lead, imaging informatics), before signing a pilot.
 

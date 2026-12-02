@@ -1,6 +1,6 @@
 # Questions and answers
 
-I'm Samah Morsi, a diagnostic radiology resident, and I built this alone. My flight leaves before the finals, so these written answers stand in for the judges' questions. Every number comes from `docs/RESULTS.md`, which maps each one to the analysis output or, for dataset and process facts, to its source. For anything else, please ask on the hackathon Slack.
+I'm Samah Morsi, a diagnostic radiology resident, and I built this alone. My flight leaves before the finals, so these written answers stand in for the judges' questions; a 2:32 video answers the five most likely ones: https://youtu.be/slScf37Qm9Q (finals recording: https://youtu.be/oqX5Uzd12zE). Every number comes from `docs/RESULTS.md`, which maps each one to the analysis output or, for dataset and process facts, to its source. For anything else, please ask on the hackathon Slack.
 
 ## What it shows
 
