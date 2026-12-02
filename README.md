@@ -1,6 +1,6 @@
 # Groundtruth | Fracture AI Site Check
 
-It missed 3.9% of first-presentation fracture exams vs 0.7% of follow-ups: 10 of 13 misses. Every miss is one click from its radiographs.
+A fracture AI missed 3.9% of first-presentation fracture exams vs 0.7% of follow-ups. Every miss is one click from its radiographs.
 
 Before a department pilots a fracture-detection AI, Groundtruth shows how many held-out pediatric wrist exams with a fracture a published detector misses, split into first presentations and follow-ups, with confidence intervals. Every miss and false-alarm count opens the radiographs behind it: the radiologists' box, the model's boxes and the pre-specified rule that called each one a hit or a miss.
 

@@ -10,11 +10,11 @@ Groundtruth | Fracture AI Site Check
 **Category\***
 Data, AI & Interoperability
 
-**One-line pitch** (137 of 140 characters, counted with code; same sentence as the README's first line)
-It missed 3.9% of first-presentation fracture exams vs 0.7% of follow-ups: 10 of 13 misses. Every miss is one click from its radiographs.
+**One-line pitch** (131 of 140 characters, counted with code; same sentence as the README's first line)
+A fracture AI missed 3.9% of first-presentation fracture exams vs 0.7% of follow-ups. Every miss is one click from its radiographs.
 
 **Who is it for?**
-MSK and emergency radiologists, and the AI governance or imaging informatics leads who decide whether a department pilots a fracture-detection AI. They use it before signing a pilot: to see which cases the AI misses, and what to ask the vendor. It supports a step the 2024 multi-society statement (ACR, CAR, ESR, RANZCR, RSNA) recommends before clinical introduction: checking an AI tool's accuracy on the population where it will be used. The output is what a committee files: a one-page PDF for the pilot decision and a machine-readable FHIR R4 MeasureReport.
+MSK and emergency radiologists, and the AI governance or imaging informatics leads who decide whether a department pilots a fracture-detection AI. They use it before signing a pilot: to see which cases the AI misses, and what to ask the vendor. It supports a step the 2024 multi-society statement (ACR, CAR, ESR, RANZCR, RSNA) recommends before clinical introduction: checking an AI tool's accuracy on the population where it will be used. The output is designed for a committee's file: a one-page PDF for the pilot decision and a machine-readable FHIR R4 MeasureReport.
 
 **Tags**
 fracture detection, AI evaluation, pediatric, radiography, case mix, pre-specified analysis, FHIR, AI governance, pre-deployment evaluation
@@ -28,7 +28,7 @@ A fracture AI's headline number hides where its misses fall: run unchanged on a 
 **How you solved it\***
 A published pediatric wrist fracture detector, run unchanged on the authors' held-out test split, found 694 of 707 exams with a fracture (98.2%), but 247 of 257 first presentations (96.1%) vs 447 of 450 follow-ups (99.3%), a gap of −3.2 points (95% CI −6.4 to −1.0): about 39 missed per 1,000 first-presentation exams with a fracture vs 7 per 1,000 follow-ups, so about 32 more per 1,000 (95% CI 10 to 64). 10 of its 13 misses were first presentations; reading them myself, most are subtle, non-displaced injuries (four distal radius buckle fractures, two scaphoid waist fractures, a Salter-Harris I radius and an ulnar styloid avulsion), often clear on only one view.
 
-So a department can do three things before a pilot: ask the vendor for first-presentation sensitivity at the threshold it will ship; read every miss before go-live; and box about 200 of its own first-presentation fracture exams to run this same check (the input format and a hand-checked test file are in the repository; the same harness already splits the result by age band and cast, labelled exploratory).
+So a department can do three things before a pilot: ask the vendor for first-presentation sensitivity at the threshold it will ship; read every miss before go-live; and box about 200 of its own first-presentation fracture exams to run this same check (the input format and a hand-checked test file are in the repository; pointing the build at a department's own folder is a small change not yet made; the same harness already splits the result by age band and cast, labelled exploratory).
 
 You open the app in a browser; it runs offline. Screen 1 shows the cohort: 1,035 pediatric wrist exams from 590 children, 707 with a fracture, labeled by pediatric radiologists, with predictions from a published open detector run unchanged on children from the authors' held-out test split. Screen 2 shows how many exams with a fracture it detected and missed, with confidence intervals, split into first presentations and follow-ups with a pre-specified verdict, plus a slider for your own department's case mix. Every miss count is a button: one click opens the radiographs behind it. Screen 3 shows both views with the radiologists' box (green), the model's boxes (amber) and its below-threshold boxes (dashed), and a table showing how the fixed rule scored each box.
 
