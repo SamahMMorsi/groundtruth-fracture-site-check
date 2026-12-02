@@ -73,8 +73,11 @@ https://github.com/SamahMMorsi/groundtruth-fracture-site-check
 **Live demo link**
 https://samahmmorsi.github.io/groundtruth-fracture-site-check/
 
-**Video or slides** **[Tuesday night]**
-The 60–90 second trim (the start of the finals recording through "This runs offline.", about 1:25): [link].
+**Video or slides**
+https://youtu.be/mVgzw6y1e6k (1:20 walkthrough, unlisted on YouTube; a 2-second title card, then the start of the finals recording).
+
+**Project picture**
+The Groundtruth logo, uploaded on the Hub (the Hub adds it as the first screenshot link).
 
 **Screenshot links** (the Hub takes bare URLs, one per line)
 - Finding: https://github.com/SamahMMorsi/groundtruth-fracture-site-check/blob/main/docs/img/finding.jpg
