@@ -10,8 +10,8 @@ Groundtruth | Fracture AI Site Check
 **Category\***
 Data, AI & Interoperability
 
-**One-line pitch** (114 of 140 characters, counted with code; same sentence as the README's first line)
-A fracture AI scores 98% overall but 96% on first presentations. Every miss count opens the radiographs behind it.
+**One-line pitch** (137 of 140 characters, counted with code; same sentence as the README's first line)
+It missed 3.9% of first-presentation fracture exams vs 0.7% of follow-ups: 10 of 13 misses. Every miss is one click from its radiographs.
 
 **Who is it for?**
 MSK and emergency radiologists, and the AI governance or imaging informatics leads who decide whether a department pilots a fracture-detection AI. They use it before signing a pilot: to see which cases the AI misses, and what to ask the vendor. It supports a step the 2024 multi-society statement (ACR, CAR, ESR, RANZCR, RSNA) recommends before clinical introduction: checking an AI tool's accuracy on the population where it will be used. The output is what a committee files: a one-page PDF for the pilot decision and a machine-readable FHIR R4 MeasureReport.
@@ -20,10 +20,10 @@ MSK and emergency radiologists, and the AI governance or imaging informatics lea
 fracture detection, AI evaluation, pediatric, radiography, case mix, pre-specified analysis, FHIR, AI governance, pre-deployment evaluation
 
 **Public listing**
-Before a department pilots a fracture-detection AI, Groundtruth shows how many held-out pediatric wrist exams with a fracture a published detector misses, split into first presentations and follow-ups, with confidence intervals. Every miss and false-alarm count opens the radiographs behind it: the radiologists' box, the model's boxes and the pre-specified rule that called each one a hit or a miss.
+A published pediatric wrist fracture AI, run unchanged on held-out exams, missed 10 of 257 first-presentation exams with a fracture (3.9%) but 3 of 450 follow-ups (0.7%), about 6 times the miss rate (descriptive; 95% CI 1.6 to 21). Every miss is one click from its radiographs, under a rule frozen in git before the first prediction.
 
 **Problem statement\***
-One headline number cannot tell radiologists and AI governance leads which children a fracture-detection AI missed, and it blends cases that matter very differently. In the public pediatric wrist benchmark I evaluated, 450 of 707 exams with a fracture (64%) are follow-up exams, meaning no image of the exam is tagged as the initial examination; only 257 are first presentations, the reads where a miss can delay the diagnosis. Fracture AI Site Check splits the result by case mix, with sample sizes and confidence intervals, and opens the exact radiographs behind every miss.
+A fracture AI's headline number hides where its misses fall: run unchanged on a public pediatric wrist benchmark, one published detector detected 98% of exams with a fracture, yet 10 of its 13 misses were first presentations, the reads where a miss can delay the diagnosis. In the public pediatric wrist benchmark I evaluated, 450 of 707 exams with a fracture (64%) are follow-up exams, meaning no image of the exam is tagged as the initial examination; only 257 are first presentations, the reads where a miss can delay the diagnosis. Fracture AI Site Check splits the result by case mix, with sample sizes and confidence intervals, and opens the exact radiographs behind every miss.
 
 **How you solved it\***
 A published pediatric wrist fracture detector, run unchanged on the authors' held-out test split, found 694 of 707 exams with a fracture (98.2%), but 247 of 257 first presentations (96.1%) vs 447 of 450 follow-ups (99.3%), a gap of −3.2 points (95% CI −6.4 to −1.0): about 39 missed per 1,000 first-presentation exams with a fracture vs 7 per 1,000 follow-ups, so about 32 more per 1,000 (95% CI 10 to 64). 10 of its 13 misses were first presentations; reading them myself, most are subtle, non-displaced injuries (four distal radius buckle fractures, two scaphoid waist fractures, a Salter-Harris I radius and an ulnar styloid avulsion), often clear on only one view.

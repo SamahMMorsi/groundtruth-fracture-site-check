@@ -1,6 +1,6 @@
 # Groundtruth | Fracture AI Site Check
 
-A fracture AI scores 98% overall but 96% on first presentations. Every miss count opens the radiographs behind it.
+It missed 3.9% of first-presentation fracture exams vs 0.7% of follow-ups: 10 of 13 misses. Every miss is one click from its radiographs.
 
 Before a department pilots a fracture-detection AI, Groundtruth shows how many held-out pediatric wrist exams with a fracture a published detector misses, split into first presentations and follow-ups, with confidence intervals. Every miss and false-alarm count opens the radiographs behind it: the radiologists' box, the model's boxes and the pre-specified rule that called each one a hit or a miss.
 
@@ -95,7 +95,7 @@ The full text is in `docs/ANALYSIS_PLAN.md`, frozen as v1.0 at commit `efb3f57`,
 - **Cohort:** the Ju & Cai test split, with 2,029 images, 1,063 exams and 610 children. Exams with any image tagged `diagnosis_uncertain` are excluded (28). That leaves 1,035 exams from 590 children: 707 with a fracture and 328 without.
 - **Unit:** the exam (one visit, `patient_id` + `study_number`).
 - **Detected:** a predicted fracture box with confidence ≥ 0.25 overlaps a reference fracture box (IoU ≥ 0.1) on the same image, on any image of the exam. The threshold is the Ultralytics default and was not tuned.
-- **Missed:** *silent* if no box reaches 0.25 anywhere; *flagged elsewhere* if a box reaches 0.25 but not on the fracture.
+- **Missed:** *silent* if no box reaches 0.25 anywhere; *flagged elsewhere* if a box reaches 0.25 but none overlaps a reference fracture box (IoU ≥ 0.1, same image).
 - **Primary comparison:** first presentation (any image tagged `initial_exam`; 257 with a fracture) vs follow-up (450).
 - **Statistics:**
   - Wilson 95% CI per group;
