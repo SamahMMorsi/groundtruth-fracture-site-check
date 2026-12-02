@@ -125,7 +125,7 @@ One line per finished step, plus decisions and reasons. Times are Central Time.
 - GATE C and GATE D: the log above says "Waiting for Samah's go" and work continued; an explicit go line was not written at the time.
 - Found: the filled finals script was 610 spoken words (limit 580). Fixed in the submission draft v1.4: all four §3 cuts plus a shorter GATE F sentence → 578.
 - Found: 359-2 queue wording ("not on the fracture") may be inaccurate (reference box on the lateral view only, model box on the frontal view). Left for Samah.
-- Value-prop drafts (Ali Ganjizadeh's Slack questions, Nov 30) in docs/VALUE_PROP_Nov30.md, merged after Samah's go: §3 1:00–1:25 block, §4 pitch, §5 Q&A row, §8 Problem statement; §10 open questions created (the draft had no open-questions list); pre-recorded finals presentation partly answered (Jamie on Slack, Nov 30).
+- Value-prop drafts (mentor questions on Slack, Nov 30) in docs/VALUE_PROP_Nov30.md, merged after Samah's go: §3 1:00–1:25 block, §4 pitch, §5 Q&A row, §8 Problem statement; §10 open questions created (the draft had no open-questions list); pre-recorded finals presentation partly answered (Jamie on Slack, Nov 30).
 - CLAUDE.md header: Nov 30 evening note with the revised Tuesday schedule and cut decisions.
 - Tool note: this status pass ran from a linked chat session whose shell couldn't mount the project folder, so files were written directly and Samah ran the commit.
 
