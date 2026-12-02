@@ -20,7 +20,7 @@ Build spec for the RSNA 2026 Vibe Coding Hackathon (Chicago). Owner and team lea
   - 7–8 AM: rerun all tests, open the live page, take 2–3 screenshots.
   - 8–10 AM: draft the Phase 10 docs.
   - 10 AM–12 PM: dry-run recording.
-  - ~1:30–2:00 PM: mentor block with Ali Ganjizadeh (mentor and judge) and, if available, Ali Tejani, using the card in `_local/drafts/VALUE_PROP_Nov30.md`.
+  - ~1:30–2:00 PM: mentor session (preparation notes kept private in `_local/`).
   - 3–6 PM: only mentor-flagged wording or display fixes that pass node and pytest and are committed by 5:30.
   - 6 PM freeze; 8 PM recording; submit ~9:30 PM.
 - **Cut decisions, made now:**
@@ -31,7 +31,7 @@ Build spec for the RSNA 2026 Vibe Coding Hackathon (Chicago). Owner and team lea
 - **Script v1.4** (`_local/drafts/submission_v1.2_DRAFT.md` §3): the 1:00–1:25 block now names the pain. With version A filled in, the script was 610 words. All four §3 cuts plus a shorter GATE F sentence bring it to 578 (≤ 580).
 - **SIIM servers reset nightly:** FHIR id 39234 and the two DICOM uploads no longer exist. Keep the wording in the past tense; `docs/FHIR_ROUNDTRIP.md` and `docs/DICOMWEB_ROUNDTRIP.md` are the record.
 - **JS tests:** run `node --test tests/metrics.test.js` (passing the `tests/` folder fails on Node 22).
-- **Strategy drafts are private (Nov 30, 6:48 PM, commit b9b4a81, Samah's go after a Fable 5.2 review):** `submission_v1.2_DRAFT.md`, `submission_package_draft.md` and `VALUE_PROP_Nov30.md` moved from `docs/` to `_local/drafts/` (git-ignored), because judge-facing strategy notes in a public repo read as gaming. They stay the source for Phase 10; the public versions are `docs/project_page.md`, `docs/recording_script.md`, `docs/qa.md` and `docs/RESULTS.md`. The review itself is `_local/fable_review_Nov30.md`.
+- **Strategy drafts are private (Nov 30, 6:48 PM, commit b9b4a81, Samah's go after a Fable 5.2 review):** `submission_v1.2_DRAFT.md`, `submission_package_draft.md` and `VALUE_PROP_Nov30.md` moved from `docs/` to `_local/drafts/` (git-ignored), because they are working drafts. They stay the source for Phase 10; the public versions are `docs/project_page.md`, `docs/recording_script.md`, `docs/qa.md` and `docs/RESULTS.md`. The review itself is `_local/fable_review_Nov30.md`.
 
 **Changes in v1.2 (Nov 25; approved by Samah before kickoff).** Details, exact on-screen sentences and acceptance tests are in `docs/SPEC_v1.2.md`, sections A–K. **Read it before Phase 1; it is part of this spec.** If the two ever disagree, ask Samah.
 - **Official rubric** (Hub): judges score finalists 1–5 on, in priority order, Relevance to Medical Imaging, Applicability, Originality & Creativity, Execution & Integration ("does it work, is it built responsibly, and could it plug into real systems?").
